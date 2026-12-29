@@ -19,6 +19,13 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.datastore.preferences.core.edit
 import io.github.mssmrc.macros.dados.armazemPreferencias
+import io.github.mssmrc.macros.nucleo.alimento.Alimento
+import io.github.mssmrc.macros.nucleo.alimento.Medida
+import io.github.mssmrc.macros.nucleo.alimento.Nutrientes
+import io.github.mssmrc.macros.nucleo.alimento.Porcao
+import io.github.mssmrc.macros.nucleo.diario.ItemComida
+import io.github.mssmrc.macros.nucleo.perfil.Perfil
+import io.github.mssmrc.macros.nucleo.perfil.Sexo
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Rule
@@ -27,6 +34,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.io.File
+import java.time.Instant
+import java.time.LocalDate
 
 /**
  * Usa o app de verdade, do cadastro ate o registro, como uma pessoa faria.
@@ -55,6 +64,24 @@ open class FluxoTest {
             app.runOnUiThread { tela.draw(Canvas(imagem)) }
             File(pasta, if (i == 0) "$nome.png" else "$nome-janela$i.png").outputStream().use { imagem.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
+    }
+
+    /** Os dois avisos da tela Hoje, com dados prontos: uma versao nova e um mes de peso caindo rapido. */
+    @Test fun `avisos da tela hoje`() {
+        val dep = (app.activity.application as MacrosApp).dependencias
+        val hoje = LocalDate.now()
+        runBlocking {
+            dep.preferencias.salvarVersao("99.0.0", Instant.now())
+            dep.perfil.salvar(Perfil(Sexo.FEMININO, LocalDate.of(1992, 3, 4), 165.0, 28.0))
+            for (i in 0..28 step 2) dep.perfil.pesar(hoje.minusDays(28L - i), 70.0 - i * 0.08)
+            val comida = Alimento("meu:1", "Comida", Alimento.GRUPO_USUARIO, Nutrientes(1600.0, 100.0, 180.0, 50.0), medidas = listOf(Medida("dia", 100.0)))
+            for (i in 1L..20L) dep.diario.adicionar(hoje.minusDays(i), 1, listOf(ItemComida.de(comida, Porcao(1.0, comida.medidas.first()))))
+        }
+        esperar("Versão 99.0.0 disponível"); esperar("Acertar sua meta?"); foto("24-avisos")
+        rolarETocar("Agora não"); app.waitUntilDoesNotExist(hasText("Versão 99.0.0 disponível"), 5_000)
+        app.onNode(hasText("Usar ", substring = true)).performScrollTo().performClick()
+        app.waitUntilDoesNotExist(hasText("Acertar sua meta?"), 5_000)
+        tocar("Perfil"); esperar("Voltar à meta calculada"); app.onNodeWithText("Voltar à meta calculada").performScrollTo(); foto("25-corrigida")
     }
 
     /** As preferencias vivem no processo inteiro; sem limpar, o tema de um teste vaza para o proximo. */
@@ -92,12 +119,15 @@ open class FluxoTest {
         rolarETocar("Salvar"); esperar("Granola da feira")
 
         tocar("Perfil"); esperar("Sua meta"); foto("17-perfil")
-        app.onNodeWithContentDescription("Dados e ajustes").performClick(); esperar("Seus dados"); foto("17b-ajustes")
+        app.onNodeWithText("Meta conferida pelo seu peso").performScrollTo(); foto("17a-correcao")
+        app.onNodeWithContentDescription("Dados e ajustes").performScrollTo().performClick(); esperar("Seus dados"); foto("17b-ajustes")
         rolarETocar("Aparência"); esperar("Cor do app"); tocar("Escuro"); tocar("Mirtilo"); Thread.sleep(300); foto("18-aparencia")
         app.onNodeWithContentDescription("Voltar").performClick()
         rolarETocar("Backup e conta Google"); esperar("Entrar com o Google"); foto("20-backup")
         app.onNodeWithContentDescription("Voltar").performClick()
         rolarETocar("Treinos e relógio"); esperar("Quanto do treino conta"); foto("21-relogio")
+        app.onNodeWithContentDescription("Voltar").performClick()
+        rolarETocar("Sobre o app"); esperar("Procurar versão nova"); foto("23-sobre")
         app.onNodeWithContentDescription("Voltar").performClick()
         rolarETocar("Contar um problema"); digitar("O que aconteceu", "O botão não abre"); foto("22-problema"); rolarETocar("Fechar")
         app.waitUntilDoesNotExist(hasText("O que aconteceu", substring = true), 5_000)

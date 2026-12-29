@@ -39,9 +39,18 @@ import kotlin.math.roundToInt
 fun HojeTela(aoRegistrar: (LocalDate, Long, editar: Boolean) -> Unit, aoEditarRefeicoes: () -> Unit, aoVerProgresso: () -> Unit, aoConectarRelogio: () -> Unit) {
     val modelo = modelo { dep, _ -> HojeModelo(dep) }
     val estado by modelo.estado.collectAsStateWithLifecycle()
-    estado?.let { HojeConteudo(it, modelo::irPara, aoRegistrar, modelo::registrarPrato, aoEditarRefeicoes, aoVerProgresso) {
-            SecaoTreinos(it.treinos, it.relogioConectado, modelo::registrarTreino, modelo::contarTreino, modelo::apagarTreino, aoConectarRelogio)
-        }
+    val versaoNova by modelo.versaoNova.collectAsStateWithLifecycle()
+    val sugestao by modelo.sugestao.collectAsStateWithLifecycle()
+    estado?.let {
+        HojeConteudo(
+            it, modelo::irPara, aoRegistrar, modelo::registrarPrato, aoEditarRefeicoes, aoVerProgresso,
+            avisos = {
+                val espaco = Modifier.padding(start = MargemTela, end = MargemTela, top = 20.dp)
+                versaoNova?.let { v -> AvisoVersao(v, { modelo.dispensarVersao(v) }, espaco) }
+                sugestao?.let { s -> AvisoCorrecao(s, { modelo.aceitarMeta(s) }, modelo::adiarMeta, espaco) }
+            },
+            treinos = { SecaoTreinos(it.treinos, it.relogioConectado, modelo::registrarTreino, modelo::contarTreino, modelo::apagarTreino, aoConectarRelogio) },
+        )
     }
 }
 
@@ -53,6 +62,7 @@ fun HojeConteudo(
     aoRegistrarPrato: (PratoFavorito, Long) -> Unit,
     aoEditarRefeicoes: () -> Unit,
     aoVerProgresso: () -> Unit,
+    avisos: @Composable () -> Unit,
     treinos: @Composable () -> Unit,
 ) {
     var pratoEscolhido by remember { mutableStateOf<PratoFavorito?>(null) }
@@ -81,6 +91,7 @@ fun HojeConteudo(
                 Text("Inclui ${Formato.inteiro(e.consumido.alcool * 7)} kcal de álcool", Modifier.padding(top = 10.dp), style = MaterialTheme.typography.bodyMedium)
             }
         }
+        if (e.dia == e.hoje) avisos()
         Secao("Refeições") {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 e.refeicoes.forEach { r -> CartaoRefeicao(r) { editar -> aoRegistrar(e.dia, r.refeicao.id, editar) } }

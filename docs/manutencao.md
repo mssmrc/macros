@@ -68,4 +68,8 @@ O `FluxoTest` usa o app do cadastro ao primeiro registro, em um celular comum e 
 3. Rode os testes e depois `./gradlew :app:assembleRelease`.
 4. O arquivo sai em `app/build/outputs/apk/release/app-release.apk`.
 
+5. No GitHub, crie um lançamento (Releases) com a etiqueta `vX.Y.Z`, igual ao `versionName`, e anexe o arquivo com o nome **`macros.apk`**. Não marque como pré-lançamento: o app só enxerga o lançamento mais recente (`dados/versao/Versoes.kt`).
+
+Em até um dia, quem já usa vê o aviso na tela Hoje. O link para quem vai instalar é sempre o mesmo: `https://github.com/mssmrc/macros/releases/latest/download/macros.apk`. O aviso e o link só funcionam com o repositório público.
+
 **Guarde a chave `macros.jks` e a senha em lugar seguro, com cópia.** Sem elas não dá para atualizar o app de quem já instalou. Nunca coloque os dois no GitHub.

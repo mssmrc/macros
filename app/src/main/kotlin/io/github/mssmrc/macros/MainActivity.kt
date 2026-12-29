@@ -48,6 +48,9 @@ class MainActivity : ComponentActivity() {
 
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { dep.treinos.sincronizarSePassouTempo() } }
 
+        // O app de desenvolvimento tem outro nome de pacote e nao se atualiza por esse caminho.
+        if (!BuildConfig.DEBUG) lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { dep.versoes.conferirSePassouTempo() } }
+
         setContent { AppMacros(dep, refeicaoDoLembrete) { refeicaoDoLembrete = null } }
     }
 

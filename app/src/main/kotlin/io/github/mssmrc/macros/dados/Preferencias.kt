@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import io.github.mssmrc.macros.dados.drive.EstadoDrive
+import io.github.mssmrc.macros.dados.versao.EstadoVersao
 import io.github.mssmrc.macros.nucleo.perfil.Perfil
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -54,6 +55,13 @@ class Preferencias(private val armazem: DataStore<Preferences>) {
     suspend fun salvarParteTreino(parte: Int) = gravar { it[TREINO_PARTE] = parte.toString() }
     suspend fun salvarOrigemTreino(origem: String?) = gravar { if (origem == null) it.remove(TREINO_ORIGEM) else it[TREINO_ORIGEM] = origem }
     suspend fun salvarLeituraTreinos(quando: Instant) = gravar { it[TREINO_LEITURA] = quando.toEpochMilli() }
+
+    val versao: Flow<EstadoVersao> = armazem.data.map { p ->
+        EstadoVersao(p[VERSAO_ULTIMA], p[VERSAO_CONFERIDA]?.let(Instant::ofEpochMilli), p[VERSAO_DISPENSADA])
+    }.distinctUntilChanged()
+
+    suspend fun salvarVersao(ultima: String, quando: Instant) = gravar { it[VERSAO_ULTIMA] = ultima; it[VERSAO_CONFERIDA] = quando.toEpochMilli() }
+    suspend fun dispensarVersao(versao: String) = gravar { it[VERSAO_DISPENSADA] = versao }
 
     suspend fun ligarDrive(email: String?) = gravar { p ->
         p[DRIVE_LIGADO] = true
@@ -102,6 +110,9 @@ class Preferencias(private val armazem: DataStore<Preferences>) {
         val TREINO_PARTE = stringPreferencesKey("treinoParte")
         val TREINO_ORIGEM = stringPreferencesKey("treinoOrigem")
         val TREINO_LEITURA = longPreferencesKey("treinoLeitura")
+        val VERSAO_ULTIMA = stringPreferencesKey("versaoUltima")
+        val VERSAO_CONFERIDA = longPreferencesKey("versaoConferida")
+        val VERSAO_DISPENSADA = stringPreferencesKey("versaoDispensada")
         val INSTALACAO = stringPreferencesKey("instalacao")
         val ULTIMO_BACKUP = stringPreferencesKey("ultimoBackup")
 

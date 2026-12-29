@@ -31,10 +31,18 @@ data class Perfil(
     val atividade: Atividade = Atividade.SEDENTARIO,
     val objetivo: Objetivo = Objetivo.MANTER,
     val gestanteOuLactante: Boolean = false,
-    /** Ajuste em kcal aceito pelo usuario, somado depois do objetivo. */
+    /** Correcao do gasto pelo peso real, em kcal, aceita pela pessoa (CorrecaoMeta). */
     val ajusteKcal: Int = 0,
+    /** Dia em que a pessoa aceitou ou adiou a ultima correcao. */
+    @Serializable(with = DataIso::class) val correcaoEm: LocalDate? = null,
 ) {
     fun idade(hoje: LocalDate): Int = ChronoUnit.YEARS.between(nascimento, hoje).toInt()
+
+    /** A correcao foi medida contra a formula antiga: se a formula muda, ela deixa de valer. */
+    fun comNovosDados(novo: Perfil): Perfil {
+        val mesmaFormula = sexo == novo.sexo && nascimento == novo.nascimento && alturaCm == novo.alturaCm && gorduraPct == novo.gorduraPct && atividade == novo.atividade
+        return if (mesmaFormula) novo else novo.copy(ajusteKcal = 0, correcaoEm = null)
+    }
 
     fun imc(pesoKg: Double): Double = pesoKg / ((alturaCm / 100) * (alturaCm / 100))
 }

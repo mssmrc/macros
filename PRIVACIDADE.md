@@ -22,6 +22,10 @@ Para tirar o acesso, abra o Health Connect, toque em permissões de apps e escol
 
 Em "Contar um problema", o app monta um texto com o que a pessoa escreveu, a versão do app e o modelo do celular. Ele só sai do celular se ela escolher um contato e enviar.
 
+## Aviso de versão nova
+
+Uma vez por dia, o app pergunta ao GitHub qual é a versão mais nova. A pergunta não leva dado nenhum da pessoa. Como em qualquer acesso à internet, o GitHub vê o endereço IP e segue a [política de privacidade dele](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+
 ## Conta Google (opcional)
 
 Se a pessoa escolher "Entrar com o Google", o app pede uma única permissão do Google Drive: criar e ler os arquivos do próprio app (`drive.appdata`).

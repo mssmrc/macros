@@ -18,5 +18,8 @@ class PerfilModelo(private val dep: Dependencias) : ViewModel() {
         if (perfil == null || metas == null) null else EstadoPerfil(perfil, metas, aparencia, backup, drive)
     }.comoEstado(this, null)
 
+    val correcao = dep.correcao.situacao.comoEstado(this, null)
+    fun desfazerCorrecao() { viewModelScope.launch { dep.correcao.desfazer() } }
+
     fun salvar(perfil: Perfil) { viewModelScope.launch { dep.perfil.salvar(perfil) } }
 }

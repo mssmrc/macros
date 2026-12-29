@@ -45,7 +45,9 @@ class MetasTest {
         semDeficit(homem.copy(nascimento = LocalDate.of(2010, 1, 1)), 70.0, Aviso.MENOR_DE_IDADE)
         semDeficit(mulher.copy(gestanteOuLactante = true), 65.0, Aviso.GESTANTE_OU_LACTANTE)
         semDeficit(mulher, 47.0, Aviso.ABAIXO_DO_PESO)
+        // Correcao para baixo, de quando pesava mais, deixa de valer.
         semDeficit(mulher.copy(ajusteKcal = -600), 47.0, Aviso.ABAIXO_DO_PESO)
+        assertEquals(CalculadoraMetas.calcular(mulher, 47.0, hoje).metas, CalculadoraMetas.calcular(mulher.copy(ajusteKcal = -600), 47.0, hoje).metas)
     }
 
     @Test fun `nao passa do piso nem do ritmo maximo`() {
@@ -53,7 +55,7 @@ class MetasTest {
         assertEquals(1200, baixa.metas.kcal)
         assertTrue(Aviso.PISO_DE_CALORIAS in baixa.avisos)
 
-        val r = CalculadoraMetas.calcular(homem.copy(ajusteKcal = -2000, atividade = Atividade.MODERADO), 90.0, hoje)
+        val r = CalculadoraMetas.calcular(homem.copy(ajusteKcal = 4000, atividade = Atividade.MODERADO, objetivo = Objetivo.PERDER), 90.0, hoje)
         assertTrue(Aviso.RITMO_LIMITADO in r.avisos)
         assertTrue((r.gasto - r.metas.kcal) * 7 / 7700.0 <= 90 * 0.01 + 0.01)
     }

@@ -24,6 +24,7 @@ data class Metas(val kcal: Int, val proteina: Int, val carbo: Int, val gordura: 
 
 data class ResultadoMetas(
     val taxaBasal: Int,
+    /** Ja com a correcao pelo peso real, se houver. */
     val gasto: Int,
     /** Objetivo realmente usado: as protecoes podem trocar PERDER por MANTER. */
     val objetivo: Objetivo,
@@ -50,12 +51,13 @@ object CalculadoraMetas {
     fun calcular(perfil: Perfil, pesoKg: Double, hoje: LocalDate): ResultadoMetas {
         val avisos = mutableSetOf<Aviso>()
         val basal = taxaBasal(perfil, pesoKg, hoje)
-        val gasto = basal * perfil.atividade.fator
+        val gastoDaFormula = basal * perfil.atividade.fator
         val objetivo = objetivoSeguro(perfil, pesoKg, hoje, avisos)
-        val piso = min(if (perfil.sexo == Sexo.FEMININO) PISO_FEMININO else PISO_MASCULINO, gasto.roundToInt())
+        // Quem nao pode ter deficit tambem nao recebe correcao para baixo.
+        val gasto = gastoDaFormula + if (avisos.isEmpty()) perfil.ajusteKcal else max(perfil.ajusteKcal, 0)
+        val piso = min(if (perfil.sexo == Sexo.FEMININO) PISO_FEMININO else PISO_MASCULINO, gastoDaFormula.roundToInt())
 
-        var kcal = gasto * objetivo.fatorCalorias + perfil.ajusteKcal
-        // Quem nao pode ter deficit tambem nao recebe ajuste para baixo.
+        var kcal = gasto * objetivo.fatorCalorias
         if (avisos.isNotEmpty()) kcal = max(kcal, gasto)
         val menorPeloRitmo = gasto - pesoKg * PERDA_MAXIMA_SEMANAL * KCAL_POR_KG / 7
         if (kcal < menorPeloRitmo) { kcal = menorPeloRitmo; avisos += Aviso.RITMO_LIMITADO }

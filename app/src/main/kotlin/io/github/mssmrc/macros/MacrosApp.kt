@@ -5,6 +5,7 @@ import android.content.Context
 import io.github.mssmrc.macros.dados.AlimentoRepositorio
 import io.github.mssmrc.macros.dados.BackupRepositorio
 import io.github.mssmrc.macros.dados.BancoDados
+import io.github.mssmrc.macros.dados.CorrecaoRepositorio
 import io.github.mssmrc.macros.dados.DiarioRepositorio
 import io.github.mssmrc.macros.dados.PerfilRepositorio
 import io.github.mssmrc.macros.dados.Preferencias
@@ -18,6 +19,7 @@ import io.github.mssmrc.macros.dados.treinos.FonteTreinos
 import io.github.mssmrc.macros.dados.treinos.HealthConnect
 import io.github.mssmrc.macros.dados.treinos.LeituraTreinos
 import io.github.mssmrc.macros.dados.treinos.TreinoRepositorio
+import io.github.mssmrc.macros.dados.versao.Versoes
 import io.github.mssmrc.macros.lembretes.Agendador
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -47,6 +49,8 @@ class Dependencias(
     val alimentos = AlimentoRepositorio(banco)
     val perfil = PerfilRepositorio(banco, preferencias, hoje)
     val treinos = TreinoRepositorio(banco, perfil, preferencias, fonteTreinos) { ligado -> LeituraTreinos.agendar(contexto, ligado) }
+    val correcao = CorrecaoRepositorio(perfil, diario, treinos, hoje)
+    val versoes = Versoes(preferencias)
     val backup = BackupRepositorio(banco, preferencias)
     val drive = BackupDrive(contaGoogle, clienteDrive, backup, preferencias) { ligado -> BackupDiario.agendar(contexto, ligado) }
     val lembretes = Agendador(contexto, diario, preferencias)

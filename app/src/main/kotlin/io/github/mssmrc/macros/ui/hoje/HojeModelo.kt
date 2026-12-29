@@ -11,6 +11,7 @@ import io.github.mssmrc.macros.nucleo.diario.PratoFavorito
 import io.github.mssmrc.macros.nucleo.diario.Refeicao
 import io.github.mssmrc.macros.nucleo.diario.RegrasRefeicao
 import io.github.mssmrc.macros.nucleo.perfil.Metas
+import io.github.mssmrc.macros.nucleo.perfil.SugestaoMeta
 import io.github.mssmrc.macros.nucleo.treino.TipoTreino
 import io.github.mssmrc.macros.nucleo.treino.TreinoContado
 import io.github.mssmrc.macros.ui.comoEstado
@@ -18,6 +19,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
@@ -71,6 +73,13 @@ class HojeModelo(private val dep: Dependencias) : ViewModel() {
             estado.copy(pratosQueCabem = pratos.filter { it.nutrientes.kcal <= estado.restante }.sortedByDescending { it.nutrientes.proteina }.take(4))
         }
     }.comoEstado(this, null)
+
+    val versaoNova = dep.versoes.nova.comoEstado(this, null)
+    val sugestao = dep.correcao.situacao.map { it?.sugestao }.comoEstado(this, null)
+
+    fun dispensarVersao(versao: String) { viewModelScope.launch { dep.versoes.dispensar(versao) } }
+    fun aceitarMeta(s: SugestaoMeta) { viewModelScope.launch { dep.correcao.aceitar(s) } }
+    fun adiarMeta() { viewModelScope.launch { dep.correcao.adiar() } }
 
     fun irPara(dia: LocalDate) {
         val hoje = estado.value?.hoje ?: return

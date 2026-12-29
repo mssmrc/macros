@@ -21,8 +21,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.mssmrc.macros.nucleo.alimento.Texto
+import io.github.mssmrc.macros.nucleo.perfil.CorrecaoMeta
 import io.github.mssmrc.macros.nucleo.perfil.Perfil
 import io.github.mssmrc.macros.nucleo.perfil.Sexo
+import io.github.mssmrc.macros.nucleo.perfil.SituacaoCorrecao
 import io.github.mssmrc.macros.ui.Formato
 import io.github.mssmrc.macros.ui.componentes.*
 import io.github.mssmrc.macros.ui.modelo
@@ -37,11 +39,12 @@ enum class Ajuste { REFEICOES, TREINOS, APARENCIA, BACKUP, SOBRE }
 fun PerfilTela(aoAbrirAjustes: () -> Unit) {
     val modelo = modelo { dep, _ -> PerfilModelo(dep) }
     val estado by modelo.estado.collectAsStateWithLifecycle()
-    estado?.let { PerfilConteudo(it, modelo::salvar, aoAbrirAjustes) }
+    val correcao by modelo.correcao.collectAsStateWithLifecycle()
+    estado?.let { PerfilConteudo(it, correcao, modelo::salvar, modelo::desfazerCorrecao, aoAbrirAjustes) }
 }
 
 @Composable
-fun PerfilConteudo(e: EstadoPerfil, aoSalvar: (Perfil) -> Unit, aoAbrirAjustes: () -> Unit) {
+fun PerfilConteudo(e: EstadoPerfil, correcao: SituacaoCorrecao?, aoSalvar: (Perfil) -> Unit, aoDesfazerCorrecao: () -> Unit, aoAbrirAjustes: () -> Unit) {
     val p = e.perfil
     val m = e.resultado.metas
     Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
@@ -69,7 +72,19 @@ fun PerfilConteudo(e: EstadoPerfil, aoSalvar: (Perfil) -> Unit, aoAbrirAjustes: 
             EscolhaRotina(p.atividade) { aoSalvar(p.copy(atividade = it)) }
             TextoSuave("Taxa basal de ${Formato.inteiro(e.resultado.taxaBasal)} kcal. Gasto diário de ${Formato.inteiro(e.resultado.gasto)} kcal.", Modifier.padding(top = 8.dp))
         }
+        Secao("Meta conferida pelo seu peso") {
+            Text(textoCorrecao(p.ajusteKcal, correcao))
+            if (p.ajusteKcal != 0) BotaoTexto("Voltar à meta calculada", aoDesfazerCorrecao)
+        }
     }
+}
+
+internal fun textoCorrecao(ajuste: Int, s: SituacaoCorrecao?): String = when {
+    ajuste != 0 -> "Seu gasto foi corrigido em ${if (ajuste < 0) "−" else "+"}${Formato.inteiro(kotlin.math.abs(ajuste))} kcal por dia, com base na sua balança."
+    s?.sugestao != null -> "Há uma sugestão de acerto na tela Hoje."
+    s == null || !s.temDados -> "Nas próximas semanas, o app compara o que você come com o que a balança mostra e sugere um acerto. " +
+        "Para isso, precisa de ${CorrecaoMeta.PESAGENS_MINIMAS} pesagens em 3 semanas (você tem ${s?.pesagens ?: 0}) e de ${CorrecaoMeta.DIAS_MINIMOS} dias bem registrados (você tem ${s?.diasCompletos ?: 0})."
+    else -> "Sua meta combina com o que a balança mostra. O app continua conferindo."
 }
 
 @Composable

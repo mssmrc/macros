@@ -9,13 +9,15 @@ App Android, grátis e de código aberto, para registrar o que você come e acom
 - 733 alimentos em medidas brasileiras (colher de sopa, concha, copo), mais os que você cadastrar.
 - Mostra quanto ainda cabe hoje e o saldo da semana.
 - Lê os treinos do relógio pelo Health Connect (Zepp, Samsung Health, Mi Fitness e outros) ou deixa registrar à mão, e desconta parte das calorias do que foi comido no dia.
+- Depois de algumas semanas, compara a meta com o que a balança mostra e sugere um acerto.
+- Avisa quando há versão nova.
 - Pratos favoritos, repetir refeição, lembretes, curva de peso e dias seguidos de registro.
 - Modo claro e escuro e seis cores.
 - Backup em arquivo ou, com login opcional do Google, uma cópia por dia no Drive da pessoa.
 
 ## Instalar
 
-Baixe o `.apk`, abra no celular e aceite instalar apps desta origem. Precisa de Android 8 ou mais novo.
+Baixe o [macros.apk](https://github.com/mssmrc/macros/releases/latest/download/macros.apk), abra no celular e aceite instalar apps desta origem. Precisa de Android 8 ou mais novo.
 
 ## Compilar
 

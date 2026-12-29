@@ -20,6 +20,15 @@ Quando há muito excesso de gordura, as contas por kg usam um peso de referênci
 
 Não afrouxe esses limites sem conversar com um profissional de saúde.
 
+## Correção pelo peso real (`perfil/CorrecaoMeta.kt`)
+A fórmula erra para muita gente. Com quatro semanas de dados dá para medir: gasto real = calorias por dia (já sem os treinos) − variação do peso em kg por dia × 7.700.
+
+- **Dados mínimos:** 4 pesagens em pelo menos 20 dias e 14 dias com 60% da meta ou mais registrados.
+- **Certeza:** só sugere quando a diferença passa de 1,5 vez a margem de erro da reta das pesagens, com oscilação mínima de 0,4 kg. Quem se pesa mais vezes recebe a sugestão com diferenças menores.
+- **Cautela:** corrige metade da diferença, até 200 kcal por vez e 20% do gasto no total, com duas semanas entre uma sugestão e outra. Metade porque comida esquecida no registro parece gasto menor.
+- **Escolha da pessoa:** nada muda sem ela aceitar, e dá para desfazer no Perfil. Mudar rotina, altura, idade, sexo ou gordura zera a correção, que valia para a conta antiga.
+- **Limites:** o piso de calorias e o ritmo máximo continuam valendo. Menores de 18, gestantes e lactantes não recebem sugestão, e quem está abaixo do peso não recebe correção para baixo.
+
 ## Gordura corporal (`perfil/GorduraCorporal.kt`)
 Por medidas: método da Marinha dos EUA (Hodgdon e Beckett, 1984). As figuras são uma aproximação visual.
 

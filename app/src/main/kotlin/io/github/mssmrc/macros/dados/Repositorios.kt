@@ -16,6 +16,7 @@ import io.github.mssmrc.macros.nucleo.peso.TendenciaPeso
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
@@ -99,7 +100,7 @@ class PerfilRepositorio(private val banco: BancoDados, private val preferencias:
         if (perfil == null || peso == null) null else CalculadoraMetas.calcular(perfil, peso, dia)
     }
 
-    suspend fun salvar(perfil: Perfil) = preferencias.salvarPerfil(perfil)
+    suspend fun salvar(perfil: Perfil) = preferencias.salvarPerfil(preferencias.perfil.first()?.comNovosDados(perfil) ?: perfil)
     suspend fun pesar(dia: LocalDate, kg: Double) = banco.pesagens().salvar(PesagemEntidade(dia, kg))
     suspend fun apagarPesagem(dia: LocalDate) = banco.pesagens().apagar(dia)
 }
