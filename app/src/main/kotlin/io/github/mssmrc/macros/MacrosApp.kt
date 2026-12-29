@@ -14,6 +14,10 @@ import io.github.mssmrc.macros.dados.drive.BackupDrive
 import io.github.mssmrc.macros.dados.drive.ContaGoogle
 import io.github.mssmrc.macros.dados.drive.ContaGooglePlay
 import io.github.mssmrc.macros.dados.drive.DriveCliente
+import io.github.mssmrc.macros.dados.treinos.FonteTreinos
+import io.github.mssmrc.macros.dados.treinos.HealthConnect
+import io.github.mssmrc.macros.dados.treinos.LeituraTreinos
+import io.github.mssmrc.macros.dados.treinos.TreinoRepositorio
 import io.github.mssmrc.macros.lembretes.Agendador
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -37,10 +41,12 @@ class Dependencias(
     val hoje: Flow<LocalDate> = dataDeHoje(),
     contaGoogle: ContaGoogle = ContaGooglePlay(contexto),
     clienteDrive: DriveCliente = DriveCliente(),
+    fonteTreinos: FonteTreinos = HealthConnect(contexto),
 ) {
     val diario = DiarioRepositorio(banco)
     val alimentos = AlimentoRepositorio(banco)
     val perfil = PerfilRepositorio(banco, preferencias, hoje)
+    val treinos = TreinoRepositorio(banco, perfil, preferencias, fonteTreinos) { ligado -> LeituraTreinos.agendar(contexto, ligado) }
     val backup = BackupRepositorio(banco, preferencias)
     val drive = BackupDrive(contaGoogle, clienteDrive, backup, preferencias) { ligado -> BackupDiario.agendar(contexto, ligado) }
     val lembretes = Agendador(contexto, diario, preferencias)

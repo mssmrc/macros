@@ -28,9 +28,9 @@ Inclua uma linha em `ui/tema/Paleta.kt`. O `PaletaTest` avisa se algum texto fic
 Nunca mude uma tabela sem migração: o app de quem já usa fecharia ao abrir.
 1. Altere a entidade em `dados/Entidades.kt`.
 2. Aumente `version` em `dados/BancoDados.kt`.
-3. Escreva a migração em `MIGRACOES`, por exemplo:
+3. Tabela ou coluna nova com valor padrão: inclua `AutoMigration(2, 3)` em `autoMigrations` e o Room faz o resto. Se precisar mexer nos dados, escreva a migração em `MIGRACOES`, por exemplo:
    ```kotlin
-   object : Migration(1, 2) {
+   object : Migration(2, 3) {
        override fun migrate(db: SupportSQLiteDatabase) = db.execSQL("ALTER TABLE registros ADD COLUMN nota TEXT")
    }
    ```
@@ -40,8 +40,14 @@ Nunca mude uma tabela sem migração: o app de quem já usa fecharia ao abrir.
 ### Novo destino de backup
 Crie uma classe com a interface `DestinoBackup` (`gravar` e `ler`), em `dados/BackupRepositorio.kt`, e chame `backup.exportar(destino)`. O conteúdo do backup não muda. O Google Drive é um exemplo pronto: veja [google-drive.md](google-drive.md).
 
-### Nova fonte de treinos ou IA
-Crie a classe em `dados/`, ligue em `Dependencias` (`MacrosApp.kt`) e use no modelo da tela. `Metas.comExtra` já soma as calorias de treino à meta. Chaves de API nunca entram no Git nem no backup.
+### Treinos
+- **Outra fonte:** crie uma classe com a interface `FonteTreinos` (`dados/treinos/`) e troque em `Dependencias`. O `TreinosTest` mostra uma fonte de mentira.
+- **Tipo novo:** uma linha em `TipoTreino` (núcleo) e, se o relógio informar esse tipo, uma em `HealthConnect.tipo`.
+- **Nome de app novo:** uma linha em `HealthConnect.APPS`.
+- **Quando lê:** ao abrir o app (`MainActivity`), de hora em hora se a pessoa permitiu (`LeituraTreinos`) e no botão "Sincronizar agora".
+
+### IA
+Crie a classe em `dados/` e ligue em `Dependencias` (`MacrosApp.kt`). Chaves de API nunca entram no Git nem no backup.
 
 ### Atualizar bibliotecas
 As versões ficam todas em `gradle/libs.versions.toml`. Troque uma por vez e rode os testes.

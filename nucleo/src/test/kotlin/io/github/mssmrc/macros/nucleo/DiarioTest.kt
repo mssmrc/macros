@@ -44,6 +44,8 @@ class DiarioTest {
         assertEquals(1950, pouco.sugestaoPorDia)
         assertEquals(2800, pouco.consumido)
 
+        // Comeu 300 a mais em um dia com 300 de treino: esta na meta.
+        assertEquals(0, MetaSemanal.calcular(terca, 2000, 1500, mapOf(segunda to 2300.0), mapOf(segunda to 300)).saldo)
         assertEquals(1700, MetaSemanal.calcular(terca, 2000, 1500, mapOf(segunda to 9000.0)).sugestaoPorDia)
         assertEquals(1900, MetaSemanal.calcular(terca, 2000, 1900, mapOf(segunda to 9000.0)).sugestaoPorDia)
         // Dia quase sem registro nao vira credito de calorias.

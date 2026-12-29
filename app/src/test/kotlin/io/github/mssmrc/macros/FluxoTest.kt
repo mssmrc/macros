@@ -81,6 +81,10 @@ open class FluxoTest {
         app.waitUntilAtLeastOneExists(hasText("338 kcal"), 15_000); tocar("Almoço"); foto("11-hoje"); esperar("2 unidades, 100 g")
         rolarETocar("Pratos favoritos que ainda cabem"); foto("12-hoje-fim")
 
+        rolarETocar("Registrar treino"); rolarETocar("Corrida"); digitar("Minutos", "30"); foto("12b-treino"); rolarETocar("Salvar treino")
+        esperar("dos treinos"); rolarETocar("Corrida"); esperar("Contar na meta"); foto("12c-treino-aberto")
+        rolarETocar("Fechar"); app.waitUntilDoesNotExist(hasText("Contar na meta"), 5_000)
+
         tocar("Progresso"); esperar("Meta da semana"); foto("13-progresso")
         tocar("Pesar hoje"); foto("14-pesar"); tocar("Salvar")
         tocar("Alimentos"); esperar("Ovo com arroz"); foto("15-alimentos")
@@ -92,6 +96,10 @@ open class FluxoTest {
         app.onNodeWithContentDescription("Voltar").performClick()
         rolarETocar("Backup e conta Google"); esperar("Entrar com o Google"); foto("20-backup")
         app.onNodeWithContentDescription("Voltar").performClick()
+        rolarETocar("Treinos e relógio"); esperar("Quanto do treino conta"); foto("21-relogio")
+        app.onNodeWithContentDescription("Voltar").performClick()
+        rolarETocar("Contar um problema"); digitar("O que aconteceu", "O botão não abre"); foto("22-problema"); rolarETocar("Fechar")
+        app.waitUntilDoesNotExist(hasText("O que aconteceu", substring = true), 5_000)
         rolarETocar("Refeições e lembretes"); esperar("Suas refeições"); tocar("Jantar"); foto("19-refeicao")
         app.onNodeWithText("Editar refeição").assertExists()
     }

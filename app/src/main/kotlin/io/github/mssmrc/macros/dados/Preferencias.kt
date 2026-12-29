@@ -25,6 +25,9 @@ enum class ModoTema(val nome: String) { AUTOMATICO("Automático"), CLARO("Claro"
 /** [cor] guarda o id de uma Paleta (ui/tema/Paleta.kt). */
 data class Aparencia(val modo: ModoTema = ModoTema.AUTOMATICO, val cor: String = "beterraba")
 
+/** [parte]: por cento das calorias do treino que entra na meta. [origem]: unico app aceito; nulo aceita todos. */
+data class AjusteTreinos(val parte: Int = 50, val origem: String? = null, val ultimaLeitura: Instant? = null)
+
 /** Perfil e ajustes simples, em DataStore. */
 class Preferencias(private val armazem: DataStore<Preferences>) {
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
@@ -43,6 +46,14 @@ class Preferencias(private val armazem: DataStore<Preferences>) {
     val drive: Flow<EstadoDrive> = armazem.data.map { p ->
         EstadoDrive(p[DRIVE_LIGADO] ?: false, p[DRIVE_EMAIL], p[DRIVE_ULTIMA]?.let(Instant::ofEpochMilli), p[DRIVE_PAUSADO] ?: false)
     }.distinctUntilChanged()
+
+    val treinos: Flow<AjusteTreinos> = armazem.data.map { p ->
+        AjusteTreinos(p[TREINO_PARTE]?.toIntOrNull()?.coerceIn(0, 100) ?: AjusteTreinos().parte, p[TREINO_ORIGEM], p[TREINO_LEITURA]?.let(Instant::ofEpochMilli))
+    }.distinctUntilChanged()
+
+    suspend fun salvarParteTreino(parte: Int) = gravar { it[TREINO_PARTE] = parte.toString() }
+    suspend fun salvarOrigemTreino(origem: String?) = gravar { if (origem == null) it.remove(TREINO_ORIGEM) else it[TREINO_ORIGEM] = origem }
+    suspend fun salvarLeituraTreinos(quando: Instant) = gravar { it[TREINO_LEITURA] = quando.toEpochMilli() }
 
     suspend fun ligarDrive(email: String?) = gravar { p ->
         p[DRIVE_LIGADO] = true
@@ -67,12 +78,12 @@ class Preferencias(private val armazem: DataStore<Preferences>) {
 
     /** O que vai no backup alem do perfil. */
     suspend fun exportar(): Map<String, String> = armazem.data.first().let { p ->
-        listOf(MODO, COR).mapNotNull { c -> p[c]?.let { c.name to it } }.toMap()
+        NO_BACKUP.mapNotNull { c -> p[c]?.let { c.name to it } }.toMap()
     }
 
     suspend fun importar(perfil: Perfil?, valores: Map<String, String>) = gravar { p ->
         if (perfil == null) p.remove(PERFIL) else p[PERFIL] = json.encodeToString(Perfil.serializer(), perfil)
-        listOf(MODO, COR).forEach { c -> valores[c.name]?.let { p[c] = it } }
+        NO_BACKUP.forEach { c -> valores[c.name]?.let { p[c] = it } }
     }
 
     private suspend fun gravar(mudar: (androidx.datastore.preferences.core.MutablePreferences) -> Unit) {
@@ -88,7 +99,13 @@ class Preferencias(private val armazem: DataStore<Preferences>) {
         val DRIVE_EMAIL = stringPreferencesKey("driveEmail")
         val DRIVE_ULTIMA = longPreferencesKey("driveUltimaCopia")
         val DRIVE_PAUSADO = booleanPreferencesKey("drivePausado")
+        val TREINO_PARTE = stringPreferencesKey("treinoParte")
+        val TREINO_ORIGEM = stringPreferencesKey("treinoOrigem")
+        val TREINO_LEITURA = longPreferencesKey("treinoLeitura")
         val INSTALACAO = stringPreferencesKey("instalacao")
         val ULTIMO_BACKUP = stringPreferencesKey("ultimoBackup")
+
+        /** Ajustes que vao no backup. */
+        val NO_BACKUP = listOf(MODO, COR, TREINO_PARTE, TREINO_ORIGEM)
     }
 }

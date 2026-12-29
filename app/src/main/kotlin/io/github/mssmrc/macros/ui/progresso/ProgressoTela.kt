@@ -146,7 +146,7 @@ private fun Semana(e: EstadoProgresso) {
             val altura = (kcal / maximo * size.height).toFloat()
             if (altura > 0) {
                 val esquerda = i * (largura + vao)
-                val cor = when { dia == e.hoje -> c.textoSuave.copy(alpha = 0.45f); kcal > e.metaKcal * 1.05 -> c.proteina; else -> c.carbo }
+                val cor = when { dia == e.hoje -> c.textoSuave.copy(alpha = 0.45f); kcal > (e.metaKcal + (e.treinoPorDia[dia] ?: 0)) * 1.05 -> c.proteina; else -> c.carbo }
                 drawPath(Path().apply { addRoundRect(RoundRect(Rect(esquerda, size.height - altura, esquerda + largura, size.height), topLeft = raio, topRight = raio)) }, cor)
             }
         }
@@ -156,7 +156,8 @@ private fun Semana(e: EstadoProgresso) {
     Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         dias.forEach { Text(if (it == e.hoje) "hoje" else Formato.diaDaSemana(it), Modifier.weight(1f), textAlign = TextAlign.Center, maxLines = 1, softWrap = false, style = MaterialTheme.typography.bodyMedium) }
     }
-    TextoSuave("Linha tracejada: meta de ${Formato.inteiro(e.metaKcal)} kcal por dia. A semana conta de segunda a domingo.", Modifier.padding(top = 8.dp))
+    TextoSuave("Linha tracejada: meta de ${Formato.inteiro(e.metaKcal)} kcal por dia. A semana conta de segunda a domingo." +
+        if (e.treinoPorDia.isEmpty()) "" else " Os treinos somaram ${Formato.inteiro(e.treinoPorDia.values.sum())} kcal nestes 7 dias.", Modifier.padding(top = 8.dp))
 }
 
 @Composable

@@ -24,6 +24,7 @@ object Icones {
     val Avancar = icone("M9 5l7 7-7 7")
     val Certo = icone("M5 12l5 5 9-10")
     val Estrela = icone("M12 4l2.4 5 5.6.7-4.100 3.800 1.100 5.500L12 16.300 7 19l1.100-5.500L4 9.700 9.600 9z")
+    val Treino = icone("M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10")
     val Lixeira = icone("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5")
 
     private fun icone(caminho: String) = ImageVector.Builder(

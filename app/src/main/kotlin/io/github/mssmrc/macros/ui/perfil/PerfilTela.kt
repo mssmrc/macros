@@ -24,6 +24,7 @@ import io.github.mssmrc.macros.nucleo.alimento.Texto
 import io.github.mssmrc.macros.nucleo.perfil.Perfil
 import io.github.mssmrc.macros.nucleo.perfil.Sexo
 import io.github.mssmrc.macros.ui.Formato
+import io.github.mssmrc.macros.ui.ajustes.FolhaProblema
 import io.github.mssmrc.macros.ui.componentes.*
 import io.github.mssmrc.macros.ui.modelo
 import io.github.mssmrc.macros.ui.tema.Paleta
@@ -32,7 +33,7 @@ import java.time.LocalDate
 
 /** Telas abertas a partir do Perfil. @Keep porque a navegacao procura este enum pelo nome no APK final. */
 @Keep
-enum class Ajuste { REFEICOES, APARENCIA, BACKUP, SOBRE }
+enum class Ajuste { REFEICOES, TREINOS, APARENCIA, BACKUP, SOBRE }
 
 @Composable
 fun PerfilTela(aoAbrir: (Ajuste) -> Unit) {
@@ -44,6 +45,7 @@ fun PerfilTela(aoAbrir: (Ajuste) -> Unit) {
 @Composable
 fun PerfilConteudo(e: EstadoPerfil, aoSalvar: (Perfil) -> Unit, aoAbrir: (Ajuste) -> Unit) {
     var editandoDados by rememberSaveable { mutableStateOf(false) }
+    var contandoProblema by rememberSaveable { mutableStateOf(false) }
     val p = e.perfil
     val m = e.resultado.metas
     Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
@@ -74,11 +76,14 @@ fun PerfilConteudo(e: EstadoPerfil, aoSalvar: (Perfil) -> Unit, aoAbrir: (Ajuste
         Secao("Dados e ajustes") {
             LinhaAjuste("Seus dados", "${p.idade(LocalDate.now())} anos, ${Texto.numero(p.alturaCm)} cm") { editandoDados = true }
             LinhaAjuste("Refeições e lembretes", "Nomes, horários e avisos") { aoAbrir(Ajuste.REFEICOES) }
+            LinhaAjuste("Treinos e relógio", "Sincronizar e escolher quanto conta") { aoAbrir(Ajuste.TREINOS) }
             LinhaAjuste("Aparência", "${e.aparencia.modo.nome}, ${Paleta.porId(e.aparencia.cor).nome}") { aoAbrir(Ajuste.APARENCIA) }
             LinhaAjuste("Backup e conta Google", textoBackup(e)) { aoAbrir(Ajuste.BACKUP) }
+            LinhaAjuste("Contar um problema", "Mande por WhatsApp ou e-mail") { contandoProblema = true }
             LinhaAjuste("Sobre o app", "Fontes, licença e privacidade", divisor = false) { aoAbrir(Ajuste.SOBRE) }
         }
     }
+    if (contandoProblema) FolhaProblema { contandoProblema = false }
     if (editandoDados) FolhaDados(p, { aoSalvar(it); editandoDados = false }) { editandoDados = false }
 }
 

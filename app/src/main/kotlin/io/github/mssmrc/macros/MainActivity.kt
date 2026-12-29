@@ -17,8 +17,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import io.github.mssmrc.macros.dados.Aparencia
 import io.github.mssmrc.macros.ui.Navegacao
 import io.github.mssmrc.macros.ui.NavegacaoInicial
@@ -39,6 +41,8 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) lerLembrete(intent)
         val dep = (application as MacrosApp).dependencias
         lifecycleScope.launch { dep.lembretes.reagendar() }
+
+        lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { dep.treinos.sincronizarSePassouTempo() } }
 
         setContent { AppMacros(dep, refeicaoDoLembrete) { refeicaoDoLembrete = null } }
     }

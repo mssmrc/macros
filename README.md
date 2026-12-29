@@ -8,6 +8,7 @@ App Android, grátis e de código aberto, para registrar o que você come e acom
 - Registro digitando: "2 ovos" ou "150 g de arroz" já traz o alimento com a quantidade.
 - 733 alimentos em medidas brasileiras (colher de sopa, concha, copo), mais os que você cadastrar.
 - Mostra quanto ainda cabe hoje e o saldo da semana.
+- Lê os treinos do relógio pelo Health Connect (Zepp, Samsung Health, Mi Fitness e outros) ou deixa registrar à mão, e soma parte das calorias à meta.
 - Pratos favoritos, repetir refeição, lembretes, curva de peso e dias seguidos de registro.
 - Modo claro e escuro e seis cores.
 - Backup em arquivo ou, com login opcional do Google, uma cópia por dia no Drive da pessoa.

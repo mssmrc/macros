@@ -1,6 +1,7 @@
 package io.github.mssmrc.macros.dados
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -16,15 +17,17 @@ import kotlinx.serialization.json.Json
 import java.time.LocalDate
 
 /**
- * Banco local. Ao mudar uma tabela, aumente [version] e inclua a migracao em [MIGRACOES];
+ * Banco local. Ao mudar uma tabela, aumente [version] e inclua a migracao em autoMigrations ou [MIGRACOES];
  * o esquema de cada versao fica salvo em app/schemas. Passo a passo em docs/manutencao.md.
  */
 @Database(
     entities = [
         RefeicaoEntidade::class, RegistroEntidade::class, PesagemEntidade::class,
-        MeuAlimentoEntidade::class, PratoFavoritoEntidade::class,
+        MeuAlimentoEntidade::class, PratoFavoritoEntidade::class, TreinoEntidade::class,
     ],
-    version = 1,
+    version = 2,
+    // Tabela ou coluna nova: o Room escreve a migracao sozinho, comparando os arquivos de app/schemas.
+    autoMigrations = [AutoMigration(1, 2)],
 )
 @TypeConverters(Conversores::class)
 abstract class BancoDados : RoomDatabase() {
@@ -33,6 +36,7 @@ abstract class BancoDados : RoomDatabase() {
     abstract fun pesagens(): PesagemDao
     abstract fun meusAlimentos(): MeuAlimentoDao
     abstract fun pratos(): PratoFavoritoDao
+    abstract fun treinos(): TreinoDao
 
     companion object {
         private val MIGRACOES = arrayOf<androidx.room.migration.Migration>()

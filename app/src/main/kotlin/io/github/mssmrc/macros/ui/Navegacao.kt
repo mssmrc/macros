@@ -50,6 +50,7 @@ import io.github.mssmrc.macros.ui.perfil.PerfilTela
 import io.github.mssmrc.macros.ui.progresso.ProgressoTela
 import io.github.mssmrc.macros.ui.registrar.RegistrarTela
 import io.github.mssmrc.macros.ui.tema.Tema
+import io.github.mssmrc.macros.ui.treinos.TreinosTela
 import java.time.LocalDate
 import java.time.LocalTime
 import kotlinx.serialization.Serializable
@@ -99,7 +100,7 @@ fun Navegacao(refeicaoDaHora: () -> Long, registrarRefeicao: Long?, aoAtenderLem
 
     Column(Modifier.fillMaxSize().background(Tema.cores.fundo)) {
         NavHost(nav, RotaHoje, Modifier.weight(1f)) {
-            composable<RotaHoje> { HojeTela({ dia, id, editar -> registrar(dia, id, editar) }, { nav.navigate(RotaAjuste(Ajuste.REFEICOES)) }, { nav.irParaAba(RotaProgresso) }) }
+            composable<RotaHoje> { HojeTela({ dia, id, editar -> registrar(dia, id, editar) }, { nav.navigate(RotaAjuste(Ajuste.REFEICOES)) }, { nav.irParaAba(RotaProgresso) }, { nav.navigate(RotaAjuste(Ajuste.TREINOS)) }) }
             composable<RotaProgresso> { ProgressoTela() }
             composable<RotaAlimentos> { AlimentosTela() }
             composable<RotaPerfil> { PerfilTela { nav.navigate(RotaAjuste(it)) } }
@@ -108,6 +109,7 @@ fun Navegacao(refeicaoDaHora: () -> Long, registrarRefeicao: Long?, aoAtenderLem
                 val voltar: () -> Unit = { nav.popBackStack() }
                 when (e.toRoute<RotaAjuste>().ajuste) {
                     Ajuste.REFEICOES -> RefeicoesTela(voltar)
+                    Ajuste.TREINOS -> TreinosTela(voltar)
                     Ajuste.APARENCIA -> AparenciaTela(voltar)
                     Ajuste.BACKUP -> BackupTela(aoVoltar = voltar)
                     Ajuste.SOBRE -> SobreTela(voltar)

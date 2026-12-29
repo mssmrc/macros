@@ -24,6 +24,8 @@ data class EstadoProgresso(
     val ritmoSemanal: Double?,
     val semana: SituacaoSemana,
     val kcalPorDia: Map<LocalDate, Double>,
+    /** Calorias de treino que aumentaram a meta de cada dia. */
+    val treinoPorDia: Map<LocalDate, Int>,
     val ofensiva: Ofensiva,
     val pesagens: List<Pesagem>,
 )
@@ -33,14 +35,16 @@ class ProgressoModelo(private val dep: Dependencias) : ViewModel() {
     val estado = dep.hoje.flatMapLatest { hoje ->
         combine(
             dep.perfil.metas, dep.perfil.pesagens, dep.diario.kcalPorDia(hoje.minusDays(6), hoje), dep.diario.diasComRegistro,
-        ) { metas, pesagens, kcal, dias ->
+            dep.treinos.kcalPorDia(hoje.minusDays(6), hoje),
+        ) { metas, pesagens, kcal, dias, treinos ->
             if (metas == null) null else EstadoProgresso(
                 hoje = hoje,
                 metaKcal = metas.metas.kcal,
                 pontos = TendenciaPeso.calcular(pesagens).filter { it.data > hoje.minusDays(DIAS_GRAFICO) },
                 ritmoSemanal = TendenciaPeso.ritmoSemanal(pesagens),
-                semana = MetaSemanal.calcular(hoje, metas.metas.kcal, metas.piso, kcal),
+                semana = MetaSemanal.calcular(hoje, metas.metas.kcal, metas.piso, kcal, treinos),
                 kcalPorDia = kcal,
+                treinoPorDia = treinos,
                 ofensiva = Ofensiva.calcular(dias, hoje),
                 pesagens = pesagens,
             )

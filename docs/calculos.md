@@ -23,6 +23,13 @@ Não afrouxe esses limites sem conversar com um profissional de saúde.
 ## Gordura corporal (`perfil/GorduraCorporal.kt`)
 Por medidas: método da Marinha dos EUA (Hodgdon e Beckett, 1984). As figuras são uma aproximação visual.
 
+## Treinos (`treino/Treino.kt`)
+- **Só o gasto além do repouso.** A taxa basal já está na meta. Se o relógio informa o gasto total, o app desconta a taxa basal do tempo do treino.
+- **Metade conta.** Relógios de pulso erram bastante na estimativa de calorias, muitas vezes para mais, por isso o padrão é 50%. A pessoa muda em Treinos e relógio.
+- **Sem caloria medida:** (MET − 1) × peso × horas. O MET de cada tipo está em `TipoTreino` e é um valor médio, arredondado.
+- **Dois apps, um treino.** Se treinos de apps diferentes se sobrepõem em mais da metade do tempo do mais curto, só o mais completo conta. Treino digitado sempre conta.
+- As calorias extras viram carboidrato na meta do dia (`Metas.comExtra`). Na semana, cada dia é comparado com a própria meta, já com o treino.
+
 ## Semana (`diario/MetaSemanal.kt`)
 De segunda a domingo. O que sobrou ou passou é dividido pelos dias que faltam, com ajuste de até 15% da meta por dia. Dia com menos da metade da meta conta como registro incompleto e fica fora.
 

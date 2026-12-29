@@ -14,6 +14,7 @@ import io.github.mssmrc.macros.nucleo.diario.PratoFavorito
 import io.github.mssmrc.macros.nucleo.diario.Refeicao
 import io.github.mssmrc.macros.nucleo.diario.Registro
 import io.github.mssmrc.macros.nucleo.peso.Pesagem
+import io.github.mssmrc.macros.nucleo.treino.Treino
 import java.time.LocalDate
 
 // Tabelas do banco e a conversao de cada uma para as classes do nucleo. So os repositorios usam isto.
@@ -93,3 +94,19 @@ data class PratoFavoritoEntidade(
 ) {
     fun paraNucleo() = PratoFavorito(id, nome, itens)
 }
+
+@Entity(tableName = "treinos", indices = [Index("data")])
+data class TreinoEntidade(
+    @PrimaryKey val id: String,
+    val data: LocalDate,
+    val inicio: Long,
+    val tipo: String,
+    val minutos: Int,
+    val kcal: Double?,
+    val origem: String,
+    val ignorado: Boolean,
+) {
+    fun paraNucleo() = Treino(id, data, inicio, tipo, minutos, kcal, origem, ignorado)
+}
+
+fun Treino.paraEntidade() = TreinoEntidade(id, data, inicio, tipo, minutos, kcal, origem, ignorado)

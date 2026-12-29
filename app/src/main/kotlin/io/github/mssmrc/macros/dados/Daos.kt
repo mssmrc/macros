@@ -97,3 +97,26 @@ interface PratoFavoritoDao {
     @Query("DELETE FROM pratos_favoritos WHERE id = :id") suspend fun apagar(id: Long)
     @Query("DELETE FROM pratos_favoritos") suspend fun limpar()
 }
+
+@Dao
+interface TreinoDao {
+    @Query("SELECT * FROM treinos WHERE data BETWEEN :de AND :ate ORDER BY inicio") fun observar(de: LocalDate, ate: LocalDate): Flow<List<TreinoEntidade>>
+    @Query("SELECT DISTINCT origem FROM treinos ORDER BY origem") fun observarOrigens(): Flow<List<String>>
+    @Query("SELECT * FROM treinos ORDER BY inicio") suspend fun listar(): List<TreinoEntidade>
+    @Query("SELECT * FROM treinos WHERE origem != 'manual' AND inicio >= :desde") suspend fun lidosDesde(desde: Long): List<TreinoEntidade>
+    @Upsert suspend fun salvar(treino: TreinoEntidade)
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun inserir(treinos: List<TreinoEntidade>)
+    @Query("UPDATE treinos SET ignorado = :ignorado WHERE id = :id") suspend fun ignorar(id: String, ignorado: Boolean)
+    @Query("DELETE FROM treinos WHERE id = :id") suspend fun apagar(id: String)
+    @Query("DELETE FROM treinos WHERE origem != 'manual' AND inicio >= :desde") suspend fun apagarLidosDesde(desde: Long)
+    @Query("DELETE FROM treinos") suspend fun limpar()
+
+    /** Troca os treinos lidos do periodo, sem perder o que a pessoa mandou ignorar. Devolve quantos sao novos. */
+    @Transaction
+    suspend fun trocarLidos(desde: Long, lidos: List<TreinoEntidade>): Int {
+        val antes = lidosDesde(desde).associateBy { it.id }
+        apagarLidosDesde(desde)
+        inserir(lidos.map { it.copy(ignorado = antes[it.id]?.ignorado ?: false) })
+        return lidos.count { it.id !in antes }
+    }
+}

@@ -30,13 +30,17 @@ import io.github.mssmrc.macros.ui.Formato
 import io.github.mssmrc.macros.ui.componentes.*
 import io.github.mssmrc.macros.ui.modelo
 import io.github.mssmrc.macros.ui.tema.Tema
+import io.github.mssmrc.macros.ui.treinos.SecaoTreinos
 import java.time.LocalDate
 
 @Composable
-fun HojeTela(aoRegistrar: (LocalDate, Long, editar: Boolean) -> Unit, aoEditarRefeicoes: () -> Unit, aoVerProgresso: () -> Unit) {
+fun HojeTela(aoRegistrar: (LocalDate, Long, editar: Boolean) -> Unit, aoEditarRefeicoes: () -> Unit, aoVerProgresso: () -> Unit, aoConectarRelogio: () -> Unit) {
     val modelo = modelo { dep, _ -> HojeModelo(dep) }
     val estado by modelo.estado.collectAsStateWithLifecycle()
-    estado?.let { HojeConteudo(it, modelo::irPara, aoRegistrar, modelo::registrarPrato, aoEditarRefeicoes, aoVerProgresso) }
+    estado?.let { HojeConteudo(it, modelo::irPara, aoRegistrar, modelo::registrarPrato, aoEditarRefeicoes, aoVerProgresso) {
+            SecaoTreinos(it.treinos, it.relogioConectado, modelo::registrarTreino, modelo::contarTreino, modelo::apagarTreino, aoConectarRelogio)
+        }
+    }
 }
 
 @Composable
@@ -47,6 +51,7 @@ fun HojeConteudo(
     aoRegistrarPrato: (PratoFavorito, Long) -> Unit,
     aoEditarRefeicoes: () -> Unit,
     aoVerProgresso: () -> Unit,
+    treinos: @Composable () -> Unit,
 ) {
     var pratoEscolhido by remember { mutableStateOf<PratoFavorito?>(null) }
     Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
@@ -66,6 +71,9 @@ fun HojeConteudo(
             }
             Prato(e.consumido, e.metas, Modifier.align(Alignment.CenterHorizontally).padding(vertical = 6.dp))
             RestanteDosMacros(e.consumido, e.metas)
+            if (e.kcalDosTreinos > 0) {
+                Text("Meta de ${Formato.inteiro(e.metas.kcal)} kcal, já com ${Formato.inteiro(e.kcalDosTreinos)} dos treinos", Modifier.padding(top = 10.dp), style = MaterialTheme.typography.bodyMedium)
+            }
             if (e.consumido.alcool >= 1) {
                 Text("Inclui ${Formato.inteiro(e.consumido.alcool * 7)} kcal de álcool", Modifier.padding(top = 10.dp), style = MaterialTheme.typography.bodyMedium)
             }
@@ -76,6 +84,7 @@ fun HojeConteudo(
             }
             BotaoTexto("Incluir ou mudar refeições", aoEditarRefeicoes, Modifier.padding(top = 4.dp), Icones.Mais)
         }
+        treinos()
         if (e.pratosQueCabem.isNotEmpty() && e.dia == e.hoje) Secao("Pratos favoritos que ainda cabem") {
             Cartao(cor = Tema.cores.suave) {
                 e.pratosQueCabem.forEachIndexed { i, p ->

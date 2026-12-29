@@ -11,6 +11,8 @@ import io.github.mssmrc.macros.nucleo.diario.PratoFavorito
 import io.github.mssmrc.macros.nucleo.diario.Refeicao
 import io.github.mssmrc.macros.nucleo.diario.RegrasRefeicao
 import io.github.mssmrc.macros.nucleo.perfil.Metas
+import io.github.mssmrc.macros.nucleo.treino.TipoTreino
+import io.github.mssmrc.macros.nucleo.treino.TreinoContado
 import io.github.mssmrc.macros.ui.comoEstado
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,13 +28,17 @@ data class RefeicaoDoDia(val refeicao: Refeicao, val itens: List<ItemComida>) {
 data class EstadoHoje(
     val dia: LocalDate,
     val hoje: LocalDate,
+    /** Meta do dia, ja com os treinos. */
     val metas: Metas,
     val refeicoes: List<RefeicaoDoDia>,
     val ofensiva: Ofensiva,
+    val treinos: List<TreinoContado>,
+    val relogioConectado: Boolean,
     /** Pratos favoritos que cabem nas calorias que restam. */
     val pratosQueCabem: List<PratoFavorito>,
 ) {
     val consumido: Nutrientes = refeicoes.map { it.total }.somar()
+    val kcalDosTreinos = treinos.sumOf { it.contadas }
     val restante = metas.kcal - consumido.kcal
 }
 
@@ -45,16 +51,19 @@ class HojeModelo(private val dep: Dependencias) : ViewModel() {
 
     val estado = dias.flatMapLatest { (dia, hoje) ->
         combine(
-            dep.diario.refeicoes, dep.diario.registros(dia), dep.perfil.metas, dep.diario.pratos, dep.diario.diasComRegistro,
-        ) { refeicoes, registros, metas, pratos, comRegistro ->
+            combine(dep.diario.refeicoes, dep.diario.registros(dia), ::Pair), dep.perfil.metas, dep.diario.pratos, dep.diario.diasComRegistro,
+            combine(dep.treinos.contados(dia, dia), dep.preferencias.treinos, ::Pair),
+        ) { (refeicoes, registros), metas, pratos, comRegistro, (treinos, ajuste) ->
             if (metas == null) return@combine null
             val porRefeicao = registros.groupBy({ it.refeicaoId }, { it.item })
             val estado = EstadoHoje(
                 dia = dia,
                 hoje = hoje,
-                metas = metas.metas,
+                metas = metas.metas.comExtra(treinos.sumOf { it.contadas }),
                 refeicoes = RegrasRefeicao.doDia(refeicoes, registros).map { RefeicaoDoDia(it, porRefeicao[it.id].orEmpty()) },
                 ofensiva = Ofensiva.calcular(comRegistro, hoje),
+                treinos = treinos,
+                relogioConectado = ajuste.ultimaLeitura != null,
                 pratosQueCabem = emptyList(),
             )
             estado.copy(pratosQueCabem = pratos.filter { it.nutrientes.kcal <= estado.restante }.sortedByDescending { it.nutrientes.proteina }.take(4))
@@ -70,4 +79,13 @@ class HojeModelo(private val dep: Dependencias) : ViewModel() {
         val dia = estado.value?.dia ?: return
         viewModelScope.launch { dep.diario.adicionar(dia, refeicaoId, prato.itens) }
     }
+
+    fun registrarTreino(tipo: TipoTreino, minutos: Int, kcal: Double?) {
+        val dia = estado.value?.dia ?: return
+        viewModelScope.launch { dep.treinos.adicionar(dia, tipo, minutos, kcal) }
+    }
+
+    fun contarTreino(id: String, contar: Boolean) { viewModelScope.launch { dep.treinos.ignorar(id, !contar) } }
+
+    fun apagarTreino(id: String) { viewModelScope.launch { dep.treinos.apagar(id) } }
 }

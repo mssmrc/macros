@@ -6,7 +6,21 @@ O Macros é um app de código aberto para registrar refeições e acompanhar cal
 
 ## O que fica no celular
 
-Perfil (sexo, nascimento, altura, percentual de gordura, objetivo), refeições, pesos, alimentos cadastrados e ajustes ficam guardados no próprio aparelho. O app não tem anúncios, estatísticas de uso nem rastreamento, e funciona sem conta. Se o backup do Android estiver ligado no celular, o próprio sistema pode incluir esses dados no backup da conta Google da pessoa.
+Perfil (sexo, nascimento, altura, percentual de gordura, objetivo), refeições, treinos, pesos, alimentos cadastrados e ajustes ficam guardados no próprio aparelho. O app não tem anúncios, estatísticas de uso nem rastreamento, e funciona sem conta. Se o backup do Android estiver ligado no celular, o próprio sistema pode incluir esses dados no backup da conta Google da pessoa.
+
+## Treinos do relógio (opcional)
+
+Se a pessoa conectar o Health Connect, a central de saúde do Android, o app pede para **ler** os treinos, as calorias deles e, se ela permitir, fazer essa leitura com o app fechado.
+
+- **Para que:** somar parte das calorias do treino à meta do dia. Não há outro uso.
+- **Onde ficam:** no próprio celular, e nas cópias de segurança que a pessoa fizer.
+- **O que o app não faz:** não grava nada no Health Connect, não lê outros dados de saúde e não vende, compartilha nem usa esses dados em anúncios.
+
+Para tirar o acesso, abra o Health Connect, toque em permissões de apps e escolha o Macros.
+
+## Relato de problema
+
+Em "Contar um problema", o app monta um texto com o que a pessoa escreveu, a versão do app e o modelo do celular. Ele só sai do celular se ela escolher um contato e enviar.
 
 ## Conta Google (opcional)
 
