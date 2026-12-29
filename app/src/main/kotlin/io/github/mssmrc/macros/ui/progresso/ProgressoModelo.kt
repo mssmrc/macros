@@ -24,7 +24,7 @@ data class EstadoProgresso(
     val ritmoSemanal: Double?,
     val semana: SituacaoSemana,
     val kcalPorDia: Map<LocalDate, Double>,
-    /** Calorias de treino que aumentaram a meta de cada dia. */
+    /** Calorias de treino descontadas de cada dia. */
     val treinoPorDia: Map<LocalDate, Int>,
     val ofensiva: Ofensiva,
     val pesagens: List<Pesagem>,

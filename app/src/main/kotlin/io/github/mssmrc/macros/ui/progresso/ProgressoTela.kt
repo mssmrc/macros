@@ -135,18 +135,20 @@ private fun Semana(e: EstadoProgresso) {
     val c = Tema.cores
     Text(textoSemana(e.semana.saldo, e.semana.sugestaoPorDia, e.metaKcal), Modifier.padding(bottom = 14.dp))
     val dias = (6L downTo 0).map { e.hoje.minusDays(it) }
-    val maximo = maxOf(e.metaKcal * 1.1, (e.kcalPorDia.values.maxOrNull() ?: 0.0) * 1.05)
-    val descricao = dias.joinToString { "${Formato.diaDaSemana(it)} ${Formato.inteiro(e.kcalPorDia[it] ?: 0.0)}" }
+    // Saldo do dia: o que comeu menos os treinos.
+    fun saldo(dia: LocalDate) = ((e.kcalPorDia[dia] ?: 0.0) - (e.treinoPorDia[dia] ?: 0)).coerceAtLeast(0.0)
+    val maximo = maxOf(e.metaKcal * 1.1, dias.maxOf(::saldo) * 1.05)
+    val descricao = dias.joinToString { "${Formato.diaDaSemana(it)} ${Formato.inteiro(saldo(it))}" }
     Canvas(Modifier.fillMaxWidth().height(150.dp).semantics { contentDescription = "Calorias por dia: $descricao" }) {
         val vao = 8.dp.toPx()
         val largura = (size.width - vao * 6) / 7
         val raio = CornerRadius(8.dp.toPx())
         dias.forEachIndexed { i, dia ->
-            val kcal = e.kcalPorDia[dia] ?: 0.0
+            val kcal = saldo(dia)
             val altura = (kcal / maximo * size.height).toFloat()
             if (altura > 0) {
                 val esquerda = i * (largura + vao)
-                val cor = when { dia == e.hoje -> c.textoSuave.copy(alpha = 0.45f); kcal > (e.metaKcal + (e.treinoPorDia[dia] ?: 0)) * 1.05 -> c.proteina; else -> c.carbo }
+                val cor = when { dia == e.hoje -> c.textoSuave.copy(alpha = 0.45f); kcal > e.metaKcal * 1.05 -> c.proteina; else -> c.carbo }
                 drawPath(Path().apply { addRoundRect(RoundRect(Rect(esquerda, size.height - altura, esquerda + largura, size.height), topLeft = raio, topRight = raio)) }, cor)
             }
         }
@@ -157,7 +159,7 @@ private fun Semana(e: EstadoProgresso) {
         dias.forEach { Text(if (it == e.hoje) "hoje" else Formato.diaDaSemana(it), Modifier.weight(1f), textAlign = TextAlign.Center, maxLines = 1, softWrap = false, style = MaterialTheme.typography.bodyMedium) }
     }
     TextoSuave("Linha tracejada: meta de ${Formato.inteiro(e.metaKcal)} kcal por dia. A semana conta de segunda a domingo." +
-        if (e.treinoPorDia.isEmpty()) "" else " Os treinos somaram ${Formato.inteiro(e.treinoPorDia.values.sum())} kcal nestes 7 dias.", Modifier.padding(top = 8.dp))
+        if (e.treinoPorDia.isEmpty()) "" else " As barras já descontam os treinos.", Modifier.padding(top = 8.dp))
 }
 
 @Composable

@@ -20,6 +20,7 @@ import io.github.mssmrc.macros.nucleo.perfil.Sexo
 import io.github.mssmrc.macros.nucleo.treino.TipoTreino
 import io.github.mssmrc.macros.nucleo.treino.Treino
 import io.github.mssmrc.macros.ui.ajustes.textoProblema
+import io.github.mssmrc.macros.ui.hoje.textoSaldo
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
@@ -175,4 +176,9 @@ class TreinosTest {
 
     @Test fun `relato de problema leva versao e aparelho`() =
         assertEquals("Problema no app Macros\n\nNão abre\n\nVersão ${BuildConfig.VERSION_NAME}, Samsung A54, Android 14", textoProblema(" Não abre ", "Samsung A54, Android 14"))
+
+    @Test fun `treino aparece como desconto do que comeu`() {
+        assertEquals("Comeu 2.000 − 200 dos treinos = saldo de 1.800 kcal", textoSaldo(2000.0, 200))
+        assertEquals("Comeu 0 − 184 dos treinos = saldo de −184 kcal", textoSaldo(0.0, 184))
+    }
 }

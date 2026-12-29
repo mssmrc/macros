@@ -71,8 +71,8 @@ fun TreinosConteudo(
     Secao("Quanto do treino conta") {
         Segmentado(listOf(0, 25, 50, 75, 100).map { it to "$it%" }, ajuste.parte, aoMudarParte)
         TextoSuave(
-            if (ajuste.parte == 0) "Os treinos aparecem no app, mas não mudam sua meta."
-            else "Um treino de 300 kcal libera ${300 * ajuste.parte / 100} kcal a mais no dia. Relógios costumam exagerar o gasto, por isso o padrão é 50%.",
+            if (ajuste.parte == 0) "Os treinos aparecem no app, mas não mudam seu saldo."
+            else "Um treino de 300 kcal desconta ${300 * ajuste.parte / 100} kcal do que você comeu no dia. Relógios costumam exagerar o gasto, por isso o padrão é 50%.",
             Modifier.padding(top = 8.dp),
         )
     }

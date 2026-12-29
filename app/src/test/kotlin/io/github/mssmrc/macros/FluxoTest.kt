@@ -82,8 +82,8 @@ open class FluxoTest {
         rolarETocar("Pratos favoritos que ainda cabem"); foto("12-hoje-fim")
 
         rolarETocar("Registrar treino"); rolarETocar("Corrida"); digitar("Minutos", "30"); foto("12b-treino"); rolarETocar("Salvar treino")
-        esperar("dos treinos"); rolarETocar("Corrida"); esperar("Contar na meta"); foto("12c-treino-aberto")
-        rolarETocar("Fechar"); app.waitUntilDoesNotExist(hasText("Contar na meta"), 5_000)
+        esperar("= saldo de"); rolarETocar("Corrida"); esperar("Descontar do dia"); foto("12c-treino-aberto")
+        rolarETocar("Fechar"); app.waitUntilDoesNotExist(hasText("Descontar do dia"), 5_000)
 
         tocar("Progresso"); esperar("Meta da semana"); foto("13-progresso")
         tocar("Pesar hoje"); foto("14-pesar"); tocar("Salvar")
@@ -92,6 +92,7 @@ open class FluxoTest {
         rolarETocar("Salvar"); esperar("Granola da feira")
 
         tocar("Perfil"); esperar("Sua meta"); foto("17-perfil")
+        app.onNodeWithContentDescription("Dados e ajustes").performClick(); esperar("Seus dados"); foto("17b-ajustes")
         rolarETocar("Aparência"); esperar("Cor do app"); tocar("Escuro"); tocar("Mirtilo"); Thread.sleep(300); foto("18-aparencia")
         app.onNodeWithContentDescription("Voltar").performClick()
         rolarETocar("Backup e conta Google"); esperar("Entrar com o Google"); foto("20-backup")

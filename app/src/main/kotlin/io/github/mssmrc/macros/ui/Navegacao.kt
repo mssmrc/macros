@@ -36,6 +36,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import io.github.mssmrc.macros.ui.ajustes.AjustesTela
 import io.github.mssmrc.macros.ui.ajustes.AparenciaTela
 import io.github.mssmrc.macros.ui.ajustes.BackupTela
 import io.github.mssmrc.macros.ui.ajustes.RefeicoesTela
@@ -61,6 +62,7 @@ import kotlinx.serialization.Serializable
 @Serializable object RotaAlimentos
 @Serializable object RotaPerfil
 @Serializable data class RotaRegistrar(val dia: String, val refeicaoId: Long, val editar: Boolean = false)
+@Serializable object RotaAjustes
 @Serializable data class RotaAjuste(val ajuste: Ajuste)
 @Serializable object RotaInicio
 @Serializable data class RotaRestaurar(val comGoogle: Boolean)
@@ -103,7 +105,8 @@ fun Navegacao(refeicaoDaHora: () -> Long, registrarRefeicao: Long?, aoAtenderLem
             composable<RotaHoje> { HojeTela({ dia, id, editar -> registrar(dia, id, editar) }, { nav.navigate(RotaAjuste(Ajuste.REFEICOES)) }, { nav.irParaAba(RotaProgresso) }, { nav.navigate(RotaAjuste(Ajuste.TREINOS)) }) }
             composable<RotaProgresso> { ProgressoTela() }
             composable<RotaAlimentos> { AlimentosTela() }
-            composable<RotaPerfil> { PerfilTela { nav.navigate(RotaAjuste(it)) } }
+            composable<RotaPerfil> { PerfilTela { nav.navigate(RotaAjustes) } }
+            composable<RotaAjustes> { AjustesTela({ nav.navigate(RotaAjuste(it)) }) { nav.popBackStack() } }
             composable<RotaRegistrar> { e -> e.toRoute<RotaRegistrar>().let { r -> RegistrarTela(LocalDate.parse(r.dia), r.refeicaoId, r.editar) { nav.popBackStack() } } }
             composable<RotaAjuste> { e ->
                 val voltar: () -> Unit = { nav.popBackStack() }

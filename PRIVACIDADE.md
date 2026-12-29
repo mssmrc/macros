@@ -12,7 +12,7 @@ Perfil (sexo, nascimento, altura, percentual de gordura, objetivo), refeições,
 
 Se a pessoa conectar o Health Connect, a central de saúde do Android, o app pede para **ler** os treinos, as calorias deles e, se ela permitir, fazer essa leitura com o app fechado.
 
-- **Para que:** somar parte das calorias do treino à meta do dia. Não há outro uso.
+- **Para que:** descontar parte das calorias do treino do que foi comido no dia. Não há outro uso.
 - **Onde ficam:** no próprio celular, e nas cópias de segurança que a pessoa fizer.
 - **O que o app não faz:** não grava nada no Health Connect, não lê outros dados de saúde e não vende, compartilha nem usa esses dados em anúncios.
 
@@ -35,7 +35,7 @@ Se a pessoa escolher "Entrar com o Google", o app pede uma única permissão do 
 
 - **Dados no celular:** desinstale o app ou use "Limpar dados" nas configurações do Android.
 - **Cópias no Drive:** no computador, abra o Google Drive, vá em Configurações, Gerenciar apps, Macros, Opções, e escolha excluir os dados ocultos do app.
-- **Acesso do app:** no app, em Perfil, Backup e conta Google, toque em "Sair da conta Google". Também dá para remover em [myaccount.google.com/connections](https://myaccount.google.com/connections).
+- **Acesso do app:** no app, em Perfil, toque na engrenagem, depois em Backup e conta Google, e então em "Sair da conta Google". Também dá para remover em [myaccount.google.com/connections](https://myaccount.google.com/connections).
 
 ## Contato
 

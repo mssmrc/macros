@@ -9,7 +9,11 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -79,6 +83,8 @@ class MainActivity : ComponentActivity() {
                 if (temPerfil) Navegacao(
                     { refeicaoMaisProxima(refeicoes.filter { !it.arquivada }.map { it.id to it.horario }, LocalTime.now()) }, registrar, aoAtender,
                 ) else NavegacaoInicial()
+                // Sem esta faixa, o conteudo rolado passa por tras da hora e da bateria.
+                Box(Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars).background(Tema.cores.cabecalho))
             }
         }
     }

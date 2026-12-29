@@ -32,6 +32,8 @@ import io.github.mssmrc.macros.ui.modelo
 import io.github.mssmrc.macros.ui.tema.Tema
 import io.github.mssmrc.macros.ui.treinos.SecaoTreinos
 import java.time.LocalDate
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
 @Composable
 fun HojeTela(aoRegistrar: (LocalDate, Long, editar: Boolean) -> Unit, aoEditarRefeicoes: () -> Unit, aoVerProgresso: () -> Unit, aoConectarRelogio: () -> Unit) {
@@ -72,7 +74,8 @@ fun HojeConteudo(
             Prato(e.consumido, e.metas, Modifier.align(Alignment.CenterHorizontally).padding(vertical = 6.dp))
             RestanteDosMacros(e.consumido, e.metas)
             if (e.kcalDosTreinos > 0) {
-                Text("Meta de ${Formato.inteiro(e.metas.kcal)} kcal, já com ${Formato.inteiro(e.kcalDosTreinos)} dos treinos", Modifier.padding(top = 10.dp), style = MaterialTheme.typography.bodyMedium)
+                Text(textoSaldo(e.consumido.kcal, e.kcalDosTreinos), Modifier.padding(top = 10.dp), style = MaterialTheme.typography.bodyMedium)
+                Text("Meta do dia: ${Formato.inteiro(e.metaFixa)} kcal", style = MaterialTheme.typography.bodyMedium)
             }
             if (e.consumido.alcool >= 1) {
                 Text("Inclui ${Formato.inteiro(e.consumido.alcool * 7)} kcal de álcool", Modifier.padding(top = 10.dp), style = MaterialTheme.typography.bodyMedium)
@@ -103,6 +106,12 @@ fun HojeConteudo(
             }
         }
     }
+}
+
+/** "Comeu 2.000 − 184 dos treinos = saldo de 1.816 kcal". */
+internal fun textoSaldo(comido: Double, treinos: Int): String {
+    val saldo = comido.roundToInt() - treinos
+    return "Comeu ${Formato.inteiro(comido)} − ${Formato.inteiro(treinos)} dos treinos = saldo de ${if (saldo < 0) "−" else ""}${Formato.inteiro(abs(saldo))} kcal"
 }
 
 @Composable

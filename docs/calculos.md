@@ -28,7 +28,7 @@ Por medidas: método da Marinha dos EUA (Hodgdon e Beckett, 1984). As figuras s�
 - **Metade conta.** Relógios de pulso erram bastante na estimativa de calorias, muitas vezes para mais, por isso o padrão é 50%. A pessoa muda em Treinos e relógio.
 - **Sem caloria medida:** (MET − 1) × peso × horas. O MET de cada tipo está em `TipoTreino` e é um valor médio, arredondado.
 - **Dois apps, um treino.** Se treinos de apps diferentes se sobrepõem em mais da metade do tempo do mais curto, só o mais completo conta. Treino digitado sempre conta.
-- As calorias extras viram carboidrato na meta do dia (`Metas.comExtra`). Na semana, cada dia é comparado com a própria meta, já com o treino.
+- **Na tela, o treino é um desconto:** comido − treino = saldo, comparado com a meta fixa. Por dentro dá no mesmo que aumentar o que cabe no dia, e é assim que o código faz (`Metas.comExtra`), com as calorias a mais virando carboidrato. Na semana vale a mesma conta para cada dia.
 
 ## Semana (`diario/MetaSemanal.kt`)
 De segunda a domingo. O que sobrou ou passou é dividido pelos dias que faltam, com ajuste de até 15% da meta por dia. Dia com menos da metade da meta conta como registro incompleto e fica fora.

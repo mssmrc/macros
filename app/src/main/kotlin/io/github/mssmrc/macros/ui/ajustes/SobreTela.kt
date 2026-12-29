@@ -24,5 +24,5 @@ fun SobreTela(aoVoltar: () -> Unit) = TelaInterna("Sobre o app", aoVoltar) {
 @Composable
 fun SecaoPrivacidade() {
     Secao("Privacidade") { Text("Seus dados ficam neste celular. O app não tem anúncios nem rastreamento e funciona sem internet. Se você entrar com o Google, uma cópia vai para uma pasta do seu próprio Drive, que só este app usa. Ninguém do projeto tem acesso a ela.") }
-    Secao("Treinos do relógio") { Text("Se você conectar o Health Connect, o app lê só os treinos e as calorias deles, para somar à meta do dia. Ele não grava nada lá e não envia esses dados a ninguém. Eles entram no seu backup, se você fizer um.") }
+    Secao("Treinos do relógio") { Text("Se você conectar o Health Connect, o app lê só os treinos e as calorias deles, para descontar do que você comeu. Ele não grava nada lá e não envia esses dados a ninguém. Eles entram no seu backup, se você fizer um.") }
 }

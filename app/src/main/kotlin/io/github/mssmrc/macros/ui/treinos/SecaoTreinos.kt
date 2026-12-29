@@ -51,7 +51,7 @@ fun SecaoTreinos(
 fun LinhaTreino(t: TreinoContado, antes: String = "", divisor: Boolean, aoTocar: (() -> Unit)? = null) {
     val origem = if (t.treino.manual) "digitado" else HealthConnect.nomeDoApp(t.treino.origem)
     Linha(TipoTreino.porId(t.treino.tipo).nome, detalhe = "$antes${t.treino.minutos} min, $origem", aoTocar = aoTocar, divisor = divisor) {
-        if (t.contadas > 0) Text("+${Formato.inteiro(t.contadas)} kcal", style = MaterialTheme.typography.labelLarge) else TextoSuave("não conta")
+        if (t.contadas > 0) Text("−${Formato.inteiro(t.contadas)} kcal", style = MaterialTheme.typography.labelLarge) else TextoSuave("não conta")
     }
 }
 
@@ -60,9 +60,9 @@ private fun FolhaTreino(t: TreinoContado, aoContar: (Boolean) -> Unit, aoApagar:
     Text("${t.treino.minutos} minutos e ${if (t.estimado) "cerca de " else ""}${Formato.inteiro(t.kcal)} kcal gastas.")
     when {
         t.repetido -> TextoSuave("Este treino não entra na conta: ele repete outro, ou veio de um app que você não escolheu.")
-        t.contadas > 0 -> TextoSuave("${Formato.inteiro(t.contadas)} kcal entraram na sua meta do dia. Relógios e estimativas costumam exagerar, por isso só uma parte conta.")
+        t.contadas > 0 -> TextoSuave("${Formato.inteiro(t.contadas)} kcal são descontadas do que você comeu no dia. Relógios e estimativas costumam exagerar, por isso só uma parte conta.")
     }
-    Linha("Contar na meta") { Switch(!t.treino.ignorado, aoContar, Modifier.semantics { contentDescription = "Contar na meta" }) }
+    Linha("Descontar do dia") { Switch(!t.treino.ignorado, aoContar, Modifier.semantics { contentDescription = "Descontar do dia" }) }
     if (t.treino.manual) BotaoTexto("Apagar treino", aoApagar, icone = Icones.Lixeira)
     BotaoTexto("Fechar", aoFechar)
 }

@@ -28,7 +28,7 @@ data class RefeicaoDoDia(val refeicao: Refeicao, val itens: List<ItemComida>) {
 data class EstadoHoje(
     val dia: LocalDate,
     val hoje: LocalDate,
-    /** Meta do dia, ja com os treinos. */
+    /** Quanto a pessoa pode comer no dia: a meta do perfil mais o que os treinos descontam. */
     val metas: Metas,
     val refeicoes: List<RefeicaoDoDia>,
     val ofensiva: Ofensiva,
@@ -39,6 +39,8 @@ data class EstadoHoje(
 ) {
     val consumido: Nutrientes = refeicoes.map { it.total }.somar()
     val kcalDosTreinos = treinos.sumOf { it.contadas }
+    /** Meta do perfil. E contra ela que a tela compara o saldo: comido menos treinos. */
+    val metaFixa = metas.kcal - kcalDosTreinos
     val restante = metas.kcal - consumido.kcal
 }
 

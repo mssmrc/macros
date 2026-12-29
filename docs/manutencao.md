@@ -18,7 +18,7 @@ Cada tela tem um `XModelo` (estado e ações), uma `XTela` (liga o modelo) e, qu
 
 ### Tela nova
 1. Crie a pasta em `ui/` com o modelo e a tela.
-2. Em `ui/Navegacao.kt`, crie a rota e inclua um `composable<Rota>`. Se for aba, inclua em `ABAS`. Se for uma opção do Perfil, inclua no enum `Ajuste`.
+2. Em `ui/Navegacao.kt`, crie a rota e inclua um `composable<Rota>`. Se for aba, inclua em `ABAS`. Se for uma opção de Dados e ajustes, inclua no enum `Ajuste` e em `AjustesTela`.
 3. Passe pela tela nova no `FluxoTest`.
 
 ### Cor nova
