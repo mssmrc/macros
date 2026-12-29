@@ -16,8 +16,8 @@ import java.time.Instant
 import java.time.LocalDate
 
 /**
- * Lugar onde o backup e guardado. Hoje so existe [ArquivoLocal]; para incluir outro
- * (Google Drive, por exemplo), crie uma classe com estas duas funcoes e use nas telas.
+ * Lugar onde o backup e guardado: [ArquivoLocal] ou o Google Drive (drive/BackupDrive.kt).
+ * Para incluir outro, crie uma classe com estas duas funcoes e use nas telas.
  */
 interface DestinoBackup {
     suspend fun gravar(conteudo: String)

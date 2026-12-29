@@ -90,6 +90,8 @@ open class FluxoTest {
         tocar("Perfil"); esperar("Sua meta"); foto("17-perfil")
         rolarETocar("Aparência"); esperar("Cor do app"); tocar("Escuro"); tocar("Mirtilo"); Thread.sleep(300); foto("18-aparencia")
         app.onNodeWithContentDescription("Voltar").performClick()
+        rolarETocar("Backup e conta Google"); esperar("Entrar com o Google"); foto("20-backup")
+        app.onNodeWithContentDescription("Voltar").performClick()
         rolarETocar("Refeições e lembretes"); esperar("Suas refeições"); tocar("Jantar"); foto("19-refeicao")
         app.onNodeWithText("Editar refeição").assertExists()
     }

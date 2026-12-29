@@ -46,6 +46,10 @@ private fun BroadcastReceiver.emSegundoPlano(contexto: Context, tarefa: suspend 
     }
 }
 
+fun avisarBackupParado(contexto: Context) =
+    notificar(contexto, ID_BACKUP, "O backup no Drive parou", "Abra Perfil, Backup e entre com o Google de novo.", null)
+
+private const val ID_BACKUP = -2L
 private const val CANAL = "lembretes"
 
 private fun notificar(contexto: Context, id: Long, titulo: String, texto: String, refeicaoId: Long?) {

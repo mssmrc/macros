@@ -1,0 +1,28 @@
+# Política de privacidade do Macros
+
+Atualizada em 29 de dezembro de 2026.
+
+O Macros é um app de código aberto para registrar refeições e acompanhar calorias, macronutrientes e peso.
+
+## O que fica no celular
+
+Perfil (sexo, nascimento, altura, percentual de gordura, objetivo), refeições, pesos, alimentos cadastrados e ajustes ficam guardados no próprio aparelho. O app não tem anúncios, estatísticas de uso nem rastreamento, e funciona sem conta. Se o backup do Android estiver ligado no celular, o próprio sistema pode incluir esses dados no backup da conta Google da pessoa.
+
+## Conta Google (opcional)
+
+Se a pessoa escolher "Entrar com o Google", o app pede uma única permissão do Google Drive: criar e ler os arquivos do próprio app (`drive.appdata`).
+
+- **O que é acessado:** só a pasta escondida do Macros no Drive da pessoa e o e-mail da conta, mostrado na tela de backup. O app não vê outros arquivos.
+- **Para que:** guardar uma cópia dos dados do app por dia e recuperá-los em outro celular.
+- **Quem tem acesso:** só a pessoa. A cópia vai direto do celular para o Drive dela. Os autores do app não têm servidor e não recebem nenhum dado.
+- **Uso dos dados do Google:** os dados não são vendidos, compartilhados, usados em anúncios nem para treinar inteligência artificial. O uso das informações recebidas das APIs do Google segue a [Política de Dados do Usuário dos Serviços de API do Google](https://developers.google.com/terms/api-services-user-data-policy), inclusive os requisitos de uso limitado.
+
+## Como apagar
+
+- **Dados no celular:** desinstale o app ou use "Limpar dados" nas configurações do Android.
+- **Cópias no Drive:** no computador, abra o Google Drive, vá em Configurações, Gerenciar apps, Macros, Opções, e escolha excluir os dados ocultos do app.
+- **Acesso do app:** no app, em Perfil, Backup e conta Google, toque em "Sair da conta Google". Também dá para remover em [myaccount.google.com/connections](https://myaccount.google.com/connections).
+
+## Contato
+
+Dúvidas e pedidos: abra uma questão em [github.com/mssmrc/macros/issues](https://github.com/mssmrc/macros/issues).

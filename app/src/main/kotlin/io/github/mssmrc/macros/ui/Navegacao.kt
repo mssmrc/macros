@@ -62,7 +62,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class RotaRegistrar(val dia: String, val refeicaoId: Long, val editar: Boolean = false)
 @Serializable data class RotaAjuste(val ajuste: Ajuste)
 @Serializable object RotaInicio
-@Serializable object RotaRestaurar
+@Serializable data class RotaRestaurar(val comGoogle: Boolean)
 
 private class Aba(val rota: Any, val nome: String, val icone: ImageVector)
 
@@ -78,8 +78,8 @@ private val ABAS = listOf(
 fun NavegacaoInicial() {
     val nav = rememberNavController()
     NavHost(nav, RotaInicio, Modifier.fillMaxSize().background(Tema.cores.fundo)) {
-        composable<RotaInicio> { InicioTela { nav.navigate(RotaRestaurar) } }
-        composable<RotaRestaurar> { BackupTela { nav.popBackStack() } }
+        composable<RotaInicio> { InicioTela { comGoogle -> nav.navigate(RotaRestaurar(comGoogle)) } }
+        composable<RotaRestaurar> { e -> BackupTela(entrarAoAbrir = e.toRoute<RotaRestaurar>().comGoogle) { nav.popBackStack() } }
     }
 }
 
@@ -109,7 +109,7 @@ fun Navegacao(refeicaoDaHora: () -> Long, registrarRefeicao: Long?, aoAtenderLem
                 when (e.toRoute<RotaAjuste>().ajuste) {
                     Ajuste.REFEICOES -> RefeicoesTela(voltar)
                     Ajuste.APARENCIA -> AparenciaTela(voltar)
-                    Ajuste.BACKUP -> BackupTela(voltar)
+                    Ajuste.BACKUP -> BackupTela(aoVoltar = voltar)
                     Ajuste.SOBRE -> SobreTela(voltar)
                 }
             }

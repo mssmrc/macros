@@ -37,8 +37,8 @@ Nunca mude uma tabela sem migração: o app de quem já usa fecharia ao abrir.
 4. Compile e guarde no Git o novo arquivo de `app/schemas`.
 5. Se o dado deve ir no backup, inclua o campo em `nucleo/.../backup/Backup.kt` **com valor padrão**, para os backups antigos continuarem abrindo.
 
-### Novo destino de backup (Google Drive, por exemplo)
-Crie uma classe com a interface `DestinoBackup` (`gravar` e `ler`), em `dados/BackupRepositorio.kt`, e chame `backup.exportar(destino)`. O conteúdo do backup não muda.
+### Novo destino de backup
+Crie uma classe com a interface `DestinoBackup` (`gravar` e `ler`), em `dados/BackupRepositorio.kt`, e chame `backup.exportar(destino)`. O conteúdo do backup não muda. O Google Drive é um exemplo pronto: veja [google-drive.md](google-drive.md).
 
 ### Nova fonte de treinos ou IA
 Crie a classe em `dados/`, ligue em `Dependencias` (`MacrosApp.kt`) e use no modelo da tela. `Metas.comExtra` já soma as calorias de treino à meta. Chaves de API nunca entram no Git nem no backup.

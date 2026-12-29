@@ -57,13 +57,13 @@ class InicioModelo(private val dep: Dependencias) : ViewModel() {
 
 /** Primeiro uso: quatro passos curtos ate a meta. */
 @Composable
-fun InicioTela(aoRestaurar: () -> Unit) {
+fun InicioTela(aoRestaurar: (comGoogle: Boolean) -> Unit) {
     val modelo = modelo { dep, _ -> InicioModelo(dep) }
     InicioConteudo(modelo::concluir, aoRestaurar)
 }
 
 @Composable
-fun InicioConteudo(aoConcluir: (Perfil, Double) -> Unit, aoRestaurar: () -> Unit) {
+fun InicioConteudo(aoConcluir: (Perfil, Double) -> Unit, aoRestaurar: (comGoogle: Boolean) -> Unit) {
     var passo by rememberSaveable { mutableIntStateOf(0) }
     var objetivo by rememberSaveable { mutableStateOf<Objetivo?>(null) }
     var sexo by rememberSaveable { mutableStateOf<Sexo?>(null) }
@@ -95,8 +95,9 @@ fun InicioConteudo(aoConcluir: (Perfil, Double) -> Unit, aoRestaurar: () -> Unit
                 0 -> {
                     Text("Conte seu objetivo e o app calcula calorias, proteína, carboidrato e gordura para o seu dia.")
                     EscolhaObjetivo(objetivo) { objetivo = it }
-                    TextoSuave("Tudo fica guardado só neste celular. O app não substitui médico nem nutricionista.")
-                    BotaoTexto("Já uso o app: restaurar backup", aoRestaurar)
+                    TextoSuave("Tudo fica guardado neste celular, sem precisar de conta. O app não substitui médico nem nutricionista.")
+                    BotaoContorno("Já uso o app: entrar com o Google", { aoRestaurar(true) }, Modifier.fillMaxWidth())
+                    BotaoTexto("Restaurar de um arquivo", { aoRestaurar(false) })
                 }
                 1 -> {
                     TextoSuave("O sexo biológico entra nas fórmulas de gasto e de gordura.")

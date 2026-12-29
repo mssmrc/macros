@@ -3,7 +3,9 @@ package io.github.mssmrc.macros.ui
 import io.github.mssmrc.macros.nucleo.alimento.Porcao
 import io.github.mssmrc.macros.nucleo.alimento.Texto
 import java.text.NumberFormat
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
@@ -31,6 +33,8 @@ object Formato {
         d.format(DateTimeFormatter.ofPattern("EEEE, d 'de' MMMM", brasil)).replace("-feira", "").replaceFirstChar { it.titlecase(brasil) }
 
     fun diaCurto(d: LocalDate): String = d.format(DateTimeFormatter.ofPattern("d MMM", brasil)).removeSuffix(".")
+
+    fun diaEHora(i: Instant): String = i.atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("d 'de' MMM, HH:mm", brasil)).replace(".", "")
 
     fun diaDaSemana(d: LocalDate): String = d.dayOfWeek.getDisplayName(TextStyle.SHORT, brasil).removeSuffix(".")
 

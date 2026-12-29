@@ -1,6 +1,6 @@
 # Macros
 
-App Android, grátis e de código aberto, para registrar o que você come e acompanhar calorias, proteína, carboidrato, gordura e peso. Sem anúncio, sem assinatura e sem cadastro. Os dados ficam no celular: esta versão nem pede permissão de internet.
+App Android, grátis e de código aberto, para registrar o que você come e acompanhar calorias, proteína, carboidrato, gordura e peso. Sem anúncio, sem assinatura e sem cadastro. Os dados ficam no celular. Quem quiser pode entrar com o Google para guardar uma cópia no próprio Drive.
 
 ## O que já faz
 
@@ -9,7 +9,8 @@ App Android, grátis e de código aberto, para registrar o que você come e acom
 - 733 alimentos em medidas brasileiras (colher de sopa, concha, copo), mais os que você cadastrar.
 - Mostra quanto ainda cabe hoje e o saldo da semana.
 - Pratos favoritos, repetir refeição, lembretes, curva de peso e dias seguidos de registro.
-- Modo claro e escuro, seis cores, backup em arquivo.
+- Modo claro e escuro e seis cores.
+- Backup em arquivo ou, com login opcional do Google, uma cópia por dia no Drive da pessoa.
 
 ## Instalar
 
@@ -26,7 +27,11 @@ Precisa do Android Studio atual, ou do JDK 21 com o SDK do Android.
 
 ## Mexer no código
 
-Comece por [docs/manutencao.md](docs/manutencao.md). Para alimentos, [docs/alimentos.md](docs/alimentos.md). Para fórmulas, [docs/calculos.md](docs/calculos.md).
+Comece por [docs/manutencao.md](docs/manutencao.md). Para alimentos, [docs/alimentos.md](docs/alimentos.md). Para fórmulas, [docs/calculos.md](docs/calculos.md). Para o login com Google, [docs/google-drive.md](docs/google-drive.md).
+
+## Privacidade
+
+Veja a [política de privacidade](PRIVACIDADE.md).
 
 ## Aviso
 

@@ -75,11 +75,17 @@ fun PerfilConteudo(e: EstadoPerfil, aoSalvar: (Perfil) -> Unit, aoAbrir: (Ajuste
             LinhaAjuste("Seus dados", "${p.idade(LocalDate.now())} anos, ${Texto.numero(p.alturaCm)} cm") { editandoDados = true }
             LinhaAjuste("Refeições e lembretes", "Nomes, horários e avisos") { aoAbrir(Ajuste.REFEICOES) }
             LinhaAjuste("Aparência", "${e.aparencia.modo.nome}, ${Paleta.porId(e.aparencia.cor).nome}") { aoAbrir(Ajuste.APARENCIA) }
-            LinhaAjuste("Backup", e.ultimoBackup?.let { "Último em ${Formato.diaCurto(LocalDate.parse(it))}" } ?: "Nenhum ainda") { aoAbrir(Ajuste.BACKUP) }
+            LinhaAjuste("Backup e conta Google", textoBackup(e)) { aoAbrir(Ajuste.BACKUP) }
             LinhaAjuste("Sobre o app", "Fontes, licença e privacidade", divisor = false) { aoAbrir(Ajuste.SOBRE) }
         }
     }
     if (editandoDados) FolhaDados(p, { aoSalvar(it); editandoDados = false }) { editandoDados = false }
+}
+
+private fun textoBackup(e: EstadoPerfil) = when {
+    e.drive.pausado -> "Parado: entre com o Google de novo"
+    e.ultimoBackup != null -> "Último em ${Formato.diaCurto(LocalDate.parse(e.ultimoBackup))}"
+    else -> "Nenhum ainda"
 }
 
 @Composable
