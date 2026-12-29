@@ -1,0 +1,21 @@
+package io.github.mssmrc.macros.ui.perfil
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import io.github.mssmrc.macros.Dependencias
+import io.github.mssmrc.macros.dados.Aparencia
+import io.github.mssmrc.macros.nucleo.perfil.Perfil
+import io.github.mssmrc.macros.nucleo.perfil.ResultadoMetas
+import io.github.mssmrc.macros.ui.comoEstado
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.launch
+
+data class EstadoPerfil(val perfil: Perfil, val resultado: ResultadoMetas, val aparencia: Aparencia, val ultimoBackup: String?)
+
+class PerfilModelo(private val dep: Dependencias) : ViewModel() {
+    val estado = combine(dep.perfil.perfil, dep.perfil.metas, dep.preferencias.aparencia, dep.preferencias.ultimoBackup) { perfil, metas, aparencia, backup ->
+        if (perfil == null || metas == null) null else EstadoPerfil(perfil, metas, aparencia, backup)
+    }.comoEstado(this, null)
+
+    fun salvar(perfil: Perfil) { viewModelScope.launch { dep.perfil.salvar(perfil) } }
+}

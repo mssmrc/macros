@@ -1,0 +1,104 @@
+package io.github.mssmrc.macros
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.datastore.preferences.core.edit
+import io.github.mssmrc.macros.dados.armazemPreferencias
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import java.io.File
+
+/**
+ * Usa o app de verdade, do cadastro ate o registro, como uma pessoa faria.
+ * Cada passo salva uma imagem em app/build/telas para conferir o visual.
+ */
+@OptIn(ExperimentalTestApi::class)
+@RunWith(AndroidJUnit4::class)
+open class FluxoTest {
+    protected open val pastaDasFotos = "claro"
+
+    @get:Rule val app = createAndroidComposeRule<MainActivity>()
+
+    private fun esperar(texto: String) = app.waitUntilAtLeastOneExists(hasText(texto, substring = true), 15_000)
+    private fun tocar(texto: String) { esperar(texto); app.onAllNodesWithText(texto).onFirst().performClick() }
+    private fun rolarETocar(texto: String) { esperar(texto); app.onAllNodesWithText(texto).onFirst().performScrollTo().performClick() }
+    private fun digitar(rotulo: String, texto: String) = app.onNode(hasSetTextAction() and hasText(rotulo, substring = true)).performTextInput(texto)
+    private fun buscar(texto: String) = app.onNodeWithContentDescription("Digite um alimento").performTextInput(texto)
+
+    private fun foto(nome: String) {
+        app.waitForIdle()
+        val pasta = File("build/telas/$pastaDasFotos").apply { mkdirs() }
+        // Folhas e avisos abrem em outra janela: cada janela vira uma imagem.
+        app.onAllNodes(isRoot()).fetchSemanticsNodes().forEachIndexed { i, no ->
+            val tela = (no.root as ViewRootForTest).view.rootView
+            val imagem = Bitmap.createBitmap(tela.width, tela.height, Bitmap.Config.ARGB_8888)
+            app.runOnUiThread { tela.draw(Canvas(imagem)) }
+            File(pasta, if (i == 0) "$nome.png" else "$nome-janela$i.png").outputStream().use { imagem.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
+
+    /** As preferencias vivem no processo inteiro; sem limpar, o tema de um teste vaza para o proximo. */
+    @After fun limpar() = runBlocking<Unit> { app.activity.armazemPreferencias.edit { it.clear() } }
+
+    @Test fun `do cadastro ao primeiro dia registrado`() {
+        esperar("Qual é o seu objetivo?"); tocar("Perder"); foto("01-inicio")
+        tocar("Continuar"); tocar("Masculino")
+        digitar("Nascimento", "01051990"); digitar("Altura", "178"); digitar("Peso", "80,4"); foto("02-dados")
+        tocar("Continuar"); app.onNodeWithContentDescription("Cerca de 22% de gordura").performClick(); foto("03-gordura")
+        tocar("Continuar"); tocar("Caminho um pouco"); foto("04-rotina")
+        tocar("Continuar"); foto("05-meta"); tocar("Começar")
+
+        esperar("Refeições"); foto("06-hoje-vazio")
+        app.onNodeWithContentDescription("Registrar comida").performClick()
+        buscar("2 ovos"); esperar("Ovo, cozido"); foto("07-busca"); tocar("Ovo, cozido")
+        app.waitUntilAtLeastOneExists(hasContentDescription("Quantidade")); foto("08-porcao")
+        buscar("150 g de arroz"); tocar("Arroz branco, cozido"); esperar("No prato, 2 itens"); esperar("escumadeira"); foto("09-prato")
+        rolarETocar("Salvar como prato favorito"); digitar("Nome do prato", "Ovo com arroz"); foto("10-favorito"); tocar("Salvar prato")
+        app.waitUntilDoesNotExist(hasText("Nome do prato"), 5_000)
+        tocar("Almoço"); tocar("Salvar"); app.waitUntilDoesNotExist(hasText("Registrar comida"), 5_000)
+
+        // Texto exato: "338 kcal" tambem aparece no prato favorito, antes de o almoco atualizar.
+        app.waitUntilAtLeastOneExists(hasText("338 kcal"), 15_000); tocar("Almoço"); foto("11-hoje"); esperar("2 unidades, 100 g")
+        rolarETocar("Pratos favoritos que ainda cabem"); foto("12-hoje-fim")
+
+        tocar("Progresso"); esperar("Meta da semana"); foto("13-progresso")
+        tocar("Pesar hoje"); foto("14-pesar"); tocar("Salvar")
+        tocar("Alimentos"); esperar("Ovo com arroz"); foto("15-alimentos")
+        rolarETocar("Cadastrar alimento"); digitar("Nome", "Granola da feira"); digitar("Calorias", "420"); digitar("Proteína", "10"); foto("16-novo-alimento")
+        rolarETocar("Salvar"); esperar("Granola da feira")
+
+        tocar("Perfil"); esperar("Sua meta"); foto("17-perfil")
+        rolarETocar("Aparência"); esperar("Cor do app"); tocar("Escuro"); tocar("Mirtilo"); Thread.sleep(300); foto("18-aparencia")
+        app.onNodeWithContentDescription("Voltar").performClick()
+        rolarETocar("Refeições e lembretes"); esperar("Suas refeições"); tocar("Jantar"); foto("19-refeicao")
+        app.onNodeWithText("Editar refeição").assertExists()
+    }
+}
+
+/** O mesmo caminho em celular pequeno, modo escuro e letra grande, onde os textos costumam estourar. */
+@Config(qualifiers = "pt-rBR-w320dp-h640dp-night-xhdpi")
+class FluxoTelaPequenaTest : FluxoTest() {
+    override val pastaDasFotos = "pequena-escura"
+
+    init { RuntimeEnvironment.setFontScale(1.3f) }
+}

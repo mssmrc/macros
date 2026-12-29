@@ -1,0 +1,142 @@
+id	nome	comum	grupo	kcal	proteina	carbo	gordura	fibra	alcool	liquido	medidas	apelidos	fonte
+usda:171265	Leite integral	2	Leite e derivados	61	3.15	4.8	3.25	0	0	1	copo=200;xícara=240;colher de sopa=15	vaca	USDA 171265
+usda:171267	Leite semidesnatado	1	Leite e derivados	50	3.3	4.8	1.98	0	0	1	copo=200;xícara=240;colher de sopa=15	vaca	USDA 171267
+usda:171269	Leite desnatado	1	Leite e derivados	34	3.37	4.96	0.08	0	0	1	copo=200;xícara=240;colher de sopa=15	vaca	USDA 171269
+usda:2705409	Leite de amêndoas sem açúcar	0	Bebidas	15	0.55	0.34	1.22	0	0	1	copo=200	bebida vegetal	USDA 2705409
+usda:2705412	Leite de aveia	0	Bebidas	45	0.66	5.37	2.33	0.5	0	1	copo=200	bebida vegetal	USDA 2705412
+usda:171304	Iogurte grego natural	1	Leite e derivados	97	9	3.98	5	0	0	0	pote=100;colher de sopa=20		USDA 171304
+usda:2705394	Kefir	0	Leite e derivados	52	3.59	7.48	0.96	0	0	1	copo=200		USDA 2705394
+usda:173418	Cream cheese	1	Leite e derivados	350	6.15	5.52	34.44	0	0	0	colher de sopa=15;colher de chá=8	queijo cremoso	USDA 173418
+usda:172182	Queijo cottage	1	Leite e derivados	81	10.45	4.76	2.27	0	0	0	colher de sopa=25		USDA 172182
+usda:170850	Queijo provolone	0	Leite e derivados	351	25.58	2.14	26.62	0	0	0	fatia=20		USDA 170850
+usda:172177	Queijo brie	0	Leite e derivados	334	20.75	0.45	27.68	0	0	0	fatia=25		USDA 172177
+usda:171241	Queijo gouda	0	Leite e derivados	356	24.94	2.22	27.44	0	0	0	fatia=20		USDA 171241
+usda:173420	Queijo feta	0	Leite e derivados	265	14.21	3.88	21.49	0	0	0	colher de sopa=20		USDA 173420
+usda:172175	Queijo azul	0	Leite e derivados	353	21.4	2.34	28.74	0	0	0	colher de sopa=15	gorgonzola roquefort	USDA 172175
+usda:171251	Queijo suíço	0	Leite e derivados	393	26.96	1.44	30.99	0	0	0	fatia=20	emmental gruyere	USDA 171251
+usda:173414	Queijo cheddar	1	Leite e derivados	403	22.87	3.37	33.31	0	0	0	fatia=20		USDA 173414
+usda:171257	Creme azedo	0	Leite e derivados	198	2.44	4.63	19.35	0	0	0	colher de sopa=15	sour cream	USDA 171257
+usda:167575	Sorvete de creme	1	Doces e sobremesas	207	3.5	23.6	11	0.7	0	0	bola=60	baunilha	USDA 167575
+usda:2709314	Sorvete de fruta sem leite	0	Doces e sobremesas	110	0.79	27.12	0.05	0.5	0	0	bola=60	sorbet	USDA 2709314
+usda:175177	Tilápia, assada	2	Peixes e frutos do mar	128	26.15	0	2.65	0	0	0	filé=100	peixe grelhada	USDA 175177
+usda:173718	Truta, assada	0	Peixes e frutos do mar	168	23.8	0	7.38	0	0	0	filé=100	peixe	USDA 173718
+usda:173687	Salmão defumado	0	Peixes e frutos do mar	117	18.28	0	4.32	0	0	0	fatia=20	peixe	USDA 173687
+usda:173709	Atum em lata, na água	1	Peixes e frutos do mar	86	19.44	0	0.96	0	0	0	colher de sopa=20;lata=120	peixe light	USDA 173709
+usda:172006	Atum fresco, assado	0	Peixes e frutos do mar	130	29.15	0	0.59	0	0	0	filé=100	peixe	USDA 172006
+usda:174209	Lagosta, cozida	0	Peixes e frutos do mar	89	19	0	0.86	0	0	0	unidade=120		USDA 174209
+usda:174217	Mexilhão, cozido	0	Peixes e frutos do mar	172	23.8	7.39	4.48	0	0	0	unidade=8	marisco	USDA 174217
+usda:175171	Ostra, cozida	0	Peixes e frutos do mar	79	8.87	4.23	2.65	0	0	0	unidade=10		USDA 175171
+usda:174203	Kani	1	Peixes e frutos do mar	95	7.62	15	0.46	0.5	0	0	unidade=17	surimi	USDA 174203
+usda:169737	Macarrão, cozido	2	Cereais, pães e massas	158	5.8	30.86	0.93	1.8	0	0	pegador=110;escumadeira=90;prato=250	massa espaguete penne	USDA 169737
+usda:168910	Macarrão integral, cozido	1	Cereais, pães e massas	149	5.99	30.07	1.71	3.9	0	0	pegador=110;prato=250	massa espaguete penne	USDA 168910
+usda:169732	Macarrão com ovos, cozido	0	Cereais, pães e massas	138	4.54	25.16	2.07	1.2	0	0	pegador=110;prato=250	massa	USDA 169732
+usda:168914	Macarrão de arroz, cozido	0	Cereais, pães e massas	108	1.79	24.01	0.2	1	0	0	pegador=110	bifum	USDA 168914
+usda:168932	Arroz japonês, cozido	0	Cereais, pães e massas	130	2.36	28.73	0.19	0	0	0	colher de sopa=30;xícara=200	gohan sushi	USDA 168932
+usda:168917	Quinoa, cozida	1	Cereais, pães e massas	120	4.4	21.3	1.92	2.8	0	0	colher de sopa=25;xícara=185		USDA 168917
+usda:169700	Cuscuz marroquino, cozido	0	Cereais, pães e massas	112	3.79	23.22	0.16	1.4	0	0	colher de sopa=25;xícara=157	couscous	USDA 169700
+usda:2707598	Pão de forma branco	1	Cereais, pães e massas	267	9.43	49.2	3.59	2.3	0	0	fatia=25		USDA 2707598
+usda:172796	Pão de hambúrguer	1	Cereais, pães e massas	279	9.77	50.12	3.91	1.8	0	0	unidade=50	cachorro-quente hot dog	USDA 172796
+usda:2707616	Pão sírio	1	Cereais, pães e massas	275	9.1	55.7	1.2	2.2	0	0	unidade=57	pita arabe	USDA 2707616
+usda:173242	Wrap de trigo	1	Cereais, pães e massas	325	8.7	55.6	7.1	3.3	0	0	unidade=40	tortilha rap10	USDA 173242
+usda:2707678	Croissant	1	Cereais, pães e massas	406	8.2	45.8	21	2.6	0	0	unidade=57		USDA 2707678
+usda:174998	Rabanada	0	Doces e sobremesas	229	7.7	25	10.8	0	0	0	fatia=65		USDA 174998
+usda:2708304	Panqueca	1	Cereais, pães e massas	282	7.41	35.32	12.07	2.1	0	0	unidade=40	americana	USDA 2708304
+usda:2708313	Waffle	0	Cereais, pães e massas	309	7.42	48.39	9.49	2.6	0	0	unidade=40		USDA 2708313
+usda:171646	Granola	1	Cereais, pães e massas	489	13.67	53.88	24.31	8.9	0	0	colher de sopa=12;xícara=100	cereal	USDA 171646
+usda:167542	Barra de cereal	1	Cereais, pães e massas	471	10.1	64.4	19.8	5.3	0	0	unidade=22	granola	USDA 167542
+usda:2708616	Pizza de queijo	2	Pratos prontos	266	11.39	33.33	9.69	2.3	0	0	fatia=120	mucarela mozarela	USDA 2708616
+usda:172096	Pizza de pepperoni	1	Pratos prontos	274	14.38	24.69	13.13	2	0	0	fatia=120	calabresa	USDA 172096
+usda:2706932	Hambúrguer no pão	1	Pratos prontos	288	17.51	20.68	14.38	0.7	0	0	unidade=145	lanche sanduiche	USDA 2706932
+usda:2706901	X-burguer	1	Pratos prontos	296	17.87	18.71	16.15	0.6	0	0	unidade=165	cheeseburger hamburguer lanche sanduiche xburguer	USDA 2706901
+usda:2705802	Sanduíche de queijo quente	1	Pratos prontos	343	11.03	28.09	20.78	1.2	0	0	unidade=116	misto lanche	USDA 2705802
+usda:2706096	Nuggets de frango	1	Pratos prontos	298	13.36	17.88	19.23	1.8	0	0	unidade=16	empanado	USDA 2706096
+usda:171633	Salsicha, cozida	1	Carnes e embutidos	298	10.31	4.96	26.28	0	0	0	unidade=50	cachorro-quente hot dog	USDA 171633
+usda:168322	Bacon, frito	1	Carnes e embutidos	468	33.92	1.7	35.09	0	0	0	fatia=12	toucinho	USDA 168322
+usda:2705879	Presunto cru	0	Carnes e embutidos	195	27.8	0.3	8.32	0	0	0	fatia=10	parma prosciutto	USDA 2705879
+usda:172941	Peito de peru fatiado	1	Carnes e embutidos	106	14.81	2.2	3.77	0	0	0	fatia=15	blanquet frios	USDA 172941
+usda:2708753	Lasanha à bolonhesa	1	Pratos prontos	206	13.63	13.1	10.92	1.1	0	0	pedaço=230	massa carne	USDA 2708753
+usda:2708811	Macarrão com queijo	0	Pratos prontos	223	8.68	23.08	10.5	1.2	0	0	pegador=110;prato=250	massa	USDA 2708811
+usda:2708961	Sushi, rolinho califórnia	1	Pratos prontos	94	2.92	18.39	0.67	1	0	0	unidade=30	japones uramaki	USDA 2708961
+usda:2708535	Burrito de carne	0	Pratos prontos	267	13.28	28.33	10.68	2	0	0	unidade=190	mexicano	USDA 2708535
+usda:2708515	Taco de carne	0	Pratos prontos	249	15.47	15.3	13.94	2.1	0	0	unidade=105	mexicano	USDA 2708515
+usda:2708576	Nachos	0	Pratos prontos	265	7.6	23.85	15.85	1.7	0	0	unidade=7	mexicano	USDA 2708576
+usda:2709307	Guacamole	0	Pratos prontos	155	1.95	8.45	14.18	6.5	0	0	colher de sopa=15	abacate	USDA 2709307
+usda:2707402	Homus	1	Pratos prontos	243	7.35	14.9	17.1	5.4	0	0	colher de sopa=20	hummus grao de bico pasta	USDA 2707402
+usda:172103	Rolinho primavera de porco, frito	0	Pratos prontos	227	9.94	28.49	8.18	0	0	0	unidade=85		USDA 172103
+usda:168555	Purê de batata	1	Raízes, verduras e legumes	113	1.86	16.81	4.22	1.5	0	0	colher de sopa=45		USDA 168555
+usda:170093	Batata inglesa, assada	1	Raízes, verduras e legumes	93	2.5	21.15	0.13	2.2	0	0	unidade=170		USDA 170093
+usda:168483	Batata-doce, assada	1	Raízes, verduras e legumes	90	2.01	20.71	0.15	3.3	0	0	unidade=115;fatia=40		USDA 168483
+usda:169251	Champignon, cru	1	Raízes, verduras e legumes	22	3.09	3.26	0.34	1	0	0	unidade=15;colher de sopa=15	cogumelo	USDA 169251
+usda:169252	Champignon, cozido	0	Raízes, verduras e legumes	28	2.17	5.29	0.47	2.2	0	0	colher de sopa=20	cogumelo	USDA 169252
+usda:168437	Shiitake, cozido	0	Raízes, verduras e legumes	56	1.56	14.39	0.22	2.1	0	0	unidade=18;colher de sopa=20	cogumelo	USDA 168437
+usda:168390	Aspargo, cozido	0	Raízes, verduras e legumes	22	2.4	4.11	0.22	2	0	0	unidade=15		USDA 168390
+usda:169141	Vagem, cozida	1	Raízes, verduras e legumes	35	1.89	7.88	0.28	3.2	0	0	colher de sopa=20		USDA 169141
+usda:170420	Ervilha fresca, cozida	0	Leguminosas	84	5.36	15.63	0.22	5.5	0	0	colher de sopa=20		USDA 170420
+usda:169999	Milho verde, cozido	1	Raízes, verduras e legumes	96	3.41	20.98	1.5	2.4	0	0	unidade=100;colher de sopa=20	espiga	USDA 169999
+usda:168421	Couve kale, crua	0	Raízes, verduras e legumes	35	2.92	4.42	1.49	4.1	0	0	xícara=21	crespa	USDA 168421
+usda:173757	Grão-de-bico, cozido	1	Leguminosas	164	8.86	27.42	2.59	7.6	0	0	colher de sopa=25;concha=100		USDA 173757
+usda:175203	Feijão-branco, cozido	1	Leguminosas	139	9.73	25.09	0.35	6.3	0	0	concha=100;colher de sopa=25		USDA 175203
+usda:168411	Edamame, cozido	0	Leguminosas	121	11.91	8.91	5.2	5.2	0	0	colher de sopa=20;xícara=155	soja verde	USDA 168411
+usda:171711	Mirtilo	1	Frutas	57	0.74	14.49	0.33	2.4	0	0	xícara=148;unidade=1.4	blueberry	USDA 171711
+usda:167755	Framboesa	0	Frutas	52	1.2	11.94	0.65	6.5	0	0	unidade=1.9;xícara=123		USDA 167755
+usda:173946	Amora	0	Frutas	43	1.39	9.61	0.49	5.3	0	0	xícara=144		USDA 173946
+usda:171719	Cereja	0	Frutas	63	1.06	16.01	0.2	2.1	0	0	unidade=8		USDA 171719
+usda:169086	Lichia	0	Frutas	66	0.83	16.53	0.44	1.3	0	0	unidade=10		USDA 169086
+usda:168165	Uva-passa	1	Frutas	299	3.3	79.32	0.25	4.5	0	0	colher de sopa=15		USDA 168165
+usda:168162	Ameixa seca	1	Frutas	240	2.18	63.88	0.38	7.1	0	0	unidade=10		USDA 168162
+usda:168191	Tâmara	1	Frutas	277	1.81	74.97	0.15	6.7	0	0	unidade=24		USDA 168191
+usda:173941	Damasco seco	0	Frutas	241	3.39	62.64	0.51	7.3	0	0	unidade=7		USDA 173941
+usda:171723	Cranberry seco	0	Frutas	308	0.17	82.8	1.09	5.3	0	0	colher de sopa=10		USDA 171723
+usda:170581	Avelã	0	Oleaginosas e sementes	628	14.95	16.7	60.75	9.7	0	0	unidade=1.5;punhado=30		USDA 170581
+usda:170184	Pistache	1	Oleaginosas e sementes	560	20.16	27.17	45.32	10.6	0	0	unidade=0.7;punhado=30		USDA 170184
+usda:170178	Macadâmia	0	Oleaginosas e sementes	718	7.91	13.82	75.77	8.6	0	0	unidade=2.5;punhado=30		USDA 170178
+usda:170567	Amêndoa crua	1	Oleaginosas e sementes	579	21.15	21.55	49.93	12.5	0	0	unidade=1.2;punhado=30		USDA 170567
+usda:170585	Mix de castanhas	1	Oleaginosas e sementes	607	19.5	22.42	53.5	6.4	0	0	punhado=30;colher de sopa=15	nuts	USDA 170585
+usda:170554	Chia	1	Oleaginosas e sementes	486	16.54	42.12	30.74	34.4	0	0	colher de sopa=12	semente	USDA 170554
+usda:170562	Semente de girassol	0	Oleaginosas e sementes	584	20.78	20	51.46	8.6	0	0	colher de sopa=10		USDA 170562
+usda:170556	Semente de abóbora	0	Oleaginosas e sementes	559	30.23	10.71	49.05	6	0	0	colher de sopa=10		USDA 170556
+usda:174266	Pasta de amendoim	1	Oleaginosas e sementes	598	22.21	22.31	51.36	5	0	0	colher de sopa=16	manteiga	USDA 174266
+usda:170189	Tahine	0	Oleaginosas e sementes	595	17	21.19	53.76	9.3	0	0	colher de sopa=15	gergelim pasta	USDA 170189
+usda:171412	Óleo de coco	1	Gorduras e óleos	892	0	0	99.06	0	0	0	colher de sopa=13;colher de chá=4.5		USDA 171412
+usda:173412	Manteiga ghee	0	Gorduras e óleos	876	0.28	0	99.48	0	0	0	colher de chá=5;colher de sopa=13	clarificada	USDA 173412
+usda:168556	Ketchup	1	Molhos e temperos	101	1.04	27.4	0.1	0.3	0	0	colher de sopa=17;unidade=9	catchup	USDA 168556
+usda:172234	Mostarda	1	Molhos e temperos	60	3.74	5.83	3.34	4	0	0	colher de chá=5;colher de sopa=15		USDA 172234
+usda:171579	Molho pesto	0	Molhos e temperos	418	9.83	10.09	37.6	1.8	0	0	colher de sopa=16		USDA 171579
+usda:2705809	Molho branco Alfredo	0	Molhos e temperos	150	2.12	1.77	15	0	0	0	colher de sopa=16		USDA 2705809
+usda:169055	Molho caesar	0	Molhos e temperos	542	2.17	3.3	57.85	0.5	0	0	colher de sopa=15	salada	USDA 169055
+usda:171167	Molho teriyaki	0	Molhos e temperos	89	5.93	15.56	0.02	0.1	0	0	colher de sopa=18	tare	USDA 171167
+usda:172241	Vinagre balsâmico	0	Molhos e temperos	88	0.49	17.03	0	0	0	0	colher de sopa=16		USDA 172241
+usda:171176	Sopa de tomate	0	Pratos prontos	32	0.71	7.45	0.21	0.5	0	1	concha=130;prato=250		USDA 171176
+usda:2709149	Sopa de frango com macarrão	1	Pratos prontos	53	3.84	6.21	1.4	0.7	0	1	concha=130;prato=250	canja galinha	USDA 2709149
+usda:2705514	Vitamina de frutas com leite	1	Bebidas	66	2.32	11.98	1.1	1.1	0	1	copo=250	smoothie	USDA 2705514
+usda:2705473	Chocolate quente	1	Bebidas	91	2.73	16.53	1.54	0	0	1	xícara=200		USDA 2705473
+usda:2710386	Café com leite	1	Bebidas	43	2.81	4.35	1.61	0	0	1	xícara=200	latte	USDA 2710386
+usda:2710472	Cappuccino	1	Bebidas	27	1.71	2.75	0.99	0	0	1	xícara=200		USDA 2710472
+usda:173217	Limonada adoçada	1	Bebidas	40	0.07	10.42	0.04	0	0	1	copo=200	suco de limao	USDA 173217
+usda:173041	Suco de uva sem açúcar	0	Bebidas	60	0.37	14.77	0.13	0.2	0	1	copo=200		USDA 173041
+usda:173933	Suco de maçã	1	Bebidas	46	0.1	11.3	0.13	0.2	0	1	copo=200		USDA 173933
+usda:169947	Suco de abacaxi	1	Bebidas	53	0.36	12.87	0.12	0.2	0	1	copo=200		USDA 169947
+usda:171917	Chá verde sem açúcar	1	Bebidas	1	0.22	0	0	0	0	1	xícara=200		USDA 171917
+usda:2710509	Kombucha	0	Bebidas	16	0.1	3.98	0.01	0	0	1	copo=200		USDA 2710509
+usda:173190	Vinho tinto	1	Bebidas	85	0.07	2.61	0	0	10.6	1	taça=150		USDA 173190
+usda:174837	Vinho branco	1	Bebidas	82	0.07	2.6	0	0	10.3	1	taça=150		USDA 174837
+usda:168749	Cerveja leve	0	Bebidas	29	0.24	1.64	0	0	3.1	1	lata=350	light	USDA 168749
+usda:174818	Vodca	1	Bebidas	231	0	0	0	0	33.4	1	dose=50		USDA 174818
+usda:174817	Rum	0	Bebidas	231	0	0	0	0	33.4	1	dose=50		USDA 174817
+usda:174815	Uísque ou gim	0	Bebidas	231	0	0	0	0	33.4	1	dose=50	whisky gin tequila	USDA 174815
+usda:167723	Saquê	0	Bebidas	134	0.5	5	0	0	16.1	1	dose=50		USDA 167723
+usda:2710644	Mojito	0	Bebidas	61	0.09	2.45	0.03	0.2	7.6	1	copo=225	drink	USDA 2710644
+usda:2710638	Margarita	0	Bebidas	122	0.08	16.06	0.08	0	8.2	1	copo=225	drink	USDA 2710638
+usda:172713	Brownie	1	Doces e sobremesas	405	4.8	63.9	16.3	2.1	0	0	unidade=56	chocolate	USDA 172713
+usda:172716	Cookie com gotas de chocolate	1	Doces e sobremesas	492	5.1	65.36	24.72	2	0	0	unidade=15	biscoito	USDA 172716
+usda:172711	Cheesecake	0	Doces e sobremesas	321	5.5	25.5	22.5	0.4	0	0	fatia=100	torta	USDA 172711
+usda:175012	Torta de maçã	0	Doces e sobremesas	265	2.4	37.1	12.5	0	0	0	fatia=125		USDA 175012
+usda:172758	Donut	0	Doces e sobremesas	421	6.14	47.93	22.7	2.1	0	0	unidade=60	rosquinha	USDA 172758
+usda:169596	Gelatina pronta	1	Doces e sobremesas	60	1.22	14.19	0	0	0	0	pote=110		USDA 169596
+usda:169641	Geleia de morango	1	Doces e sobremesas	278	0.37	68.86	0.07	1.1	0	0	colher de sopa=20;colher de chá=7		USDA 169641
+usda:167571	Chocolate branco	0	Doces e sobremesas	539	5.87	59.24	32.09	0.2	0	0	quadradinho=6;unidade=25		USDA 167571
+usda:170272	Chocolate 60% a 69% cacau	1	Doces e sobremesas	579	6.12	52.42	38.31	8	0	0	quadradinho=6;unidade=25	amargo	USDA 170272
+usda:167991	Bala de goma	0	Doces e sobremesas	375	0	93.55	0.05	0.2	0	0	unidade=2.8	jujuba	USDA 167991
+usda:173180	Whey protein, pó	1	Suplementos	352	78.13	6.25	1.56	3.1	0	0	scoop=30;colher de sopa=10	proteina soro do leite	USDA SR Legacy 173180
+app:agua	Água	1	Bebidas	0	0	0	0	0	0	1	copo=200;garrafa=500	mineral	sem calorias por definição
+app:cafe-acucar	Café com açúcar	1	Bebidas	28	0.7	6.4	0.1	0	0	1	xícara=50;copo=200	cafezinho adocado	TACO 471 com 5 g de açúcar (TACO 494) por 100 ml

@@ -1,0 +1,139 @@
+# slug no conjunto de dados | nome no app | grupo | medidas | apelidos    (mesmas marcas * e ~)
+whole-milk|**~Leite integral|Leite e derivados|co=200 xi=240 cs=15|vaca
+two-percent-milk|*~Leite semidesnatado|Leite e derivados|co=200 xi=240 cs=15|vaca
+skim-milk|*~Leite desnatado|Leite e derivados|co=200 xi=240 cs=15|vaca
+almond-milk|~Leite de amêndoas sem açúcar|Bebidas|co=200|bebida vegetal
+oat-milk|~Leite de aveia|Bebidas|co=200|bebida vegetal
+greek-yogurt|*Iogurte grego natural|Leite e derivados|po=100 cs=20|
+kefir|~Kefir|Leite e derivados|co=200|
+cream-cheese|*Cream cheese|Leite e derivados|cs=15 cc=8|queijo cremoso
+cottage-cheese|*Queijo cottage|Leite e derivados|cs=25|
+provolone-cheese|Queijo provolone|Leite e derivados|fa=20|
+brie-cheese|Queijo brie|Leite e derivados|fa=25|
+gouda-cheese|Queijo gouda|Leite e derivados|fa=20|
+feta-cheese|Queijo feta|Leite e derivados|cs=20|
+blue-cheese|Queijo azul|Leite e derivados|cs=15|gorgonzola roquefort
+swiss-cheese|Queijo suíço|Leite e derivados|fa=20|emmental gruyere
+cheddar-cheese|*Queijo cheddar|Leite e derivados|fa=20|
+sour-cream|Creme azedo|Leite e derivados|cs=15|sour cream
+ice-cream|*Sorvete de creme|Doces e sobremesas|bo=60|baunilha
+sorbet|Sorvete de fruta sem leite|Doces e sobremesas|bo=60|sorbet
+tilapia|**Tilápia, assada|Peixes e frutos do mar|fi=100|peixe grelhada
+trout|Truta, assada|Peixes e frutos do mar|fi=100|peixe
+smoked-salmon|Salmão defumado|Peixes e frutos do mar|fa=20|peixe
+tuna|*Atum em lata, na água|Peixes e frutos do mar|cs=20 la=120|peixe light
+tuna-steak|Atum fresco, assado|Peixes e frutos do mar|fi=100|peixe
+lobster|Lagosta, cozida|Peixes e frutos do mar|un=120|
+mussels|Mexilhão, cozido|Peixes e frutos do mar|un=8|marisco
+oysters|Ostra, cozida|Peixes e frutos do mar|un=10|
+imitation-crab|*Kani|Peixes e frutos do mar|un=17|surimi
+cooked-pasta|**Macarrão, cozido|Cereais, pães e massas|pg=110 es=90 pt=250|massa espaguete penne
+whole-wheat-pasta|*Macarrão integral, cozido|Cereais, pães e massas|pg=110 pt=250|massa espaguete penne
+egg-noodles|Macarrão com ovos, cozido|Cereais, pães e massas|pg=110 pt=250|massa
+rice-noodles|Macarrão de arroz, cozido|Cereais, pães e massas|pg=110|bifum
+sushi-rice|Arroz japonês, cozido|Cereais, pães e massas|cs=30 xi=200|gohan sushi
+quinoa|*Quinoa, cozida|Cereais, pães e massas|cs=25 xi=185|
+couscous|Cuscuz marroquino, cozido|Cereais, pães e massas|cs=25 xi=157|couscous
+white-bread|*Pão de forma branco|Cereais, pães e massas|fa=25|
+hamburger-bun|*Pão de hambúrguer|Cereais, pães e massas|un=50|cachorro-quente hot dog
+pita-bread|*Pão sírio|Cereais, pães e massas|un=57|pita arabe
+flour-tortilla|*Wrap de trigo|Cereais, pães e massas|un=40|tortilha rap10
+croissant|*Croissant|Cereais, pães e massas|un=57|
+french-toast|Rabanada|Doces e sobremesas|fa=65|
+pancakes|*Panqueca|Cereais, pães e massas|un=40|americana
+waffles|Waffle|Cereais, pães e massas|un=40|
+granola|*Granola|Cereais, pães e massas|cs=12 xi=100|cereal
+granola-bar|*Barra de cereal|Cereais, pães e massas|un=22|granola
+cheese-pizza|**Pizza de queijo|Pratos prontos|fa=120|mucarela mozarela
+pepperoni-pizza|*Pizza de pepperoni|Pratos prontos|fa=120|calabresa
+hamburger|*Hambúrguer no pão|Pratos prontos|un=145|lanche sanduiche
+cheeseburger|*X-burguer|Pratos prontos|un=165|cheeseburger hamburguer lanche sanduiche xburguer
+grilled-cheese|*Sanduíche de queijo quente|Pratos prontos|un=116|misto lanche
+chicken-nuggets|*Nuggets de frango|Pratos prontos|un=16|empanado
+hot-dog|*Salsicha, cozida|Carnes e embutidos|un=50|cachorro-quente hot dog
+bacon|*Bacon, frito|Carnes e embutidos|fa=12|toucinho
+prosciutto|Presunto cru|Carnes e embutidos|fa=10|parma prosciutto
+deli-turkey|*Peito de peru fatiado|Carnes e embutidos|fa=15|blanquet frios
+lasagna|*Lasanha à bolonhesa|Pratos prontos|pe=230|massa carne
+mac-and-cheese|Macarrão com queijo|Pratos prontos|pg=110 pt=250|massa
+california-roll|*Sushi, rolinho califórnia|Pratos prontos|un=30|japones uramaki
+beef-burrito|Burrito de carne|Pratos prontos|un=190|mexicano
+beef-taco|Taco de carne|Pratos prontos|un=105|mexicano
+nachos|Nachos|Pratos prontos|un=7|mexicano
+guacamole|Guacamole|Pratos prontos|cs=15|abacate
+hummus|*Homus|Pratos prontos|cs=20|hummus grao de bico pasta
+egg-roll|Rolinho primavera de porco, frito|Pratos prontos|un=85|
+mashed-potatoes|*Purê de batata|Raízes, verduras e legumes|cs=45|
+baked-potato|*Batata inglesa, assada|Raízes, verduras e legumes|un=170|
+baked-sweet-potato|*Batata-doce, assada|Raízes, verduras e legumes|un=115 fa=40|
+mushrooms|*Champignon, cru|Raízes, verduras e legumes|un=15 cs=15|cogumelo
+mushrooms-cooked|Champignon, cozido|Raízes, verduras e legumes|cs=20|cogumelo
+shiitake-mushrooms|Shiitake, cozido|Raízes, verduras e legumes|un=18 cs=20|cogumelo
+asparagus-cooked|Aspargo, cozido|Raízes, verduras e legumes|un=15|
+green-beans-cooked|*Vagem, cozida|Raízes, verduras e legumes|cs=20|
+green-peas-cooked|Ervilha fresca, cozida|Leguminosas|cs=20|
+sweet-corn-cooked|*Milho verde, cozido|Raízes, verduras e legumes|un=100 cs=20|espiga
+kale|Couve kale, crua|Raízes, verduras e legumes|xi=21|crespa
+chickpeas|*Grão-de-bico, cozido|Leguminosas|cs=25 ch=100|
+white-beans|*Feijão-branco, cozido|Leguminosas|ch=100 cs=25|
+edamame|Edamame, cozido|Leguminosas|cs=20 xi=155|soja verde
+blueberry|*Mirtilo|Frutas|xi=148 un=1.4|blueberry
+raspberry|Framboesa|Frutas|un=1.9 xi=123|
+blackberry|Amora|Frutas|xi=144|
+cherry|Cereja|Frutas|un=8|
+lychee|Lichia|Frutas|un=10|
+raisins|*Uva-passa|Frutas|cs=15|
+prunes|*Ameixa seca|Frutas|un=10|
+medjool-dates|*Tâmara|Frutas|un=24|
+dried-apricots|Damasco seco|Frutas|un=7|
+dried-cranberries|Cranberry seco|Frutas|cs=10|
+hazelnuts|Avelã|Oleaginosas e sementes|un=1.5 pu=30|
+pistachios|*Pistache|Oleaginosas e sementes|un=0.7 pu=30|
+macadamia-nuts|Macadâmia|Oleaginosas e sementes|un=2.5 pu=30|
+almonds|*Amêndoa crua|Oleaginosas e sementes|un=1.2 pu=30|
+mixed-nuts|*Mix de castanhas|Oleaginosas e sementes|pu=30 cs=15|nuts
+chia-seeds|*Chia|Oleaginosas e sementes|cs=12|semente
+sunflower-seeds|Semente de girassol|Oleaginosas e sementes|cs=10|
+pumpkin-seeds|Semente de abóbora|Oleaginosas e sementes|cs=10|
+peanut-butter|*Pasta de amendoim|Oleaginosas e sementes|cs=16|manteiga
+tahini|Tahine|Oleaginosas e sementes|cs=15|gergelim pasta
+coconut-oil|*Óleo de coco|Gorduras e óleos|cs=13 cc=4.5|
+ghee|Manteiga ghee|Gorduras e óleos|cc=5 cs=13|clarificada
+ketchup|*Ketchup|Molhos e temperos|cs=17 un=9|catchup
+yellow-mustard|*Mostarda|Molhos e temperos|cc=5 cs=15|
+pesto|Molho pesto|Molhos e temperos|cs=16|
+alfredo-sauce|Molho branco Alfredo|Molhos e temperos|cs=16|
+caesar-dressing|Molho caesar|Molhos e temperos|cs=15|salada
+teriyaki-sauce|Molho teriyaki|Molhos e temperos|cs=18|tare
+balsamic-vinegar|Vinagre balsâmico|Molhos e temperos|cs=16|
+tomato-soup|~Sopa de tomate|Pratos prontos|ch=130 pt=250|
+chicken-noodle-soup|*~Sopa de frango com macarrão|Pratos prontos|ch=130 pt=250|canja galinha
+fruit-smoothie|*~Vitamina de frutas com leite|Bebidas|co=250|smoothie
+hot-chocolate|*~Chocolate quente|Bebidas|xi=200|
+latte|*~Café com leite|Bebidas|xi=200|latte
+cappuccino|*~Cappuccino|Bebidas|xi=200|
+lemonade|*~Limonada adoçada|Bebidas|co=200|suco de limao
+grape-juice|~Suco de uva sem açúcar|Bebidas|co=200|
+apple-juice|*~Suco de maçã|Bebidas|co=200|
+pineapple-juice|*~Suco de abacaxi|Bebidas|co=200|
+green-tea|*~Chá verde sem açúcar|Bebidas|xi=200|
+kombucha|~Kombucha|Bebidas|co=200|
+red-wine|*~Vinho tinto|Bebidas|ta=150|
+white-wine|*~Vinho branco|Bebidas|ta=150|
+light-beer|~Cerveja leve|Bebidas|la=350|light
+vodka|*~Vodca|Bebidas|do=50|
+rum|~Rum|Bebidas|do=50|
+distilled-spirits|~Uísque ou gim|Bebidas|do=50|whisky gin tequila
+sake|~Saquê|Bebidas|do=50|
+mojito|~Mojito|Bebidas|co=225|drink
+margarita|~Margarita|Bebidas|co=225|drink
+brownie|*Brownie|Doces e sobremesas|un=56|chocolate
+chocolate-chip-cookie|*Cookie com gotas de chocolate|Doces e sobremesas|un=15|biscoito
+cheesecake|Cheesecake|Doces e sobremesas|fa=100|torta
+apple-pie|Torta de maçã|Doces e sobremesas|fa=125|
+glazed-donut|Donut|Doces e sobremesas|un=60|rosquinha
+gelatin-dessert|*Gelatina pronta|Doces e sobremesas|po=110|
+strawberry-jam|*Geleia de morango|Doces e sobremesas|cs=20 cc=7|
+white-chocolate|Chocolate branco|Doces e sobremesas|qd=6 un=25|
+dark-chocolate|*Chocolate 60% a 69% cacau|Doces e sobremesas|qd=6 un=25|amargo
+jelly-beans|Bala de goma|Doces e sobremesas|un=2.8|jujuba

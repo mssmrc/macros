@@ -1,0 +1,65 @@
+# Manutenção
+
+## Como o projeto se divide
+
+| Pasta | O que tem | Depende de |
+|---|---|---|
+| `nucleo/` | Regras: metas, busca, porções, semana, peso, formato do backup. Kotlin puro, sem Android. | nada |
+| `app/.../dados/` | Banco (Room), preferências (DataStore) e repositórios | `nucleo` |
+| `app/.../ui/` | Telas (Jetpack Compose), uma pasta por tela | `dados`, `nucleo` |
+| `app/.../lembretes/` | Notificações | `dados` |
+| `ferramentas/catalogo/` | Script que gera a lista de alimentos | |
+
+Conta ou regra nova vai no `nucleo`, com teste. A tela só mostra o resultado.
+
+Cada tela tem um `XModelo` (estado e ações), uma `XTela` (liga o modelo) e, quando ajuda, um `XConteudo` (só desenho). As peças comuns estão em `ui/componentes`. Nomes no código ficam em português sem acento; textos que a pessoa lê, com acento.
+
+## Receitas
+
+### Tela nova
+1. Crie a pasta em `ui/` com o modelo e a tela.
+2. Em `ui/Navegacao.kt`, crie a rota e inclua um `composable<Rota>`. Se for aba, inclua em `ABAS`. Se for uma opção do Perfil, inclua no enum `Ajuste`.
+3. Passe pela tela nova no `FluxoTest`.
+
+### Cor nova
+Inclua uma linha em `ui/tema/Paleta.kt`. O `PaletaTest` avisa se algum texto ficar difícil de ler.
+
+### Mudar uma tabela do banco
+Nunca mude uma tabela sem migração: o app de quem já usa fecharia ao abrir.
+1. Altere a entidade em `dados/Entidades.kt`.
+2. Aumente `version` em `dados/BancoDados.kt`.
+3. Escreva a migração em `MIGRACOES`, por exemplo:
+   ```kotlin
+   object : Migration(1, 2) {
+       override fun migrate(db: SupportSQLiteDatabase) = db.execSQL("ALTER TABLE registros ADD COLUMN nota TEXT")
+   }
+   ```
+4. Compile e guarde no Git o novo arquivo de `app/schemas`.
+5. Se o dado deve ir no backup, inclua o campo em `nucleo/.../backup/Backup.kt` **com valor padrão**, para os backups antigos continuarem abrindo.
+
+### Novo destino de backup (Google Drive, por exemplo)
+Crie uma classe com a interface `DestinoBackup` (`gravar` e `ler`), em `dados/BackupRepositorio.kt`, e chame `backup.exportar(destino)`. O conteúdo do backup não muda.
+
+### Nova fonte de treinos ou IA
+Crie a classe em `dados/`, ligue em `Dependencias` (`MacrosApp.kt`) e use no modelo da tela. `Metas.comExtra` já soma as calorias de treino à meta. Chaves de API nunca entram no Git nem no backup.
+
+### Atualizar bibliotecas
+As versões ficam todas em `gradle/libs.versions.toml`. Troque uma por vez e rode os testes.
+
+## Testes
+
+```
+./gradlew :nucleo:test                 # regras, em segundos
+./gradlew :app:testDebugUnitTest       # banco, cores e o app inteiro
+```
+
+O `FluxoTest` usa o app do cadastro ao primeiro registro, em um celular comum e em um pequeno com letra grande. As imagens de cada passo ficam em `app/build/telas`: olhe depois de mudar o visual.
+
+## Publicar uma versão
+
+1. Em `app/build.gradle.kts`, aumente `versionCode` em 1 e mude `versionName`.
+2. Coloque `macros.jks` e `keystore.properties` na raiz do projeto. O `.gitignore` já impede que subam.
+3. Rode os testes e depois `./gradlew :app:assembleRelease`.
+4. O arquivo sai em `app/build/outputs/apk/release/app-release.apk`.
+
+**Guarde a chave `macros.jks` e a senha em lugar seguro, com cópia.** Sem elas não dá para atualizar o app de quem já instalou. Nunca coloque os dois no GitHub.

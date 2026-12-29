@@ -1,0 +1,593 @@
+id	nome	comum	grupo	kcal	proteina	carbo	gordura	fibra	alcool	liquido	medidas	apelidos	fonte
+taco:1	Arroz integral, cozido	1	Cereais, pães e massas	124	2.6	25.8	1	2.7	0	0	colher de sopa=25;escumadeira=85;xícara=160		TACO 4ª ed. 1
+taco:2	Arroz integral, cru	0	Cereais, pães e massas	360	7.3	77.5	1.9	4.8	0	0	colher de sopa=15;xícara=185		TACO 4ª ed. 2
+taco:3	Arroz branco, cozido	2	Cereais, pães e massas	128	2.5	28.1	0.2	1.6	0	0	colher de sopa=25;escumadeira=85;xícara=160		TACO 4ª ed. 3
+taco:4	Arroz branco, cru	0	Cereais, pães e massas	358	7.2	78.8	0.3	1.6	0	0	colher de sopa=15;xícara=185		TACO 4ª ed. 4
+taco:5	Arroz branco tipo 2, cozido	0	Cereais, pães e massas	130	2.6	28.2	0.4	1.1	0	0	colher de sopa=25;escumadeira=85;xícara=160		TACO 4ª ed. 5
+taco:6	Arroz branco tipo 2, cru	0	Cereais, pães e massas	358	7.2	78.9	0.3	1.7	0	0	colher de sopa=15;xícara=185		TACO 4ª ed. 6
+taco:7	Aveia em flocos	1	Cereais, pães e massas	394	13.9	66.6	8.5	9.1	0	0	colher de sopa=15;xícara=80	mingau	TACO 4ª ed. 7
+taco:8	Biscoito de maisena	1	Cereais, pães e massas	443	8.1	75.2	12	2.1	0	0	unidade=5	bolacha	TACO 4ª ed. 8
+taco:9	Biscoito recheado de chocolate	1	Cereais, pães e massas	472	6.4	70.5	19.6	3	0	0	unidade=13	bolacha	TACO 4ª ed. 9
+taco:10	Biscoito recheado de morango	0	Cereais, pães e massas	471	5.7	71	19.6	1.5	0	0	unidade=13	bolacha	TACO 4ª ed. 10
+taco:11	Biscoito wafer de chocolate	0	Cereais, pães e massas	502	5.6	67.5	24.7	1.8	0	0	unidade=8	bolacha	TACO 4ª ed. 11
+taco:12	Biscoito wafer de morango	0	Cereais, pães e massas	513	4.5	67.4	26.4	0.8	0	0	unidade=8	bolacha	TACO 4ª ed. 12
+taco:13	Biscoito cream cracker	1	Cereais, pães e massas	432	10.1	68.7	14.4	2.5	0	0	unidade=7	bolacha agua e sal salgado	TACO 4ª ed. 13
+taco:14	Mistura para bolo, pó	0	Cereais, pães e massas	419	6.2	84.7	6.1	1.7	0	0			TACO 4ª ed. 14
+taco:15	Bolo de aipim	0	Cereais, pães e massas	324	4.4	47.9	12.7	0.7	0	0	fatia=60	mandioca macaxeira	TACO 4ª ed. 15
+taco:16	Bolo de chocolate	1	Cereais, pães e massas	410	6.2	54.7	18.5	1.4	0	0	fatia=60		TACO 4ª ed. 16
+taco:17	Bolo de coco	0	Cereais, pães e massas	333	5.7	52.3	11.3	1.1	0	0	fatia=60		TACO 4ª ed. 17
+taco:18	Bolo de milho	1	Cereais, pães e massas	311	4.8	45.1	12.4	0.7	0	0	fatia=60	fuba	TACO 4ª ed. 18
+taco:19	Canjica branca, crua	0	Cereais, pães e massas	358	7.2	78.1	1	5.5	0	0	xícara=180	milho	TACO 4ª ed. 19
+taco:20	Canjica com leite	0	Cereais, pães e massas	112	2.4	23.6	1.2	1.2	0	0	concha=130;xícara=200	mungunza	TACO 4ª ed. 20
+taco:21	Flocos de milho com sal	1	Cereais, pães e massas	370	7.3	80.8	1.6	5.3	0	0	xícara=30	cereal corn flakes sucrilhos	TACO 4ª ed. 21
+taco:22	Flocos de milho sem sal	0	Cereais, pães e massas	363	6.9	80.4	1.2	1.8	0	0	xícara=30	cereal corn flakes	TACO 4ª ed. 22
+taco:23	Mingau de milho infantil, pó	0	Cereais, pães e massas	394	6.4	87.3	1.1	3.2	0	0	colher de sopa=10	cereal	TACO 4ª ed. 23
+taco:24	Mistura de cereais para vitamina, pó	0	Cereais, pães e massas	381	8.9	81.6	2.1	5	0	0	colher de sopa=10	trigo cevada aveia	TACO 4ª ed. 24
+taco:25	Cereal matinal de milho	0	Cereais, pães e massas	365	7.2	83.8	1	4.1	0	0	xícara=30	corn flakes	TACO 4ª ed. 25
+taco:26	Cereal matinal de milho com açúcar	1	Cereais, pães e massas	377	4.7	88.8	0.7	2.1	0	0	xícara=30	sucrilhos corn flakes	TACO 4ª ed. 26
+taco:27	Creme de arroz, pó	0	Cereais, pães e massas	386	7	83.9	1.2	1.1	0	0	colher de sopa=10		TACO 4ª ed. 27
+taco:28	Creme de milho, pó	0	Cereais, pães e massas	333	4.8	86.1	1.6	3.7	0	0	colher de sopa=10		TACO 4ª ed. 28
+taco:29	Curau de milho verde	0	Cereais, pães e massas	78	2.4	13.9	1.6	0.5	0	0	concha=130;colher de sopa=25		TACO 4ª ed. 29
+taco:30	Mistura para curau, pó	0	Cereais, pães e massas	402	2.2	79.8	13.4	2.5	0	0			TACO 4ª ed. 30
+taco:31	Farinha de arroz	0	Cereais, pães e massas	363	1.3	85.5	0.3	0.6	0	0	colher de sopa=10;xícara=130		TACO 4ª ed. 31
+taco:32	Farinha de centeio integral	0	Cereais, pães e massas	336	12.5	73.3	1.8	15.5	0	0	colher de sopa=10;xícara=120		TACO 4ª ed. 32
+taco:33	Farinha de milho amarela	0	Cereais, pães e massas	351	7.2	79.1	1.5	5.5	0	0	colher de sopa=10;xícara=90	biju	TACO 4ª ed. 33
+taco:34	Farinha de rosca	0	Cereais, pães e massas	371	11.4	75.8	1.5	4.8	0	0	colher de sopa=10		TACO 4ª ed. 34
+taco:35	Farinha de trigo	0	Cereais, pães e massas	360	9.8	75.1	1.4	2.3	0	0	colher de sopa=10;xícara=120		TACO 4ª ed. 35
+taco:36	Farinha láctea	0	Cereais, pães e massas	415	11.9	77.8	5.8	1.9	0	0	colher de sopa=10		TACO 4ª ed. 36
+taco:37	Massa de lasanha, cozida	0	Cereais, pães e massas	164	5.8	32.5	1.2	1.6	0	0	pedaço=100	macarrao	TACO 4ª ed. 37
+taco:38	Massa de lasanha fresca, crua	0	Cereais, pães e massas	220	7	45.1	1.3	1.6	0	0	pedaço=50	macarrao	TACO 4ª ed. 38
+taco:39	Macarrão instantâneo, seco	1	Cereais, pães e massas	436	8.8	62.4	17.2	5.6	0	0	pacote=80	miojo lamen	TACO 4ª ed. 39
+taco:40	Macarrão, cru	0	Cereais, pães e massas	371	10	77.9	1.3	2.9	0	0	pegador=50	massa espaguete	TACO 4ª ed. 40
+taco:41	Macarrão com ovos, cru	0	Cereais, pães e massas	371	10.3	76.6	2	2.3	0	0	pegador=50	massa espaguete	TACO 4ª ed. 41
+taco:42	Amido de milho	0	Cereais, pães e massas	361	0.6	87.1	0	0.7	0	0	colher de sopa=10;colher de chá=3	maisena	TACO 4ª ed. 42
+taco:43	Fubá	0	Cereais, pães e massas	353	7.2	78.9	1.9	4.7	0	0	colher de sopa=10;xícara=120	milho	TACO 4ª ed. 43
+taco:44	Milho verde, cru	0	Cereais, pães e massas	138	6.6	28.6	0.6	3.9	0	0	unidade=100;colher de sopa=20	espiga	TACO 4ª ed. 44
+taco:45	Milho verde enlatado	1	Cereais, pães e massas	98	3.2	17.1	2.4	4.6	0	0	colher de sopa=20		TACO 4ª ed. 45
+taco:46	Mingau tradicional, pó	0	Cereais, pães e massas	373	0.6	89.3	0.4	0.9	0	0	colher de sopa=10		TACO 4ª ed. 46
+taco:47	Pamonha	0	Cereais, pães e massas	171	2.6	30.7	4.8	2.4	0	0	unidade=160	milho	TACO 4ª ed. 47
+taco:48	Pão de forma de aveia	0	Cereais, pães e massas	343	12.4	59.6	5.7	6	0	0	fatia=25		TACO 4ª ed. 48
+taco:49	Pão de soja	0	Cereais, pães e massas	309	11.3	56.5	3.6	5.7	0	0	fatia=25		TACO 4ª ed. 49
+taco:50	Pão de forma de glúten	0	Cereais, pães e massas	253	12	44.1	2.7	2.5	0	0	fatia=25		TACO 4ª ed. 50
+taco:51	Pão de forma de milho	0	Cereais, pães e massas	292	8.3	56.4	3.1	4.3	0	0	fatia=25		TACO 4ª ed. 51
+taco:52	Pão de forma integral	1	Cereais, pães e massas	253	9.4	49.9	3.7	6.9	0	0	fatia=25		TACO 4ª ed. 52
+taco:53	Pão francês	2	Cereais, pães e massas	300	8	58.6	3.1	2.3	0	0	unidade=50	cacetinho pao de sal	TACO 4ª ed. 53
+taco:54	Pão sovado	0	Cereais, pães e massas	311	8.4	61.5	2.8	2.4	0	0	unidade=50	bisnaga	TACO 4ª ed. 54
+taco:55	Pastel de carne, cru	0	Cereais, pães e massas	289	10.7	42	8.8	1	0	0	unidade=70		TACO 4ª ed. 55
+taco:56	Pastel de carne, frito	1	Cereais, pães e massas	388	10.1	43.8	20.1	1	0	0	unidade=80		TACO 4ª ed. 56
+taco:57	Pastel de queijo, cru	0	Cereais, pães e massas	308	9.9	45.9	9.6	1.1	0	0	unidade=70		TACO 4ª ed. 57
+taco:58	Pastel de queijo, frito	1	Cereais, pães e massas	422	8.7	48.1	22.7	0.9	0	0	unidade=80		TACO 4ª ed. 58
+taco:59	Massa de pastel, crua	0	Cereais, pães e massas	310	6.9	57.4	5.5	1.4	0	0	unidade=30		TACO 4ª ed. 59
+taco:60	Massa de pastel, frita	0	Cereais, pães e massas	570	6	49.3	40.9	1.3	0	0	unidade=30		TACO 4ª ed. 60
+taco:61	Pipoca com óleo, sem sal	1	Cereais, pães e massas	448	9.9	70.3	15.9	14.3	0	0	xícara=12;pote=50		TACO 4ª ed. 61
+taco:62	Polenta	1	Cereais, pães e massas	103	2.3	23.3	0.3	2.4	0	0	fatia=80;colher de sopa=35	angu	TACO 4ª ed. 62
+taco:63	Torrada de pão francês	0	Cereais, pães e massas	377	10.5	74.6	3.3	3.4	0	0	unidade=10		TACO 4ª ed. 63
+taco:64	Abóbora cabotiá, cozida	1	Raízes, verduras e legumes	48	1.4	10.8	0.7	2.5	0	0	colher de sopa=35;pedaço=60	jerimum japonesa kabocha	TACO 4ª ed. 64
+taco:65	Abóbora cabotiá, crua	0	Raízes, verduras e legumes	39	1.7	8.4	0.5	2.2	0	0	pedaço=60	jerimum japonesa	TACO 4ª ed. 65
+taco:66	Abóbora menina, crua	0	Raízes, verduras e legumes	14	0.6	3.3	0	1.2	0	0	pedaço=60	jerimum	TACO 4ª ed. 66
+taco:67	Abóbora moranga, crua	0	Raízes, verduras e legumes	12	1	2.7	0.1	1.7	0	0	pedaço=60	jerimum	TACO 4ª ed. 67
+taco:68	Abóbora moranga, refogada	0	Raízes, verduras e legumes	29	0.4	6	0.8	1.5	0	0	colher de sopa=35	jerimum	TACO 4ª ed. 68
+taco:69	Abóbora de pescoço, crua	0	Raízes, verduras e legumes	24	0.7	6.1	0.1	2.3	0	0	pedaço=60	jerimum	TACO 4ª ed. 69
+taco:70	Abobrinha, cozida	1	Raízes, verduras e legumes	15	1.1	3	0.2	1.6	0	0	colher de sopa=30	italiana	TACO 4ª ed. 70
+taco:71	Abobrinha, crua	0	Raízes, verduras e legumes	19	1.1	4.3	0.1	1.4	0	0	colher de sopa=20;unidade=200	italiana	TACO 4ª ed. 71
+taco:72	Abobrinha, refogada	1	Raízes, verduras e legumes	24	1.1	4.2	0.8	1.4	0	0	colher de sopa=30	italiana	TACO 4ª ed. 72
+taco:73	Abobrinha paulista, crua	0	Raízes, verduras e legumes	31	0.6	7.9	0.1	2.6	0	0	colher de sopa=20		TACO 4ª ed. 73
+taco:74	Acelga, crua	0	Raízes, verduras e legumes	21	1.4	4.6	0.1	1.1	0	0	folha=15;pires=30		TACO 4ª ed. 74
+taco:75	Agrião	0	Raízes, verduras e legumes	17	2.7	2.3	0.2	2.1	0	0	pires=20;ramo=5		TACO 4ª ed. 75
+taco:76	Aipo	0	Raízes, verduras e legumes	19	0.8	4.3	0.1	1	0	0	unidade=40	salsao	TACO 4ª ed. 76
+taco:77	Alface americana	1	Raízes, verduras e legumes	9	0.6	1.7	0.1	1	0	0	folha=15;pires=30	salada	TACO 4ª ed. 77
+taco:78	Alface crespa	2	Raízes, verduras e legumes	11	1.3	1.7	0.2	1.8	0	0	folha=10;pires=30	salada	TACO 4ª ed. 78
+taco:79	Alface lisa	0	Raízes, verduras e legumes	14	1.7	2.4	0.1	2.3	0	0	folha=10;pires=30	salada	TACO 4ª ed. 79
+taco:80	Alface roxa	0	Raízes, verduras e legumes	13	0.9	2.5	0.2	2	0	0	folha=10;pires=30	salada	TACO 4ª ed. 80
+taco:81	Alfavaca	0	Raízes, verduras e legumes	29	2.7	5.2	0.5	4.1	0	0	ramo=3		TACO 4ª ed. 81
+taco:82	Alho, cru	0	Raízes, verduras e legumes	113	7	23.9	0.2	4.3	0	0	unidade=3;colher de chá=3	dente	TACO 4ª ed. 82
+taco:83	Alho-poró, cru	0	Raízes, verduras e legumes	32	1.4	6.9	0.1	2.5	0	0	colher de sopa=10		TACO 4ª ed. 83
+taco:84	Almeirão, cru	0	Raízes, verduras e legumes	18	1.8	3.3	0.2	2.6	0	0	folha=10;pires=30		TACO 4ª ed. 84
+taco:85	Almeirão, refogado	0	Raízes, verduras e legumes	65	1.7	5.7	4.8	3.4	0	0	colher de sopa=25		TACO 4ª ed. 85
+taco:86	Mandioquinha, cozida	1	Raízes, verduras e legumes	80	0.9	18.9	0.2	1.8	0	0	colher de sopa=30;unidade=70	batata baroa salsa	TACO 4ª ed. 86
+taco:87	Mandioquinha, crua	0	Raízes, verduras e legumes	101	1	24	0.2	2.1	0	0	unidade=70	batata baroa salsa	TACO 4ª ed. 87
+taco:88	Batata-doce, cozida	1	Raízes, verduras e legumes	77	0.6	18.4	0.1	2.2	0	0	fatia=40;unidade=150;colher de sopa=30		TACO 4ª ed. 88
+taco:89	Batata-doce, crua	0	Raízes, verduras e legumes	118	1.3	28.2	0.1	2.6	0	0	unidade=150		TACO 4ª ed. 89
+taco:90	Batata chips	0	Raízes, verduras e legumes	543	5.6	51.2	36.6	2.5	0	0	pacote=45;unidade=2	frita salgadinho	TACO 4ª ed. 90
+taco:91	Batata inglesa, cozida	2	Raízes, verduras e legumes	52	1.2	11.9	0	1.3	0	0	unidade=140;colher de sopa=30		TACO 4ª ed. 91
+taco:92	Batata inglesa, crua	0	Raízes, verduras e legumes	64	1.8	14.7	0	1.2	0	0	unidade=140		TACO 4ª ed. 92
+taco:93	Batata frita	1	Raízes, verduras e legumes	267	5	35.6	13.1	8.1	0	0	escumadeira=60;colher de sopa=25	inglesa	TACO 4ª ed. 93
+taco:94	Batata sauté	0	Raízes, verduras e legumes	68	1.3	14.1	0.9	1.4	0	0	colher de sopa=30	inglesa manteiga	TACO 4ª ed. 94
+taco:95	Berinjela, cozida	1	Raízes, verduras e legumes	19	0.7	4.5	0.1	2.5	0	0	colher de sopa=25		TACO 4ª ed. 95
+taco:96	Berinjela, crua	0	Raízes, verduras e legumes	20	1.2	4.4	0.1	2.9	0	0	fatia=20		TACO 4ª ed. 96
+taco:97	Beterraba, cozida	1	Raízes, verduras e legumes	32	1.3	7.2	0.1	1.9	0	0	colher de sopa=20;fatia=12		TACO 4ª ed. 97
+taco:98	Beterraba, crua	0	Raízes, verduras e legumes	49	1.9	11.1	0.1	3.4	0	0	colher de sopa=16	ralada	TACO 4ª ed. 98
+taco:99	Biscoito de polvilho	0	Raízes, verduras e legumes	438	1.3	80.5	12.2	1.2	0	0	unidade=3;xícara=25	doce	TACO 4ª ed. 99
+taco:100	Brócolis, cozido	1	Raízes, verduras e legumes	25	2.1	4.4	0.5	3.4	0	0	ramo=30;colher de sopa=20		TACO 4ª ed. 100
+taco:101	Brócolis, cru	0	Raízes, verduras e legumes	25	3.6	4	0.3	2.9	0	0	ramo=30		TACO 4ª ed. 101
+taco:102	Cará, cozido	0	Raízes, verduras e legumes	78	1.5	18.9	0.1	2.6	0	0	fatia=40;colher de sopa=35	inhame	TACO 4ª ed. 102
+taco:103	Cará, cru	0	Raízes, verduras e legumes	96	2.3	23	0.1	7.3	0	0	fatia=40	inhame	TACO 4ª ed. 103
+taco:104	Caruru, cru	0	Raízes, verduras e legumes	34	3.2	6	0.6	4.5	0	0	pires=30		TACO 4ª ed. 104
+taco:105	Catalonha, crua	0	Raízes, verduras e legumes	24	1.9	4.8	0.3	2	0	0	folha=15		TACO 4ª ed. 105
+taco:106	Catalonha, refogada	0	Raízes, verduras e legumes	63	2	4.8	4.8	3.7	0	0	colher de sopa=25		TACO 4ª ed. 106
+taco:107	Cebola, crua	1	Raízes, verduras e legumes	39	1.7	8.9	0.1	2.2	0	0	colher de sopa=10;fatia=10;unidade=70		TACO 4ª ed. 107
+taco:108	Cebolinha	0	Raízes, verduras e legumes	20	1.9	3.4	0.4	3.6	0	0	colher de sopa=5	cheiro verde	TACO 4ª ed. 108
+taco:109	Cenoura, cozida	2	Raízes, verduras e legumes	30	0.8	6.7	0.2	2.6	0	0	colher de sopa=25		TACO 4ª ed. 109
+taco:110	Cenoura, crua	1	Raízes, verduras e legumes	34	1.3	7.7	0.2	3.2	0	0	colher de sopa=12;unidade=100	ralada	TACO 4ª ed. 110
+taco:111	Chicória, crua	0	Raízes, verduras e legumes	14	1.1	2.9	0.1	2.2	0	0	folha=10;pires=30	escarola	TACO 4ª ed. 111
+taco:112	Chuchu, cozido	1	Raízes, verduras e legumes	19	0.4	4.8	0	1	0	0	colher de sopa=25		TACO 4ª ed. 112
+taco:113	Chuchu, cru	0	Raízes, verduras e legumes	17	0.7	4.1	0.1	1.3	0	0	unidade=250		TACO 4ª ed. 113
+taco:114	Coentro seco	0	Raízes, verduras e legumes	309	20.9	48	10.4	37.3	0	0	colher de chá=1		TACO 4ª ed. 114
+taco:115	Couve-manteiga, crua	0	Raízes, verduras e legumes	27	2.9	4.3	0.5	3.1	0	0	folha=20;colher de sopa=8		TACO 4ª ed. 115
+taco:116	Couve-manteiga, refogada	1	Raízes, verduras e legumes	90	1.7	8.7	6.6	5.7	0	0	colher de sopa=20	mineira	TACO 4ª ed. 116
+taco:117	Couve-flor, crua	0	Raízes, verduras e legumes	23	1.9	4.5	0.2	2.4	0	0	ramo=30		TACO 4ª ed. 117
+taco:118	Couve-flor, cozida	1	Raízes, verduras e legumes	19	1.2	3.9	0.3	2.1	0	0	ramo=30;colher de sopa=25		TACO 4ª ed. 118
+taco:119	Espinafre, cru	0	Raízes, verduras e legumes	16	2	2.6	0.2	2.1	0	0	pires=25		TACO 4ª ed. 119
+taco:120	Espinafre, refogado	1	Raízes, verduras e legumes	67	2.7	4.2	5.4	2.5	0	0	colher de sopa=25		TACO 4ª ed. 120
+taco:121	Farinha de mandioca, crua	0	Raízes, verduras e legumes	361	1.6	87.9	0.3	6.4	0	0	colher de sopa=15		TACO 4ª ed. 121
+taco:122	Farinha de mandioca torrada	1	Raízes, verduras e legumes	365	1.2	89.2	0.3	6.5	0	0	colher de sopa=15		TACO 4ª ed. 122
+taco:123	Farinha de puba	0	Raízes, verduras e legumes	360	1.6	87.3	0.5	4.2	0	0	colher de sopa=15	carima	TACO 4ª ed. 123
+taco:124	Fécula de mandioca	0	Raízes, verduras e legumes	331	0.5	81.1	0.3	0.6	0	0	colher de sopa=12	goma polvilho	TACO 4ª ed. 124
+taco:125	Broto de feijão, cru	0	Raízes, verduras e legumes	39	4.2	7.8	0.1	2	0	0	colher de sopa=10	moyashi	TACO 4ª ed. 125
+taco:126	Inhame, cru	0	Raízes, verduras e legumes	97	2.1	23.2	0.2	1.7	0	0	unidade=100		TACO 4ª ed. 126
+taco:127	Jiló, cru	0	Raízes, verduras e legumes	27	1.4	6.2	0.2	4.8	0	0	unidade=25		TACO 4ª ed. 127
+taco:128	Jurubeba, crua	0	Raízes, verduras e legumes	126	4.4	23.1	3.9	23.9	0	0	colher de sopa=10		TACO 4ª ed. 128
+taco:129	Mandioca, cozida	1	Raízes, verduras e legumes	125	0.6	30.1	0.3	1.6	0	0	pedaço=80;colher de sopa=30	aipim macaxeira	TACO 4ª ed. 129
+taco:130	Mandioca, crua	0	Raízes, verduras e legumes	151	1.1	36.2	0.3	1.9	0	0	pedaço=80	aipim macaxeira	TACO 4ª ed. 130
+taco:131	Farofa pronta	1	Raízes, verduras e legumes	406	2.1	80.3	9.1	7.8	0	0	colher de sopa=15	mandioca temperada	TACO 4ª ed. 131
+taco:132	Mandioca, frita	1	Raízes, verduras e legumes	300	1.4	50.3	11.2	1.9	0	0	pedaço=50	aipim macaxeira	TACO 4ª ed. 132
+taco:133	Manjericão	0	Raízes, verduras e legumes	21	2	3.6	0.4	3.3	0	0	folha=1;colher de sopa=3		TACO 4ª ed. 133
+taco:134	Maxixe, cru	0	Raízes, verduras e legumes	14	1.4	2.7	0.1	2.2	0	0	unidade=30		TACO 4ª ed. 134
+taco:135	Mostarda em folha, crua	0	Raízes, verduras e legumes	18	2.1	3.2	0.2	1.9	0	0	folha=15		TACO 4ª ed. 135
+taco:136	Nhoque de batata, cozido	1	Raízes, verduras e legumes	181	5.9	36.8	1.9	1.8	0	0	escumadeira=90;prato=250	gnocchi	TACO 4ª ed. 136
+taco:137	Nabo, cru	0	Raízes, verduras e legumes	18	1.2	4.1	0.1	2.6	0	0	fatia=15		TACO 4ª ed. 137
+taco:138	Palmito juçara em conserva	0	Raízes, verduras e legumes	23	1.8	4.3	0.4	3.2	0	0	unidade=50;colher de sopa=20		TACO 4ª ed. 138
+taco:139	Palmito pupunha em conserva	1	Raízes, verduras e legumes	29	2.5	5.5	0.5	2.6	0	0	unidade=50;colher de sopa=20		TACO 4ª ed. 139
+taco:140	Pão de queijo, assado	1	Raízes, verduras e legumes	363	5.1	34.2	24.6	0.6	0	0	unidade=40		TACO 4ª ed. 140
+taco:141	Pão de queijo, cru	0	Raízes, verduras e legumes	295	3.6	38.5	14	1	0	0	unidade=45		TACO 4ª ed. 141
+taco:142	Pepino	1	Raízes, verduras e legumes	10	0.9	2	0	1.1	0	0	fatia=6;colher de sopa=15;unidade=200		TACO 4ª ed. 142
+taco:143	Pimentão amarelo, cru	0	Raízes, verduras e legumes	28	1.2	6	0.4	1.9	0	0	colher de sopa=10;unidade=150		TACO 4ª ed. 143
+taco:144	Pimentão verde, cru	0	Raízes, verduras e legumes	21	1.1	4.9	0.2	2.6	0	0	colher de sopa=10;unidade=150		TACO 4ª ed. 144
+taco:145	Pimentão vermelho, cru	0	Raízes, verduras e legumes	23	1	5.5	0.1	1.6	0	0	colher de sopa=10;unidade=150		TACO 4ª ed. 145
+taco:146	Polvilho doce	0	Raízes, verduras e legumes	351	0.4	86.8	0	0.2	0	0	colher de sopa=12	goma	TACO 4ª ed. 146
+taco:147	Quiabo, cru	0	Raízes, verduras e legumes	30	1.9	6.4	0.3	4.6	0	0	unidade=12		TACO 4ª ed. 147
+taco:148	Rabanete	0	Raízes, verduras e legumes	14	1.4	2.7	0.1	2.2	0	0	unidade=15		TACO 4ª ed. 148
+taco:149	Repolho branco, cru	1	Raízes, verduras e legumes	17	0.9	3.9	0.1	1.9	0	0	colher de sopa=10;pires=30	salada	TACO 4ª ed. 149
+taco:150	Repolho roxo, cru	0	Raízes, verduras e legumes	31	1.9	7.2	0.1	2	0	0	colher de sopa=10;pires=30	salada	TACO 4ª ed. 150
+taco:151	Repolho roxo, refogado	0	Raízes, verduras e legumes	42	1.8	7.6	1.2	1.8	0	0	colher de sopa=25		TACO 4ª ed. 151
+taco:152	Rúcula	1	Raízes, verduras e legumes	13	1.8	2.2	0.1	1.7	0	0	pires=20;folha=5	salada	TACO 4ª ed. 152
+taco:153	Salsinha	0	Raízes, verduras e legumes	33	3.3	5.7	0.6	1.9	0	0	colher de sopa=5	salsa cheiro verde	TACO 4ª ed. 153
+taco:154	Seleta de legumes enlatada	0	Raízes, verduras e legumes	57	3.4	12.7	0.4	3.1	0	0	colher de sopa=25	jardineira	TACO 4ª ed. 154
+taco:155	Serralha, crua	0	Raízes, verduras e legumes	30	2.7	4.9	0.7	3.5	0	0	pires=30		TACO 4ª ed. 155
+taco:156	Taioba, crua	0	Raízes, verduras e legumes	34	2.9	5.4	0.9	4.5	0	0	folha=20		TACO 4ª ed. 156
+taco:157	Tomate	2	Raízes, verduras e legumes	15	1.1	3.1	0.2	1.2	0	0	fatia=15;unidade=100;colher de sopa=20	salada	TACO 4ª ed. 157
+taco:158	Extrato de tomate	0	Raízes, verduras e legumes	61	2.4	15	0.2	2.8	0	0	colher de sopa=20		TACO 4ª ed. 158
+taco:159	Molho de tomate	1	Raízes, verduras e legumes	38	1.4	7.7	0.9	3.1	0	0	colher de sopa=20;concha=80		TACO 4ª ed. 159
+taco:160	Purê de tomate	0	Raízes, verduras e legumes	28	1.4	6.9	0	1	0	0	colher de sopa=20	polpa	TACO 4ª ed. 160
+taco:161	Tomate salada	0	Raízes, verduras e legumes	21	0.8	5.1	0	2.3	0	0	fatia=15;unidade=100		TACO 4ª ed. 161
+taco:162	Vagem, crua	0	Raízes, verduras e legumes	25	1.8	5.3	0.2	2.4	0	0	colher de sopa=20		TACO 4ª ed. 162
+taco:163	Abacate	1	Frutas	96	1.2	6	8.4	6.3	0	0	colher de sopa=45;unidade=400		TACO 4ª ed. 163
+taco:164	Abacaxi	1	Frutas	48	0.9	12.3	0.1	1	0	0	fatia=75		TACO 4ª ed. 164
+taco:165	Polpa de abacaxi congelada	0	Frutas	31	0.5	7.8	0.1	0.3	0	0	unidade=100		TACO 4ª ed. 165
+taco:166	Abiu	0	Frutas	62	0.8	14.9	0.7	1.7	0	0	unidade=70		TACO 4ª ed. 166
+taco:167	Açaí com xarope de guaraná	1	Frutas	110	0.7	21.5	3.7	1.7	0	0	pote=300;concha=100	tigela sorvete	TACO 4ª ed. 167
+taco:168	Polpa de açaí congelada	0	Frutas	58	0.8	6.2	3.9	2.6	0	0	unidade=100	puro	TACO 4ª ed. 168
+taco:169	Acerola	0	Frutas	33	0.9	8	0.2	1.5	0	0	unidade=12		TACO 4ª ed. 169
+taco:170	Polpa de acerola congelada	0	Frutas	22	0.6	5.5	0	0.7	0	0	unidade=100		TACO 4ª ed. 170
+taco:171	Calda de ameixa enlatada	0	Frutas	183	0.4	46.9	0	0.5	0	0	colher de sopa=20		TACO 4ª ed. 171
+taco:172	Ameixa	1	Frutas	53	0.8	13.9	0	2.4	0	0	unidade=50		TACO 4ª ed. 172
+taco:173	Ameixa em calda	0	Frutas	177	1	47.7	0.3	4.5	0	0	unidade=10		TACO 4ª ed. 173
+taco:174	Atemoia	0	Frutas	97	1	25.3	0.3	2.1	0	0	unidade=200		TACO 4ª ed. 174
+taco:175	Banana-da-terra, crua	1	Frutas	128	1.4	33.7	0.2	1.5	0	0	unidade=150		TACO 4ª ed. 175
+taco:176	Bananada	0	Frutas	280	2.2	75.7	0.1	3.8	0	0	unidade=30	doce de banana barra	TACO 4ª ed. 176
+taco:177	Banana-figo	0	Frutas	105	1.1	27.8	0.1	2.8	0	0	unidade=80		TACO 4ª ed. 177
+taco:178	Banana-maçã	0	Frutas	87	1.8	22.3	0.1	2.6	0	0	unidade=65		TACO 4ª ed. 178
+taco:179	Banana-nanica	1	Frutas	92	1.4	23.8	0.1	1.9	0	0	unidade=90	caturra dagua	TACO 4ª ed. 179
+taco:180	Banana-ouro	0	Frutas	112	1.5	29.3	0.2	2	0	0	unidade=40		TACO 4ª ed. 180
+taco:181	Banana-pacova	0	Frutas	78	1.2	20.3	0.1	2	0	0	unidade=150		TACO 4ª ed. 181
+taco:182	Banana-prata	2	Frutas	98	1.3	26	0.1	2	0	0	unidade=75		TACO 4ª ed. 182
+taco:183	Cacau, polpa	0	Frutas	74	1	19.4	0.1	2.2	0	0	pedaço=30		TACO 4ª ed. 183
+taco:184	Cajá-manga	0	Frutas	46	1.3	11.4	0	2.6	0	0	unidade=60		TACO 4ª ed. 184
+taco:185	Polpa de cajá congelada	0	Frutas	26	0.6	6.4	0.2	1.4	0	0	unidade=100		TACO 4ª ed. 185
+taco:186	Caju	0	Frutas	43	1	10.3	0.3	1.7	0	0	unidade=90		TACO 4ª ed. 186
+taco:187	Polpa de caju congelada	0	Frutas	37	0.5	9.4	0.2	0.8	0	0	unidade=100		TACO 4ª ed. 187
+taco:188	Suco de caju concentrado	0	Frutas	45	0.4	10.7	0.2	0.6	0	1	colher de sopa=15		TACO 4ª ed. 188
+taco:189	Caqui	1	Frutas	71	0.4	19.3	0.1	6.5	0	0	unidade=110	chocolate	TACO 4ª ed. 189
+taco:190	Carambola	0	Frutas	46	0.9	11.5	0.2	2	0	0	unidade=120		TACO 4ª ed. 190
+taco:191	Seriguela	0	Frutas	76	1.4	18.9	0.4	3.9	0	0	unidade=12	ciriguela	TACO 4ª ed. 191
+taco:192	Cupuaçu	0	Frutas	49	1.2	10.4	1	3.1	0	0	pedaço=30		TACO 4ª ed. 192
+taco:193	Polpa de cupuaçu congelada	0	Frutas	49	0.8	11.4	0.6	1.6	0	0	unidade=100		TACO 4ª ed. 193
+taco:194	Figo	0	Frutas	41	1	10.2	0.2	1.8	0	0	unidade=55		TACO 4ª ed. 194
+taco:195	Figo em calda	0	Frutas	184	0.6	50.3	0.2	2	0	0	unidade=40		TACO 4ª ed. 195
+taco:196	Fruta-pão	0	Frutas	67	1.1	17.2	0.2	5.5	0	0	fatia=80		TACO 4ª ed. 196
+taco:197	Goiaba branca	0	Frutas	52	0.9	12.4	0.5	6.3	0	0	unidade=170		TACO 4ª ed. 197
+taco:198	Doce de goiaba em pasta	0	Frutas	269	0.6	74.1	0	3.7	0	0	colher de sopa=20;fatia=40	goiabada	TACO 4ª ed. 198
+taco:199	Goiabada cascão	1	Frutas	286	0.4	78.7	0.1	4.4	0	0	fatia=40	doce	TACO 4ª ed. 199
+taco:200	Goiaba vermelha	2	Frutas	54	1.1	13	0.4	6.2	0	0	unidade=170		TACO 4ª ed. 200
+taco:201	Graviola	0	Frutas	62	0.8	15.8	0.2	1.9	0	0	fatia=100		TACO 4ª ed. 201
+taco:202	Polpa de graviola congelada	0	Frutas	38	0.6	9.8	0.1	1.2	0	0	unidade=100		TACO 4ª ed. 202
+taco:203	Jabuticaba	0	Frutas	58	0.6	15.3	0.1	2.3	0	0	unidade=5;xícara=100		TACO 4ª ed. 203
+taco:204	Jaca	0	Frutas	88	1.4	22.5	0.3	2.4	0	0	unidade=12;pires=100		TACO 4ª ed. 204
+taco:205	Jambo	0	Frutas	27	0.9	6.5	0.1	5.1	0	0	unidade=50		TACO 4ª ed. 205
+taco:206	Jamelão	0	Frutas	41	0.5	10.6	0.1	1.8	0	0	unidade=5		TACO 4ª ed. 206
+taco:207	Kiwi	1	Frutas	51	1.3	11.5	0.6	2.7	0	0	unidade=75		TACO 4ª ed. 207
+taco:208	Laranja-baía	1	Frutas	45	1	11.5	0.1	1.1	0	0	unidade=180	bahia	TACO 4ª ed. 208
+taco:209	Suco de laranja-baía	0	Frutas	37	0.7	8.7	0	0	0	1	copo=200	bahia	TACO 4ª ed. 209
+taco:210	Laranja-da-terra	0	Frutas	51	1.1	12.9	0.2	4	0	0	unidade=150		TACO 4ª ed. 210
+taco:211	Suco de laranja-da-terra	0	Frutas	41	0.7	9.6	0.1	1	0	1	copo=200		TACO 4ª ed. 211
+taco:212	Laranja-lima	0	Frutas	46	1.1	11.5	0.1	1.8	0	0	unidade=150		TACO 4ª ed. 212
+taco:213	Suco de laranja-lima	0	Frutas	39	0.7	9.2	0.1	0.4	0	1	copo=200		TACO 4ª ed. 213
+taco:214	Laranja-pera	1	Frutas	37	1	8.9	0.1	0.8	0	0	unidade=150		TACO 4ª ed. 214
+taco:215	Suco de laranja natural	2	Frutas	33	0.7	7.6	0.1	0	0	1	copo=200	pera	TACO 4ª ed. 215
+taco:216	Laranja-valência	0	Frutas	46	0.8	11.7	0.2	1.7	0	0	unidade=150		TACO 4ª ed. 216
+taco:217	Suco de laranja-valência	0	Frutas	36	0.5	8.6	0.1	0.4	0	1	copo=200		TACO 4ª ed. 217
+taco:218	Suco de limão-cravo	0	Frutas	14	0.3	5.2	0	0	0	1	colher de sopa=15		TACO 4ª ed. 218
+taco:219	Suco de limão-galego	0	Frutas	22	0.6	7.3	0.1	0	0	1	colher de sopa=15		TACO 4ª ed. 219
+taco:220	Limão-taiti	1	Frutas	32	0.9	11.1	0.1	1.2	0	0	unidade=60;colher de sopa=15	tahiti	TACO 4ª ed. 220
+taco:221	Maçã argentina	0	Frutas	63	0.2	16.6	0.2	2	0	0	unidade=130		TACO 4ª ed. 221
+taco:222	Maçã Fuji	2	Frutas	56	0.3	15.2	0	1.3	0	0	unidade=130		TACO 4ª ed. 222
+taco:223	Macaúba	0	Frutas	404	2.1	13.9	40.7	13.4	0	0	unidade=15		TACO 4ª ed. 223
+taco:224	Doce de mamão em calda	0	Frutas	196	0.2	54	0.1	1.3	0	0	colher de sopa=40		TACO 4ª ed. 224
+taco:225	Mamão formosa	1	Frutas	45	0.8	11.6	0.1	1.8	0	0	fatia=170		TACO 4ª ed. 225
+taco:226	Mamão papaia	1	Frutas	40	0.5	10.4	0.1	1	0	0	fatia=100;unidade=300	papaya	TACO 4ª ed. 226
+taco:227	Doce de mamão verde em calda	0	Frutas	209	0.3	57.6	0.1	1.2	0	0	colher de sopa=40		TACO 4ª ed. 227
+taco:228	Manga Haden	0	Frutas	64	0.4	16.7	0.3	1.6	0	0	unidade=200;fatia=60		TACO 4ª ed. 228
+taco:229	Manga Palmer	1	Frutas	72	0.4	19.4	0.2	1.6	0	0	unidade=250;fatia=60		TACO 4ª ed. 229
+taco:230	Polpa de manga congelada	0	Frutas	48	0.4	12.5	0.2	1.1	0	0	unidade=100		TACO 4ª ed. 230
+taco:231	Manga Tommy	0	Frutas	51	0.9	12.8	0.2	2.1	0	0	unidade=250;fatia=60		TACO 4ª ed. 231
+taco:232	Maracujá	1	Frutas	68	2	12.3	2.1	1.1	0	0	unidade=45;colher de sopa=15	polpa	TACO 4ª ed. 232
+taco:233	Polpa de maracujá congelada	0	Frutas	39	0.8	9.6	0.2	0.5	0	0	unidade=100		TACO 4ª ed. 233
+taco:234	Suco de maracujá concentrado	0	Frutas	42	0.8	9.6	0.2	0.4	0	1	colher de sopa=15		TACO 4ª ed. 234
+taco:235	Melancia	2	Frutas	33	0.9	8.1	0	0.1	0	0	fatia=200		TACO 4ª ed. 235
+taco:236	Melão	1	Frutas	29	0.7	7.5	0	0.3	0	0	fatia=90		TACO 4ª ed. 236
+taco:237	Mexerica murcote	1	Frutas	58	0.9	14.9	0.1	3.1	0	0	unidade=130	tangerina bergamota	TACO 4ª ed. 237
+taco:238	Mexerica Rio	0	Frutas	37	0.7	9.3	0.1	2.7	0	0	unidade=130	tangerina bergamota	TACO 4ª ed. 238
+taco:239	Morango	1	Frutas	30	0.9	6.8	0.3	1.7	0	0	unidade=12;xícara=150		TACO 4ª ed. 239
+taco:240	Nêspera	0	Frutas	43	0.3	11.5	0	3	0	0	unidade=25		TACO 4ª ed. 240
+taco:241	Pequi	0	Frutas	205	2.3	13	18	19	0	0	unidade=10		TACO 4ª ed. 241
+taco:242	Pera Park	0	Frutas	61	0.2	16.1	0.2	3	0	0	unidade=130		TACO 4ª ed. 242
+taco:243	Pera Williams	1	Frutas	53	0.6	14	0.1	3	0	0	unidade=130		TACO 4ª ed. 243
+taco:244	Pêssego	1	Frutas	36	0.8	9.3	0	1.4	0	0	unidade=100		TACO 4ª ed. 244
+taco:245	Pêssego em calda	0	Frutas	63	0.7	16.9	0	1	0	0	metade=40		TACO 4ª ed. 245
+taco:246	Fruta-do-conde	0	Frutas	88	1.5	22.4	0.3	3.4	0	0	unidade=200	pinha	TACO 4ª ed. 246
+taco:247	Pitanga	0	Frutas	41	0.9	10.2	0.2	3.2	0	0	unidade=4		TACO 4ª ed. 247
+taco:248	Polpa de pitanga congelada	0	Frutas	19	0.3	4.8	0.1	0.7	0	0	unidade=100		TACO 4ª ed. 248
+taco:249	Romã	0	Frutas	56	0.4	15.1	0	0.4	0	0	unidade=150		TACO 4ª ed. 249
+taco:250	Tamarindo	0	Frutas	276	3.2	72.5	0.5	6.4	0	0	unidade=10		TACO 4ª ed. 250
+taco:251	Tangerina poncã	1	Frutas	38	0.8	9.6	0.1	0.9	0	0	unidade=140	mexerica bergamota	TACO 4ª ed. 251
+taco:252	Suco de tangerina	0	Frutas	36	0.5	8.8	0	0	0	1	copo=200	mexerica	TACO 4ª ed. 252
+taco:253	Tucumã	0	Frutas	262	2.1	26.5	19.1	12.7	0	0	unidade=20		TACO 4ª ed. 253
+taco:254	Umbu	0	Frutas	37	0.8	9.4	0	2	0	0	unidade=20		TACO 4ª ed. 254
+taco:255	Polpa de umbu congelada	0	Frutas	34	0.5	8.8	0.1	1.3	0	0	unidade=100		TACO 4ª ed. 255
+taco:256	Uva Itália	1	Frutas	53	0.7	13.6	0.2	0.9	0	0	unidade=8;xícara=120	verde	TACO 4ª ed. 256
+taco:257	Uva Rubi	1	Frutas	49	0.6	12.7	0.2	0.9	0	0	unidade=8;xícara=120	roxa	TACO 4ª ed. 257
+taco:258	Suco de uva integral	1	Frutas	58	0	14.7	0	0.2	0	1	copo=200	concentrado	TACO 4ª ed. 258
+taco:259	Azeite de dendê	0	Gorduras e óleos	884	0	0	100	0	0	0	colher de sopa=8	oleo	TACO 4ª ed. 259
+taco:260	Azeite de oliva	2	Gorduras e óleos	884	0	0	100	0	0	0	colher de sopa=8;colher de chá=3	oleo	TACO 4ª ed. 260
+taco:261	Manteiga com sal	1	Gorduras e óleos	726	0.4	0.1	82.4	0	0	0	colher de chá=5;colher de sopa=12		TACO 4ª ed. 261
+taco:262	Manteiga sem sal	0	Gorduras e óleos	758	0.4	0	86	0	0	0	colher de chá=5;colher de sopa=12		TACO 4ª ed. 262
+taco:263	Margarina com sal	1	Gorduras e óleos	596	0	0	67.4	0	0	0	colher de chá=5;colher de sopa=12		TACO 4ª ed. 263
+taco:264	Margarina sem sal, 80% de gordura	0	Gorduras e óleos	723	0	0	81.7	0	0	0	colher de chá=5;colher de sopa=12	culinaria	TACO 4ª ed. 264
+taco:265	Margarina sem gordura trans, com sal	0	Gorduras e óleos	594	0	0	67.2	0	0	0	colher de chá=5;colher de sopa=12	interesterificada	TACO 4ª ed. 265
+taco:266	Margarina sem gordura trans, sem sal	0	Gorduras e óleos	593	0	0	67.1	0	0	0	colher de chá=5;colher de sopa=12	interesterificada	TACO 4ª ed. 266
+taco:267	Óleo de babaçu	0	Gorduras e óleos	884	0	0	100	0	0	0	colher de sopa=8		TACO 4ª ed. 267
+taco:268	Óleo de canola	0	Gorduras e óleos	884	0	0	100	0	0	0	colher de sopa=8;colher de chá=3		TACO 4ª ed. 268
+taco:269	Óleo de girassol	0	Gorduras e óleos	884	0	0	100	0	0	0	colher de sopa=8;colher de chá=3		TACO 4ª ed. 269
+taco:270	Óleo de milho	0	Gorduras e óleos	884	0	0	100	0	0	0	colher de sopa=8;colher de chá=3		TACO 4ª ed. 270
+taco:271	Óleo de pequi	0	Gorduras e óleos	884	0	0	100	0	0	0	colher de sopa=8		TACO 4ª ed. 271
+taco:272	Óleo de soja	1	Gorduras e óleos	884	0	0	100	0	0	0	colher de sopa=8;colher de chá=3		TACO 4ª ed. 272
+taco:273	Abadejo, assado	0	Peixes e frutos do mar	112	23.5	0	1.2	0	0	0	filé=120	peixe	TACO 4ª ed. 273
+taco:274	Abadejo, cozido	0	Peixes e frutos do mar	91	19.3	0	0.9	0	0	0	filé=120	peixe	TACO 4ª ed. 274
+taco:275	Abadejo, cru	0	Peixes e frutos do mar	59	13.1	0	0.4	0	0	0	filé=150	peixe	TACO 4ª ed. 275
+taco:276	Abadejo, grelhado	0	Peixes e frutos do mar	130	27.6	0	1.3	0	0	0	filé=120	peixe	TACO 4ª ed. 276
+taco:277	Atum em lata, no óleo	1	Peixes e frutos do mar	166	26.2	0	6	0	0	0	colher de sopa=20;lata=120	peixe conserva	TACO 4ª ed. 277
+taco:278	Atum fresco, cru	0	Peixes e frutos do mar	118	25.7	0	0.9	0	0	0	filé=120	peixe	TACO 4ª ed. 278
+taco:279	Bacalhau salgado, cru	0	Peixes e frutos do mar	136	29	0	1.3	0	0	0	pedaço=100	peixe	TACO 4ª ed. 279
+taco:280	Bacalhau, refogado	1	Peixes e frutos do mar	140	24	1.2	3.6	0	0	0	colher de sopa=30;pedaço=100	peixe	TACO 4ª ed. 280
+taco:281	Cação empanado, frito	0	Peixes e frutos do mar	208	25	3.1	10	0.5	0	0	posta=120	peixe farinha	TACO 4ª ed. 281
+taco:282	Cação, cozido	0	Peixes e frutos do mar	116	25.6	0	0.7	0	0	0	pedaço=120	peixe	TACO 4ª ed. 282
+taco:283	Cação, cru	0	Peixes e frutos do mar	83	17.9	0	0.8	0	0	0	pedaço=150	peixe	TACO 4ª ed. 283
+taco:284	Camarão, cozido	1	Peixes e frutos do mar	90	19	0	1	0	0	0	unidade=10;colher de sopa=25		TACO 4ª ed. 284
+taco:285	Camarão, cru	0	Peixes e frutos do mar	47	10	0	0.5	0	0	0	unidade=12		TACO 4ª ed. 285
+taco:286	Camarão com casca, frito	0	Peixes e frutos do mar	231	18.4	2.9	15.6	0	0	0	unidade=6		TACO 4ª ed. 286
+taco:287	Caranguejo, cozido	0	Peixes e frutos do mar	83	18.5	0	0.4	0	0	0	unidade=60;colher de sopa=25	siri	TACO 4ª ed. 287
+taco:288	Corimba, cru	0	Peixes e frutos do mar	128	17.4	0	6	0	0	0	pedaço=120	peixe	TACO 4ª ed. 288
+taco:289	Corimbatá, assado	0	Peixes e frutos do mar	261	19.9	0	19.6	0	0	0	pedaço=120	peixe curimbata	TACO 4ª ed. 289
+taco:290	Corimbatá, cozido	0	Peixes e frutos do mar	239	20.1	0	16.9	0	0	0	pedaço=120	peixe curimbata	TACO 4ª ed. 290
+taco:291	Corvina de água doce, crua	0	Peixes e frutos do mar	101	18.9	0	2.2	0	0	0	filé=120	peixe	TACO 4ª ed. 291
+taco:292	Corvina do mar, crua	0	Peixes e frutos do mar	94	18.6	0	1.6	0	0	0	filé=120	peixe	TACO 4ª ed. 292
+taco:293	Corvina, assada	0	Peixes e frutos do mar	147	26.8	0	3.6	0	0	0	filé=120	peixe	TACO 4ª ed. 293
+taco:294	Corvina, cozida	0	Peixes e frutos do mar	100	23.4	0	2.6	0	0	0	filé=120	peixe	TACO 4ª ed. 294
+taco:295	Dourada, crua	0	Peixes e frutos do mar	131	18.8	0	5.6	0	0	0	filé=120	peixe	TACO 4ª ed. 295
+taco:296	Lambari congelado, cru	0	Peixes e frutos do mar	131	16.8	0	6.5	0	0	0	unidade=15	peixe	TACO 4ª ed. 296
+taco:297	Lambari, frito	0	Peixes e frutos do mar	327	28.4	0	22.8	0	0	0	unidade=12	peixe	TACO 4ª ed. 297
+taco:298	Lambari fresco, cru	0	Peixes e frutos do mar	152	15.7	0	9.4	0	0	0	unidade=15	peixe	TACO 4ª ed. 298
+taco:299	Manjuba empanada, frita	0	Peixes e frutos do mar	344	23.5	10.2	22.6	0.4	0	0	unidade=8	peixe farinha	TACO 4ª ed. 299
+taco:300	Manjuba, frita	0	Peixes e frutos do mar	349	30.1	0	24.5	0	0	0	unidade=8	peixe	TACO 4ª ed. 300
+taco:301	Merluza, assada	1	Peixes e frutos do mar	122	26.6	0	0.9	0	0	0	filé=120	peixe	TACO 4ª ed. 301
+taco:302	Merluza, crua	0	Peixes e frutos do mar	89	16.6	0	2	0	0	0	filé=150	peixe	TACO 4ª ed. 302
+taco:303	Merluza, frita	0	Peixes e frutos do mar	192	26.9	0	8.5	0	0	0	filé=120	peixe	TACO 4ª ed. 303
+taco:304	Pescada branca, crua	0	Peixes e frutos do mar	111	16.3	0	4.6	0	0	0	filé=120	peixe	TACO 4ª ed. 304
+taco:305	Pescada branca, frita	0	Peixes e frutos do mar	223	27.4	0	11.8	0	0	0	filé=100	peixe	TACO 4ª ed. 305
+taco:306	Filé de pescada empanado, frito	0	Peixes e frutos do mar	283	21.4	5	19.1	0	0	0	filé=120	peixe farinha	TACO 4ª ed. 306
+taco:307	Filé de pescada, cru	0	Peixes e frutos do mar	107	16.7	0	4	0	0	0	filé=130	peixe	TACO 4ª ed. 307
+taco:308	Filé de pescada, frito	1	Peixes e frutos do mar	154	28.6	0	3.6	0	0	0	filé=110	peixe	TACO 4ª ed. 308
+taco:309	Pescada ao escabeche	0	Peixes e frutos do mar	142	11.8	5	8	0.8	0	0	filé=150	peixe molho	TACO 4ª ed. 309
+taco:310	Pescadinha, crua	0	Peixes e frutos do mar	76	15.5	0	1.1	0	0	0	unidade=80	peixe	TACO 4ª ed. 310
+taco:311	Pintado, assado	0	Peixes e frutos do mar	192	36.5	0	4	0	0	0	pedaço=120	peixe	TACO 4ª ed. 311
+taco:312	Pintado, cru	0	Peixes e frutos do mar	91	18.6	0	1.3	0	0	0	pedaço=150	peixe	TACO 4ª ed. 312
+taco:313	Pintado, grelhado	0	Peixes e frutos do mar	152	30.8	0	2.3	0	0	0	pedaço=120	peixe	TACO 4ª ed. 313
+taco:314	Porquinho, cru	0	Peixes e frutos do mar	93	20.5	0	0.6	0	0	0	unidade=80	peixe	TACO 4ª ed. 314
+taco:315	Salmão com pele, grelhado	0	Peixes e frutos do mar	229	23.9	0	14	0	0	0	filé=120	peixe	TACO 4ª ed. 315
+taco:316	Salmão, cru	0	Peixes e frutos do mar	170	19.3	0	9.7	0	0	0	filé=130;fatia=15	peixe sashimi	TACO 4ª ed. 316
+taco:317	Salmão, grelhado	1	Peixes e frutos do mar	243	26.1	0	14.5	0	0	0	filé=120	peixe	TACO 4ª ed. 317
+taco:318	Sardinha, assada	1	Peixes e frutos do mar	164	32.2	0	3	0	0	0	unidade=50	peixe	TACO 4ª ed. 318
+taco:319	Sardinha em lata, no óleo	1	Peixes e frutos do mar	285	15.9	0	24	0	0	0	unidade=30;lata=84	peixe conserva	TACO 4ª ed. 319
+taco:320	Sardinha, frita	0	Peixes e frutos do mar	257	33.4	0	12.7	0	0	0	unidade=45	peixe	TACO 4ª ed. 320
+taco:321	Sardinha, crua	0	Peixes e frutos do mar	114	21.1	0	2.7	0	0	0	unidade=60	peixe	TACO 4ª ed. 321
+taco:322	Tucunaré, cru	0	Peixes e frutos do mar	88	18	0	1.2	0	0	0	filé=130	peixe	TACO 4ª ed. 322
+taco:323	Apresuntado	1	Carnes e embutidos	129	13.5	2.9	6.7	0	0	0	fatia=15	frios	TACO 4ª ed. 323
+taco:324	Caldo de carne em tablete	0	Carnes e embutidos	241	7.8	15.1	16.6	0.6	0	0	tablete=10		TACO 4ª ed. 324
+taco:325	Caldo de galinha em tablete	0	Carnes e embutidos	251	6.3	10.6	20.4	11.8	0	0	tablete=10		TACO 4ª ed. 325
+taco:326	Acém moído, cozido	2	Carnes e embutidos	212	26.7	0	10.9	0	0	0	colher de sopa=25	carne moida boi bovina	TACO 4ª ed. 326
+taco:327	Acém moído, cru	0	Carnes e embutidos	137	19.4	0	5.9	0	0	0		carne moida boi bovina	TACO 4ª ed. 327
+taco:328	Acém sem gordura, cozido	0	Carnes e embutidos	215	27.3	0	10.9	0	0	0	pedaço=100	carne boi bovina panela	TACO 4ª ed. 328
+taco:329	Acém sem gordura, cru	0	Carnes e embutidos	144	20.8	0	6.1	0	0	0	bife=120	carne boi bovina	TACO 4ª ed. 329
+taco:330	Almôndega bovina, crua	0	Carnes e embutidos	189	12.3	9.8	11.2	0	0	0	unidade=35	carne boi	TACO 4ª ed. 330
+taco:331	Almôndega bovina, frita	1	Carnes e embutidos	272	18.2	14.3	15.8	0	0	0	unidade=30	carne boi	TACO 4ª ed. 331
+taco:332	Bucho, cozido	0	Carnes e embutidos	133	21.6	0	4.5	0	0	0	colher de sopa=30	carne boi bovina dobradinha	TACO 4ª ed. 332
+taco:333	Bucho, cru	0	Carnes e embutidos	137	20.5	0	5.5	0	0	0		carne boi bovina	TACO 4ª ed. 333
+taco:334	Capa de contrafilé com gordura, crua	0	Carnes e embutidos	217	19.2	0	15	0	0	0	bife=130	carne boi bovina	TACO 4ª ed. 334
+taco:335	Capa de contrafilé com gordura, grelhada	0	Carnes e embutidos	312	30.7	0	20	0	0	0	bife=100	carne boi bovina	TACO 4ª ed. 335
+taco:336	Capa de contrafilé sem gordura, crua	0	Carnes e embutidos	131	21.5	0	4.3	0	0	0	bife=130	carne boi bovina	TACO 4ª ed. 336
+taco:337	Capa de contrafilé sem gordura, grelhada	0	Carnes e embutidos	239	35.1	0	10	0	0	0	bife=100	carne boi bovina	TACO 4ª ed. 337
+taco:338	Charque, cozido	0	Carnes e embutidos	263	36.4	0	11.9	0	0	0	colher de sopa=25	carne boi bovina jaba	TACO 4ª ed. 338
+taco:339	Charque, cru	0	Carnes e embutidos	249	22.7	0	16.8	0	0	0		carne boi bovina jaba	TACO 4ª ed. 339
+taco:340	Bife à milanesa	1	Carnes e embutidos	352	20.6	12.2	24	0.4	0	0	bife=120	carne boi bovina contrafile empanado	TACO 4ª ed. 340
+taco:341	Contrafilé de costela, cru	0	Carnes e embutidos	202	19.8	0	13.1	0	0	0	bife=130	carne boi bovina ancho	TACO 4ª ed. 341
+taco:342	Contrafilé de costela, grelhado	0	Carnes e embutidos	275	29.9	0	16.3	0	0	0	bife=100	carne boi bovina ancho	TACO 4ª ed. 342
+taco:343	Contrafilé com gordura, cru	0	Carnes e embutidos	206	21.2	0	12.8	0	0	0	bife=130	carne boi bovina bife	TACO 4ª ed. 343
+taco:344	Contrafilé com gordura, grelhado	1	Carnes e embutidos	278	32.4	0	15.5	0	0	0	bife=100	carne boi bovina bife churrasco	TACO 4ª ed. 344
+taco:345	Contrafilé sem gordura, cru	0	Carnes e embutidos	157	24	0	6	0	0	0	bife=130	carne boi bovina bife	TACO 4ª ed. 345
+taco:346	Contrafilé sem gordura, grelhado	1	Carnes e embutidos	194	35.9	0	4.5	0	0	0	bife=100	carne boi bovina bife	TACO 4ª ed. 346
+taco:347	Costela bovina, assada	1	Carnes e embutidos	373	28.8	0	27.7	0	0	0	pedaço=100	carne boi churrasco	TACO 4ª ed. 347
+taco:348	Costela bovina, crua	0	Carnes e embutidos	358	16.7	0	31.8	0	0	0	pedaço=130	carne boi	TACO 4ª ed. 348
+taco:349	Coxão duro sem gordura, cozido	0	Carnes e embutidos	217	31.9	0	8.9	0	0	0	bife=100	carne boi bovina	TACO 4ª ed. 349
+taco:350	Coxão duro sem gordura, cru	0	Carnes e embutidos	148	21.5	0	6.2	0	0	0	bife=130	carne boi bovina	TACO 4ª ed. 350
+taco:351	Coxão mole sem gordura, cozido	1	Carnes e embutidos	219	32.4	0	8.9	0	0	0	bife=100	carne boi bovina	TACO 4ª ed. 351
+taco:352	Coxão mole sem gordura, cru	0	Carnes e embutidos	169	21.2	0	8.7	0	0	0	bife=130	carne boi bovina	TACO 4ª ed. 352
+taco:353	Cupim, assado	1	Carnes e embutidos	330	28.6	0	23	0	0	0	fatia=80	carne boi bovina churrasco	TACO 4ª ed. 353
+taco:354	Cupim, cru	0	Carnes e embutidos	221	19.5	0	15.3	0	0	0		carne boi bovina	TACO 4ª ed. 354
+taco:355	Fígado bovino, cru	0	Carnes e embutidos	141	20.7	1.1	5.4	0	0	0	bife=120	carne boi	TACO 4ª ed. 355
+taco:356	Fígado bovino, grelhado	1	Carnes e embutidos	225	29.9	4.2	9	0	0	0	bife=100	carne boi	TACO 4ª ed. 356
+taco:357	Filé-mignon sem gordura, cru	0	Carnes e embutidos	143	21.6	0	5.6	0	0	0	bife=130	carne boi bovina	TACO 4ª ed. 357
+taco:358	Filé-mignon sem gordura, grelhado	1	Carnes e embutidos	220	32.8	0	8.8	0	0	0	bife=100	carne boi bovina bife medalhao	TACO 4ª ed. 358
+taco:359	Flanco sem gordura, cozido	0	Carnes e embutidos	196	29.4	0	7.8	0	0	0	bife=100	carne boi bovina	TACO 4ª ed. 359
+taco:360	Flanco sem gordura, cru	0	Carnes e embutidos	141	20	0	6.2	0	0	0	bife=130	carne boi bovina	TACO 4ª ed. 360
+taco:361	Fraldinha com gordura, cozida	1	Carnes e embutidos	338	24.2	0	26	0	0	0	pedaço=100	carne boi bovina	TACO 4ª ed. 361
+taco:362	Fraldinha com gordura, crua	0	Carnes e embutidos	221	17.6	0	16.1	0	0	0	pedaço=130	carne boi bovina	TACO 4ª ed. 362
+taco:363	Lagarto, cozido	1	Carnes e embutidos	222	32.9	0	9.1	0	0	0	fatia=60	carne boi bovina	TACO 4ª ed. 363
+taco:364	Lagarto, cru	0	Carnes e embutidos	135	20.5	0	5.2	0	0	0	fatia=80	carne boi bovina	TACO 4ª ed. 364
+taco:365	Língua bovina, cozida	0	Carnes e embutidos	315	21.4	0	24.8	0	0	0	fatia=40	carne boi	TACO 4ª ed. 365
+taco:366	Língua bovina, crua	0	Carnes e embutidos	215	17.1	0	15.8	0	0	0		carne boi	TACO 4ª ed. 366
+taco:367	Maminha, crua	0	Carnes e embutidos	153	20.9	0	7	0	0	0	bife=130	carne boi bovina	TACO 4ª ed. 367
+taco:368	Maminha, grelhada	1	Carnes e embutidos	153	30.7	0	2.4	0	0	0	bife=100;fatia=60	carne boi bovina churrasco	TACO 4ª ed. 368
+taco:369	Miolo de alcatra sem gordura, cru	0	Carnes e embutidos	163	21.6	0	7.8	0	0	0	bife=130	carne boi bovina bife	TACO 4ª ed. 369
+taco:370	Miolo de alcatra sem gordura, grelhado	1	Carnes e embutidos	241	31.9	0	11.6	0	0	0	bife=100	carne boi bovina bife	TACO 4ª ed. 370
+taco:371	Músculo sem gordura, cozido	1	Carnes e embutidos	194	31.2	0	6.7	0	0	0	pedaço=80	carne boi bovina	TACO 4ª ed. 371
+taco:372	Músculo sem gordura, cru	0	Carnes e embutidos	142	21.6	0	5.5	0	0	0		carne boi bovina	TACO 4ª ed. 372
+taco:373	Paleta com gordura, crua	0	Carnes e embutidos	159	21.4	0	7.5	0	0	0		carne boi bovina	TACO 4ª ed. 373
+taco:374	Paleta sem gordura, cozida	0	Carnes e embutidos	194	29.7	0	7.4	0	0	0	pedaço=100	carne boi bovina	TACO 4ª ed. 374
+taco:375	Paleta sem gordura, crua	0	Carnes e embutidos	141	21	0	5.7	0	0	0		carne boi bovina	TACO 4ª ed. 375
+taco:376	Patinho sem gordura, cru	0	Carnes e embutidos	133	21.7	0	4.5	0	0	0	bife=130	carne boi bovina bife moida	TACO 4ª ed. 376
+taco:377	Patinho sem gordura, grelhado	2	Carnes e embutidos	219	35.9	0	7.3	0	0	0	bife=100;colher de sopa=25	carne boi bovina bife moida	TACO 4ª ed. 377
+taco:378	Peito bovino sem gordura, cozido	0	Carnes e embutidos	338	22.2	0	27	0	0	0	pedaço=100	carne boi	TACO 4ª ed. 378
+taco:379	Peito bovino sem gordura, cru	0	Carnes e embutidos	259	17.6	0	20.4	0	0	0		carne boi	TACO 4ª ed. 379
+taco:380	Picanha com gordura, crua	0	Carnes e embutidos	213	18.8	0	14.7	0	0	0	bife=130	carne boi bovina	TACO 4ª ed. 380
+taco:381	Picanha com gordura, grelhada	1	Carnes e embutidos	289	26.4	0	19.5	0	0	0	fatia=100	carne boi bovina churrasco	TACO 4ª ed. 381
+taco:382	Picanha sem gordura, crua	0	Carnes e embutidos	134	21.3	0	4.7	0	0	0	bife=130	carne boi bovina	TACO 4ª ed. 382
+taco:383	Picanha sem gordura, grelhada	1	Carnes e embutidos	238	31.9	0	11.3	0	0	0	fatia=100	carne boi bovina churrasco	TACO 4ª ed. 383
+taco:384	Carne-seca, cozida	1	Carnes e embutidos	313	26.9	0	21.9	0	0	0	colher de sopa=25	boi bovina jaba charque	TACO 4ª ed. 384
+taco:385	Carne-seca, crua	0	Carnes e embutidos	313	19.7	0	25.4	0	0	0		boi bovina jaba charque	TACO 4ª ed. 385
+taco:386	Coxinha de frango, frita	1	Carnes e embutidos	283	9.6	34.5	11.8	5	0	0	unidade=80	salgado	TACO 4ª ed. 386
+taco:387	Croquete de carne, cru	0	Carnes e embutidos	246	12	13.9	15.6	0	0	0	unidade=30	salgado	TACO 4ª ed. 387
+taco:388	Croquete de carne, frito	0	Carnes e embutidos	347	16.9	18.1	22.7	0	0	0	unidade=25	salgado	TACO 4ª ed. 388
+taco:389	Empada de frango, assada	1	Carnes e embutidos	358	6.9	47.5	15.6	2.2	0	0	unidade=60	salgado empadinha	TACO 4ª ed. 389
+taco:390	Empada de frango, pré-cozida	0	Carnes e embutidos	377	7.3	35.5	22.9	2.2	0	0	unidade=60	salgado empadinha	TACO 4ª ed. 390
+taco:391	Asa de frango com pele, crua	0	Carnes e embutidos	213	18.1	0	15.1	0	0	0	unidade=60	carne galinha	TACO 4ª ed. 391
+taco:392	Frango caipira inteiro com pele, cozido	0	Carnes e embutidos	243	23.9	0	15.6	0	0	0	pedaço=100	carne galinha	TACO 4ª ed. 392
+taco:393	Frango caipira inteiro sem pele, cozido	0	Carnes e embutidos	196	29.6	0	7.7	0	0	0	pedaço=100	carne galinha	TACO 4ª ed. 393
+taco:394	Coração de frango, cru	0	Carnes e embutidos	222	12.6	0	18.6	0	0	0	unidade=10	carne galinha	TACO 4ª ed. 394
+taco:395	Coração de frango, grelhado	1	Carnes e embutidos	207	22.4	0.6	12.1	0	0	0	unidade=7	carne galinha churrasco	TACO 4ª ed. 395
+taco:396	Coxa de frango com pele, assada	1	Carnes e embutidos	215	28.5	0.1	10.4	0	0	0	unidade=60	carne galinha	TACO 4ª ed. 396
+taco:397	Coxa de frango com pele, crua	0	Carnes e embutidos	161	17.1	0	9.8	0	0	0	unidade=90	carne galinha	TACO 4ª ed. 397
+taco:398	Coxa de frango sem pele, cozida	1	Carnes e embutidos	167	26.9	0	5.8	0	0	0	unidade=50	carne galinha	TACO 4ª ed. 398
+taco:399	Coxa de frango sem pele, crua	0	Carnes e embutidos	120	17.8	0	4.9	0	0	0	unidade=70	carne galinha	TACO 4ª ed. 399
+taco:400	Fígado de frango, cru	0	Carnes e embutidos	106	17.6	0	3.5	0	0	0	unidade=35	carne galinha	TACO 4ª ed. 400
+taco:401	Filé de frango à milanesa	1	Carnes e embutidos	221	28.5	7.5	7.8	1.1	0	0	filé=120	carne galinha empanado	TACO 4ª ed. 401
+taco:402	Frango inteiro com pele, cru	0	Carnes e embutidos	226	16.4	0	17.3	0	0	0		carne galinha	TACO 4ª ed. 402
+taco:403	Frango inteiro sem pele, assado	1	Carnes e embutidos	187	28	0	7.5	0	0	0	pedaço=100	carne galinha	TACO 4ª ed. 403
+taco:404	Frango inteiro sem pele, cozido	0	Carnes e embutidos	170	25	0	7.1	0	0	0	pedaço=100	carne galinha	TACO 4ª ed. 404
+taco:405	Frango inteiro sem pele, cru	0	Carnes e embutidos	129	20.6	0	4.6	0	0	0		carne galinha	TACO 4ª ed. 405
+taco:406	Peito de frango com pele, assado	1	Carnes e embutidos	212	33.4	0	7.6	0	0	0	filé=120	carne galinha	TACO 4ª ed. 406
+taco:407	Peito de frango com pele, cru	0	Carnes e embutidos	149	20.8	0	6.7	0	0	0	filé=150	carne galinha	TACO 4ª ed. 407
+taco:408	Peito de frango sem pele, cozido	1	Carnes e embutidos	163	31.5	0	3.2	0	0	0	filé=100;colher de sopa=20	carne galinha desfiado	TACO 4ª ed. 408
+taco:409	Peito de frango sem pele, cru	0	Carnes e embutidos	119	21.5	0	3	0	0	0	filé=130	carne galinha	TACO 4ª ed. 409
+taco:410	Peito de frango sem pele, grelhado	2	Carnes e embutidos	159	32	0	2.5	0	0	0	filé=100	carne galinha file	TACO 4ª ed. 410
+taco:411	Sobrecoxa de frango com pele, assada	1	Carnes e embutidos	260	28.7	0	15.2	0	0	0	unidade=90	carne galinha	TACO 4ª ed. 411
+taco:412	Sobrecoxa de frango com pele, crua	0	Carnes e embutidos	255	15.5	0	20.9	0	0	0	unidade=130	carne galinha	TACO 4ª ed. 412
+taco:413	Sobrecoxa de frango sem pele, assada	1	Carnes e embutidos	233	29.2	0	12	0	0	0	unidade=75	carne galinha	TACO 4ª ed. 413
+taco:414	Sobrecoxa de frango sem pele, crua	0	Carnes e embutidos	162	17.6	0	9.6	0	0	0	unidade=100	carne galinha	TACO 4ª ed. 414
+taco:415	Hambúrguer bovino, cru	0	Carnes e embutidos	215	13.2	4.2	16.2	0	0	0	unidade=56	carne boi	TACO 4ª ed. 415
+taco:416	Hambúrguer bovino, frito	0	Carnes e embutidos	258	20	6.3	17	0	0	0	unidade=50	carne boi	TACO 4ª ed. 416
+taco:417	Hambúrguer bovino, grelhado	1	Carnes e embutidos	210	13.2	11.3	12.4	0	0	0	unidade=50	carne boi	TACO 4ª ed. 417
+taco:418	Linguiça de frango, crua	0	Carnes e embutidos	218	14.2	0	17.4	0	0	0	unidade=60	toscana	TACO 4ª ed. 418
+taco:419	Linguiça de frango, frita	0	Carnes e embutidos	245	18.3	0	18.5	0	0	0	unidade=50	toscana	TACO 4ª ed. 419
+taco:420	Linguiça de frango, grelhada	1	Carnes e embutidos	244	18.2	0	18.4	0	0	0	unidade=50	toscana churrasco	TACO 4ª ed. 420
+taco:421	Linguiça de porco, crua	0	Carnes e embutidos	227	16.1	0	17.6	0	0	0	unidade=60	toscana suina	TACO 4ª ed. 421
+taco:422	Linguiça de porco, frita	0	Carnes e embutidos	280	20.5	0	21.3	0	0	0	unidade=50	toscana suina	TACO 4ª ed. 422
+taco:423	Linguiça de porco, grelhada	1	Carnes e embutidos	296	23.2	0	21.9	0	0	0	unidade=50	toscana suina churrasco	TACO 4ª ed. 423
+taco:424	Mortadela	1	Carnes e embutidos	269	12	5.8	21.6	0	0	0	fatia=15	frios	TACO 4ª ed. 424
+taco:425	Peru, assado	1	Carnes e embutidos	163	26.2	0	5.7	0	0	0	fatia=50	carne	TACO 4ª ed. 425
+taco:426	Peru, cru	0	Carnes e embutidos	94	18.1	0	1.8	0	0	0		carne	TACO 4ª ed. 426
+taco:427	Bisteca de porco, crua	0	Carnes e embutidos	164	21.5	0	8	0	0	0	unidade=130	carne suina	TACO 4ª ed. 427
+taco:428	Bisteca de porco, frita	0	Carnes e embutidos	311	33.7	0	18.5	0	0	0	unidade=100	carne suina	TACO 4ª ed. 428
+taco:429	Bisteca de porco, grelhada	1	Carnes e embutidos	280	28.9	0	17.4	0	0	0	unidade=100	carne suina	TACO 4ª ed. 429
+taco:430	Costela de porco, assada	1	Carnes e embutidos	402	30.2	0	30.3	0	0	0	pedaço=100	carne suina costelinha	TACO 4ª ed. 430
+taco:431	Costela de porco, crua	0	Carnes e embutidos	256	18	0	19.8	0	0	0	pedaço=130	carne suina costelinha	TACO 4ª ed. 431
+taco:432	Lombo de porco, assado	1	Carnes e embutidos	210	35.7	0	6.4	0	0	0	fatia=80	carne suina	TACO 4ª ed. 432
+taco:433	Lombo de porco, cru	0	Carnes e embutidos	176	22.6	0	8.8	0	0	0	fatia=100	carne suina	TACO 4ª ed. 433
+taco:434	Orelha de porco salgada, crua	0	Carnes e embutidos	258	18.5	0	19.9	0	0	0		carne suina	TACO 4ª ed. 434
+taco:435	Pernil de porco, assado	1	Carnes e embutidos	262	32.1	0	13.9	0	0	0	fatia=80	carne suina	TACO 4ª ed. 435
+taco:436	Pernil de porco, cru	0	Carnes e embutidos	186	20.1	0	11.1	0	0	0	fatia=100	carne suina	TACO 4ª ed. 436
+taco:437	Rabo de porco salgado, cru	0	Carnes e embutidos	377	15.6	0	34.5	0	0	0		carne suina	TACO 4ª ed. 437
+taco:438	Presunto com capa de gordura	0	Carnes e embutidos	128	14.4	1.4	6.8	0	0	0	fatia=15	frios	TACO 4ª ed. 438
+taco:439	Presunto	2	Carnes e embutidos	94	14.3	2.1	2.7	0	0	0	fatia=15	frios sem capa de gordura	TACO 4ª ed. 439
+taco:440	Quibe, assado	1	Carnes e embutidos	136	14.6	12.9	2.7	1.9	0	0	unidade=80;pedaço=100	kibe	TACO 4ª ed. 440
+taco:441	Quibe, cru	0	Carnes e embutidos	109	12.4	10.8	1.7	1.6	0	0	colher de sopa=30	kibe	TACO 4ª ed. 441
+taco:442	Quibe, frito	1	Carnes e embutidos	254	14.9	12.3	15.8	0	0	0	unidade=70	kibe salgado	TACO 4ª ed. 442
+taco:443	Salame	1	Carnes e embutidos	398	25.8	2.9	30.6	0	0	0	fatia=5	frios	TACO 4ª ed. 443
+taco:444	Toucinho, cru	0	Carnes e embutidos	593	11.5	0	60.3	0	0	0	fatia=20	bacon	TACO 4ª ed. 444
+taco:445	Toucinho, frito	0	Carnes e embutidos	697	27.3	0	64.3	0	0	0	colher de sopa=10	bacon torresmo	TACO 4ª ed. 445
+taco:446	Bebida láctea de pêssego	0	Leite e derivados	55	2.1	7.6	1.9	0.3	0	1	copo=200	iogurte	TACO 4ª ed. 446
+taco:447	Creme de leite	1	Leite e derivados	221	1.5	4.5	22.5	0	0	0	colher de sopa=15;caixinha=200		TACO 4ª ed. 447
+taco:448	Iogurte natural	2	Leite e derivados	51	4.1	1.9	3	0	0	0	pote=170;colher de sopa=20		TACO 4ª ed. 448
+taco:449	Iogurte natural desnatado	1	Leite e derivados	41	3.8	5.8	0.3	0	0	0	pote=170;colher de sopa=20		TACO 4ª ed. 449
+taco:451	Iogurte de morango	1	Leite e derivados	70	2.7	9.7	2.3	0.2	0	1	pote=100;copo=200		TACO 4ª ed. 451
+taco:452	Iogurte de pêssego	0	Leite e derivados	68	2.5	9.4	2.3	0.7	0	1	pote=100;copo=200		TACO 4ª ed. 452
+taco:453	Leite condensado	1	Leite e derivados	313	7.7	57	6.7	0	0	0	colher de sopa=20		TACO 4ª ed. 453
+taco:454	Leite de cabra	0	Leite e derivados	66	3.1	5.2	3.8	0	0	1	copo=200		TACO 4ª ed. 454
+taco:455	Leite com achocolatado	1	Leite e derivados	83	2.1	14.2	2.2	0.6	0	1	copo=200;caixinha=200	toddynho nescau vaca	TACO 4ª ed. 455
+taco:456	Leite desnatado em pó	0	Leite e derivados	362	34.7	53	0.9	0	0	0	colher de sopa=10		TACO 4ª ed. 456
+taco:459	Leite integral em pó	1	Leite e derivados	497	25.4	39.2	26.9	0	0	0	colher de sopa=10	ninho	TACO 4ª ed. 459
+taco:460	Leite fermentado	1	Leite e derivados	70	1.9	15.7	0.1	0	0	1	unidade=80	yakult	TACO 4ª ed. 460
+taco:461	Queijo minas frescal	1	Leite e derivados	264	17.4	3.2	20.2	0	0	0	fatia=30	branco	TACO 4ª ed. 461
+taco:462	Queijo minas meia cura	0	Leite e derivados	321	21.2	3.6	24.6	0	0	0	fatia=30		TACO 4ª ed. 462
+taco:463	Queijo muçarela	2	Leite e derivados	330	22.6	3	25.2	0	0	0	fatia=15	mozarela mussarela	TACO 4ª ed. 463
+taco:464	Queijo parmesão	1	Leite e derivados	453	35.6	1.7	33.5	0	0	0	colher de sopa=10	ralado	TACO 4ª ed. 464
+taco:465	Queijo processado	0	Leite e derivados	303	9.4	5.7	27.4	0	0	0	unidade=17	polenguinho pasteurizado	TACO 4ª ed. 465
+taco:466	Petit suisse de morango	0	Leite e derivados	121	5.8	18.5	2.8	0	0	0	pote=45	danoninho queijo	TACO 4ª ed. 466
+taco:467	Queijo prato	1	Leite e derivados	360	22.7	1.9	29.1	0	0	0	fatia=15		TACO 4ª ed. 467
+taco:468	Requeijão cremoso	1	Leite e derivados	257	9.6	2.4	23.4	0	0	0	colher de sopa=20;colher de chá=8	queijo	TACO 4ª ed. 468
+taco:469	Ricota	1	Leite e derivados	140	12.6	3.8	8.1	0	0	0	fatia=30;colher de sopa=20	queijo	TACO 4ª ed. 469
+taco:470	Isotônico	0	Bebidas	26	0	6.4	0	0	0	1	garrafa=500;copo=200	gatorade bebida	TACO 4ª ed. 470
+taco:471	Café sem açúcar	2	Bebidas	9	0.7	1.5	0.1	0	0	1	xícara=50;copo=200	cafezinho	TACO 4ª ed. 471
+taco:472	Cachaça	1	Bebidas	216	0	0	0	0	30.86	1	dose=50	pinga aguardente	TACO 4ª ed. 472
+taco:473	Caldo de cana	0	Bebidas	65	0	18.2	0	0.1	0	1	copo=300	garapa	TACO 4ª ed. 473
+taco:474	Cerveja pilsen	2	Bebidas	41	0.6	3.3	0	0	3.63	1	lata=350;copo=200;garrafa=600	chope	TACO 4ª ed. 474
+taco:475	Chá de erva-doce	0	Bebidas	1	0	0.4	0	0	0	1	xícara=200		TACO 4ª ed. 475
+taco:476	Chá-mate sem açúcar	1	Bebidas	3	0	0.6	0.1	0	0	1	xícara=200		TACO 4ª ed. 476
+taco:477	Chá preto sem açúcar	1	Bebidas	2	0	0.6	0	0	0	1	xícara=200		TACO 4ª ed. 477
+taco:478	Água de coco	1	Bebidas	22	0	5.3	0	0.1	0	1	copo=200;unidade=300		TACO 4ª ed. 478
+taco:479	Água tônica	0	Bebidas	31	0	8	0	0	0	1	lata=350;copo=200	refrigerante	TACO 4ª ed. 479
+taco:480	Refrigerante de cola	2	Bebidas	34	0	8.7	0	0	0	1	lata=350;copo=200	coca pepsi	TACO 4ª ed. 480
+taco:481	Refrigerante de guaraná	1	Bebidas	39	0	10	0	0	0	1	lata=350;copo=200		TACO 4ª ed. 481
+taco:482	Refrigerante de laranja	0	Bebidas	46	0	11.8	0	0	0	1	lata=350;copo=200	fanta	TACO 4ª ed. 482
+taco:483	Refrigerante de limão	0	Bebidas	40	0	10.3	0	0	0	1	lata=350;copo=200	sprite soda	TACO 4ª ed. 483
+taco:484	Omelete de queijo	1	Ovos	268	15.6	0.4	22	0	0	0	unidade=110	ovo	TACO 4ª ed. 484
+taco:485	Ovo de codorna, cru	0	Ovos	177	13.7	0.8	12.7	0	0	0	unidade=10		TACO 4ª ed. 485
+taco:486	Clara de ovo, cozida	1	Ovos	59	13.4	0	0.1	0	0	0	unidade=33		TACO 4ª ed. 486
+taco:487	Gema de ovo, cozida	0	Ovos	353	15.9	1.6	30.8	0	0	0	unidade=17		TACO 4ª ed. 487
+taco:488	Ovo, cozido	2	Ovos	146	13.3	0.6	9.5	0	0	0	unidade=50	galinha	TACO 4ª ed. 488
+taco:489	Ovo, cru	0	Ovos	143	13	1.6	8.9	0	0	0	unidade=50	galinha	TACO 4ª ed. 489
+taco:490	Ovo, frito	1	Ovos	240	15.6	1.2	18.6	0	0	0	unidade=50	galinha	TACO 4ª ed. 490
+taco:491	Achocolatado em pó	1	Doces e sobremesas	401	4.2	91.2	2.2	3.9	0	0	colher de sopa=15;colher de chá=5	nescau toddy	TACO 4ª ed. 491
+taco:492	Açúcar cristal	0	Doces e sobremesas	387	0.3	99.6	0	0	0	0	colher de chá=5;colher de sopa=15		TACO 4ª ed. 492
+taco:493	Açúcar mascavo	0	Doces e sobremesas	369	0.8	94.5	0.1	0	0	0	colher de chá=5;colher de sopa=15		TACO 4ª ed. 493
+taco:494	Açúcar refinado	1	Doces e sobremesas	387	0.3	99.5	0	0	0	0	colher de chá=4;colher de sopa=12	branco	TACO 4ª ed. 494
+taco:495	Chocolate ao leite	2	Doces e sobremesas	540	7.2	59.6	30.3	2.2	0	0	quadradinho=6;unidade=25	barra	TACO 4ª ed. 495
+taco:496	Chocolate ao leite com castanha-do-pará	0	Doces e sobremesas	559	7.4	55.4	34.2	2.5	0	0	quadradinho=6;unidade=25	barra	TACO 4ª ed. 496
+taco:497	Chocolate ao leite diet	0	Doces e sobremesas	557	6.9	56.3	33.8	2.8	0	0	quadradinho=6;unidade=25	barra	TACO 4ª ed. 497
+taco:498	Chocolate meio amargo	1	Doces e sobremesas	475	4.9	62.4	29.9	4.9	0	0	quadradinho=6;unidade=25	barra	TACO 4ª ed. 498
+taco:499	Cocada branca	0	Doces e sobremesas	449	1.1	81.4	13.6	3.6	0	0	unidade=40	doce coco	TACO 4ª ed. 499
+taco:500	Doce de abóbora cremoso	0	Doces e sobremesas	199	0.9	54.6	0.2	2.3	0	0	colher de sopa=25		TACO 4ª ed. 500
+taco:501	Doce de leite	1	Doces e sobremesas	306	5.5	59.5	6	0	0	0	colher de sopa=20		TACO 4ª ed. 501
+taco:502	Geleia de mocotó	0	Doces e sobremesas	106	2.1	24.2	0.1	0	0	0	colher de sopa=20;pote=180		TACO 4ª ed. 502
+taco:503	Xarope de glicose de milho	0	Doces e sobremesas	292	0	79.4	0	0	0	0	colher de sopa=20	karo	TACO 4ª ed. 503
+taco:504	Maria-mole	0	Doces e sobremesas	301	3.8	73.6	0.2	0.7	0	0	unidade=30	doce	TACO 4ª ed. 504
+taco:505	Maria-mole de coco queimado	0	Doces e sobremesas	307	3.9	75.1	0.1	0.6	0	0	unidade=30	doce	TACO 4ª ed. 505
+taco:506	Marmelada	0	Doces e sobremesas	257	0.4	70.8	0.1	4.1	0	0	fatia=40	doce	TACO 4ª ed. 506
+taco:507	Mel	1	Doces e sobremesas	309	0	84	0	0	0	0	colher de chá=7;colher de sopa=20		TACO 4ª ed. 507
+taco:508	Melado	0	Doces e sobremesas	297	0	76.6	0	0	0	0	colher de sopa=20		TACO 4ª ed. 508
+taco:509	Quindim	0	Doces e sobremesas	411	4.7	46.3	24.4	3.2	0	0	unidade=50	doce	TACO 4ª ed. 509
+taco:510	Rapadura	0	Doces e sobremesas	352	1	90.8	0.1	0	0	0	pedaço=20	doce	TACO 4ª ed. 510
+taco:511	Café em pó	0	Molhos e temperos	419	14.7	65.8	11.9	51.2	0	0	colher de sopa=8		TACO 4ª ed. 511
+taco:512	Cappuccino em pó	0	Molhos e temperos	417	11.3	73.6	8.6	2.4	0	0	colher de sopa=12		TACO 4ª ed. 512
+taco:513	Fermento químico em pó	0	Molhos e temperos	90	0.5	43.9	0.1	0	0	0	colher de chá=4		TACO 4ª ed. 513
+taco:514	Fermento biológico em tablete	0	Molhos e temperos	90	17	7.7	1.5	4.2	0	0	tablete=15		TACO 4ª ed. 514
+taco:515	Gelatina em pó	0	Molhos e temperos	380	8.9	89.2	0	0	0	0	colher de sopa=10		TACO 4ª ed. 515
+taco:517	Sal	0	Molhos e temperos	0	0	0	0	0	0	0	colher de chá=5		TACO 4ª ed. 517
+taco:518	Molho shoyu	1	Molhos e temperos	61	3.3	11.6	0.3	0	0	0	colher de sopa=15;colher de chá=5	soja	TACO 4ª ed. 518
+taco:519	Tempero à base de sal	0	Molhos e temperos	21	2.7	2.1	0.3	0.6	0	0	colher de chá=4		TACO 4ª ed. 519
+taco:520	Azeitona preta	0	Molhos e temperos	194	1.2	5.5	20.3	4.6	0	0	unidade=5		TACO 4ª ed. 520
+taco:521	Azeitona verde	1	Molhos e temperos	137	0.9	4.1	14.2	3.8	0	0	unidade=4		TACO 4ª ed. 521
+taco:522	Chantili em spray	0	Molhos e temperos	315	0.5	16.9	27.3	0	0	0	colher de sopa=10		TACO 4ª ed. 522
+taco:523	Leite de coco	0	Molhos e temperos	166	1	2.2	18.4	0.7	0	0	colher de sopa=15;xícara=200		TACO 4ª ed. 523
+taco:524	Maionese	1	Molhos e temperos	302	0.6	7.9	30.5	0	0	0	colher de sopa=15;colher de chá=5		TACO 4ª ed. 524
+taco:525	Acarajé	0	Pratos prontos	289	8.3	19.1	19.9	9.4	0	0	unidade=100		TACO 4ª ed. 525
+taco:526	Arroz carreteiro	1	Pratos prontos	154	10.8	11.6	7.1	1.5	0	0	escumadeira=100;colher de sopa=30	carne	TACO 4ª ed. 526
+taco:527	Baião de dois	1	Pratos prontos	136	6.2	20.4	3.2	5.1	0	0	escumadeira=100;colher de sopa=30	arroz feijao de corda	TACO 4ª ed. 527
+taco:528	Barreado	0	Pratos prontos	165	18.3	0.2	9.5	0.1	0	0	concha=130	carne	TACO 4ª ed. 528
+taco:529	Bife a cavalo	0	Pratos prontos	291	23.7	0	21.1	0	0	0	unidade=150	carne ovo contrafile	TACO 4ª ed. 529
+taco:530	Bolinho de arroz	1	Pratos prontos	274	8	41.7	8.3	2.7	0	0	unidade=30		TACO 4ª ed. 530
+taco:531	Camarão à baiana	0	Pratos prontos	101	7.9	3.2	6	0.4	0	0	colher de sopa=30;concha=130		TACO 4ª ed. 531
+taco:532	Charuto de repolho	0	Pratos prontos	78	6.8	10.1	1.1	1.5	0	0	unidade=60		TACO 4ª ed. 532
+taco:533	Cuscuz de milho	1	Pratos prontos	113	2.2	25.3	0.7	2.1	0	0	fatia=100;colher de sopa=30	nordestino	TACO 4ª ed. 533
+taco:534	Cuscuz paulista	0	Pratos prontos	142	2.6	22.5	4.6	2.4	0	0	fatia=100		TACO 4ª ed. 534
+taco:535	Molho cuxá	0	Pratos prontos	80	5.6	5.7	3.6	3	0	0	colher de sopa=25		TACO 4ª ed. 535
+taco:536	Dobradinha	0	Pratos prontos	125	19.8	0	4.4	0	0	0	concha=130	bucho	TACO 4ª ed. 536
+taco:537	Estrogonofe de carne	1	Pratos prontos	173	15	3	10.8	0	0	0	colher de sopa=30;concha=130	strogonoff	TACO 4ª ed. 537
+taco:538	Estrogonofe de frango	1	Pratos prontos	157	17.6	2.6	8	0	0	0	colher de sopa=30;concha=130	strogonoff	TACO 4ª ed. 538
+taco:539	Feijão tropeiro	1	Pratos prontos	152	10.2	19.6	6.8	3.6	0	0	colher de sopa=30	mineiro	TACO 4ª ed. 539
+taco:540	Feijoada	1	Pratos prontos	117	8.7	11.6	6.5	5.1	0	0	concha=150		TACO 4ª ed. 540
+taco:541	Frango com açafrão	0	Pratos prontos	113	9.7	4.1	6.2	0.2	0	0	colher de sopa=30;concha=130		TACO 4ª ed. 541
+taco:542	Macarrão à bolonhesa	1	Pratos prontos	120	4.9	22.5	0.9	0.8	0	0	pegador=110;prato=300	massa espaguete carne moida	TACO 4ª ed. 542
+taco:543	Maniçoba	0	Pratos prontos	134	10	3.4	8.7	2.2	0	0	concha=150		TACO 4ª ed. 543
+taco:544	Quibebe	0	Pratos prontos	86	8.6	6.6	2.7	1.7	0	0	colher de sopa=30	abobora	TACO 4ª ed. 544
+taco:545	Salada de maionese	1	Pratos prontos	96	1.1	8.9	7	2.2	0	0	colher de sopa=30	legumes batata	TACO 4ª ed. 545
+taco:546	Legumes cozidos no vapor	1	Pratos prontos	35	2	7.1	0.3	2.5	0	0	colher de sopa=25	salada	TACO 4ª ed. 546
+taco:547	Salpicão de frango	1	Pratos prontos	148	13.9	4.6	7.8	0.4	0	0	colher de sopa=30	salada	TACO 4ª ed. 547
+taco:548	Sarapatel	0	Pratos prontos	123	18.5	1.1	4.4	0	0	0	concha=130		TACO 4ª ed. 548
+taco:549	Tabule	0	Pratos prontos	57	2	10.6	1.2	2.1	0	0	colher de sopa=30	salada	TACO 4ª ed. 549
+taco:550	Tacacá	0	Pratos prontos	47	7	3.4	0.4	0.2	0	0	concha=200		TACO 4ª ed. 550
+taco:551	Tapioca com manteiga	1	Pratos prontos	348	0.1	63.6	10.9	0	0	0	unidade=100	beiju	TACO 4ª ed. 551
+taco:552	Tucupi	0	Pratos prontos	27	2.1	4.7	0.3	0.2	0	0	concha=130		TACO 4ª ed. 552
+taco:553	Vaca atolada	0	Pratos prontos	145	5.1	10.1	9.3	2.3	0	0	concha=150	carne mandioca	TACO 4ª ed. 553
+taco:554	Vatapá	0	Pratos prontos	255	6	9.7	23.2	1.7	0	0	colher de sopa=30		TACO 4ª ed. 554
+taco:555	Virado à paulista	0	Pratos prontos	307	10.2	14.1	25.6	2.2	0	0	prato=350		TACO 4ª ed. 555
+taco:556	Yakisoba	1	Pratos prontos	113	7.5	18.3	2.6	1.1	0	0	escumadeira=100;prato=350	macarrao	TACO 4ª ed. 556
+taco:557	Amendoim, cru	0	Leguminosas	544	27.2	20.3	43.9	8	0	0	colher de sopa=15;punhado=30		TACO 4ª ed. 557
+taco:558	Amendoim torrado e salgado	1	Leguminosas	606	22.5	18.7	54	7.8	0	0	colher de sopa=15;punhado=30		TACO 4ª ed. 558
+taco:559	Ervilha em vagem	0	Leguminosas	88	7.5	14.2	0.5	9.7	0	0	colher de sopa=20		TACO 4ª ed. 559
+taco:560	Ervilha enlatada	1	Leguminosas	74	4.6	13.4	0.4	5.1	0	0	colher de sopa=20		TACO 4ª ed. 560
+taco:561	Feijão-carioca, cozido	2	Leguminosas	76	4.8	13.6	0.5	8.5	0	0	concha=100;colher de sopa=25		TACO 4ª ed. 561
+taco:562	Feijão-carioca, cru	0	Leguminosas	329	20	61.2	1.3	18.4	0	0	xícara=185		TACO 4ª ed. 562
+taco:563	Feijão-fradinho, cozido	1	Leguminosas	78	5.1	13.5	0.6	7.5	0	0	concha=100;colher de sopa=25	corda macassar	TACO 4ª ed. 563
+taco:564	Feijão-fradinho, cru	0	Leguminosas	339	20.2	61.2	2.4	23.6	0	0	xícara=185	corda macassar	TACO 4ª ed. 564
+taco:565	Feijão-jalo, cozido	0	Leguminosas	93	6.1	16.5	0.5	13.9	0	0	concha=100;colher de sopa=25		TACO 4ª ed. 565
+taco:566	Feijão-jalo, cru	0	Leguminosas	328	20.1	61.5	0.9	30.3	0	0	xícara=185		TACO 4ª ed. 566
+taco:567	Feijão-preto, cozido	1	Leguminosas	77	4.5	14	0.5	8.4	0	0	concha=100;colher de sopa=25		TACO 4ª ed. 567
+taco:568	Feijão-preto, cru	0	Leguminosas	324	21.3	58.8	1.2	21.8	0	0	xícara=185		TACO 4ª ed. 568
+taco:569	Feijão-rajado, cozido	0	Leguminosas	85	5.5	15.3	0.4	9.3	0	0	concha=100;colher de sopa=25		TACO 4ª ed. 569
+taco:570	Feijão-rajado, cru	0	Leguminosas	326	17.3	62.9	1.2	24	0	0	xícara=185		TACO 4ª ed. 570
+taco:571	Feijão-rosinha, cozido	0	Leguminosas	68	4.5	11.8	0.5	4.8	0	0	concha=100;colher de sopa=25		TACO 4ª ed. 571
+taco:572	Feijão-rosinha, cru	0	Leguminosas	337	20.9	62.2	1.3	20.6	0	0	xícara=185		TACO 4ª ed. 572
+taco:573	Feijão-roxo, cozido	0	Leguminosas	77	5.7	12.9	0.5	11.5	0	0	concha=100;colher de sopa=25		TACO 4ª ed. 573
+taco:574	Feijão-roxo, cru	0	Leguminosas	331	22.2	60	1.2	33.8	0	0	xícara=185		TACO 4ª ed. 574
+taco:575	Grão-de-bico, cru	0	Leguminosas	355	21.2	57.9	5.4	12.4	0	0	xícara=180		TACO 4ª ed. 575
+taco:576	Guandu, cru	0	Leguminosas	344	19	64	2.1	21.3	0	0	xícara=180	feijao	TACO 4ª ed. 576
+taco:577	Lentilha, cozida	1	Leguminosas	93	6.3	16.3	0.5	7.9	0	0	concha=100;colher de sopa=25		TACO 4ª ed. 577
+taco:578	Lentilha, crua	0	Leguminosas	339	23.2	62	0.8	16.9	0	0	xícara=190		TACO 4ª ed. 578
+taco:579	Paçoca de amendoim	1	Leguminosas	487	16	52.4	26.1	7.3	0	0	unidade=20	doce	TACO 4ª ed. 579
+taco:580	Pé de moleque	0	Leguminosas	503	13.2	54.7	28	3.4	0	0	unidade=20	doce amendoim	TACO 4ª ed. 580
+taco:581	Farinha de soja	0	Leguminosas	404	36	38.4	14.6	20.2	0	0	colher de sopa=10		TACO 4ª ed. 581
+taco:582	Leite de soja natural	0	Leguminosas	39	2.4	4.3	1.6	0.4	0	1	copo=200	extrato bebida	TACO 4ª ed. 582
+taco:583	Leite de soja em pó	0	Leguminosas	459	35.7	28.5	26.2	7.3	0	0	colher de sopa=10	extrato	TACO 4ª ed. 583
+taco:584	Tofu	1	Leguminosas	64	6.6	2.1	4	0.8	0	0	fatia=30	queijo de soja	TACO 4ª ed. 584
+taco:585	Tremoço, cru	0	Leguminosas	381	33.6	43.8	10.3	32.3	0	0	colher de sopa=15		TACO 4ª ed. 585
+taco:586	Tremoço em conserva	0	Leguminosas	121	11.1	12.4	3.8	14.4	0	0	colher de sopa=15		TACO 4ª ed. 586
+taco:587	Amêndoa torrada e salgada	1	Oleaginosas e sementes	581	18.6	29.5	47.3	11.6	0	0	unidade=1.2;punhado=30		TACO 4ª ed. 587
+taco:588	Castanha-de-caju torrada e salgada	1	Oleaginosas e sementes	570	18.5	29.1	46.3	3.7	0	0	unidade=2.5;punhado=30		TACO 4ª ed. 588
+taco:589	Castanha-do-pará	1	Oleaginosas e sementes	643	14.5	15.1	63.5	7.9	0	0	unidade=4	brasil	TACO 4ª ed. 589
+taco:590	Coco, cru	0	Oleaginosas e sementes	406	3.7	10.4	42	5.4	0	0	pedaço=30;colher de sopa=8	ralado	TACO 4ª ed. 590
+taco:592	Farinha de mesocarpo de babaçu	0	Oleaginosas e sementes	329	1.4	79.2	0.2	17.9	0	0	colher de sopa=10		TACO 4ª ed. 592
+taco:593	Gergelim	0	Oleaginosas e sementes	584	21.2	21.6	50.4	11.9	0	0	colher de sopa=10;colher de chá=3	semente	TACO 4ª ed. 593
+taco:594	Linhaça	1	Oleaginosas e sementes	495	14.1	43.3	32.3	33.5	0	0	colher de sopa=10;colher de chá=3	semente	TACO 4ª ed. 594
+taco:595	Pinhão, cozido	0	Oleaginosas e sementes	174	3	43.9	0.7	15.6	0	0	unidade=6		TACO 4ª ed. 595
+taco:596	Pupunha, cozida	0	Oleaginosas e sementes	219	2.5	29.6	12.8	4.3	0	0	unidade=30		TACO 4ª ed. 596
+taco:597	Nozes	1	Oleaginosas e sementes	620	14	18.4	59.4	7.2	0	0	unidade=5;punhado=30		TACO 4ª ed. 597

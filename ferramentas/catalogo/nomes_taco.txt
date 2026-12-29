@@ -1,0 +1,596 @@
+# numero na TACO | nome mostrado no app | medidas | apelidos usados so na busca
+# * na frente do nome: alimento comum, sobe na lista. ** : o primeiro quando a busca e generica.  ~ : liquido, aparece em ml.
+# Medidas: sigla=gramas (siglas no gerar_catalogo.py); a primeira e a sugerida.
+# Pesos das medidas caseiras sao aproximados.
+1|*Arroz integral, cozido|cs=25 es=85 xi=160|
+2|Arroz integral, cru|cs=15 xi=185|
+3|**Arroz branco, cozido|cs=25 es=85 xi=160|
+4|Arroz branco, cru|cs=15 xi=185|
+5|Arroz branco tipo 2, cozido|cs=25 es=85 xi=160|
+6|Arroz branco tipo 2, cru|cs=15 xi=185|
+7|*Aveia em flocos|cs=15 xi=80|mingau
+8|*Biscoito de maisena|un=5|bolacha
+9|*Biscoito recheado de chocolate|un=13|bolacha
+10|Biscoito recheado de morango|un=13|bolacha
+11|Biscoito wafer de chocolate|un=8|bolacha
+12|Biscoito wafer de morango|un=8|bolacha
+13|*Biscoito cream cracker|un=7|bolacha agua e sal salgado
+14|Mistura para bolo, pó||
+15|Bolo de aipim|fa=60|mandioca macaxeira
+16|*Bolo de chocolate|fa=60|
+17|Bolo de coco|fa=60|
+18|*Bolo de milho|fa=60|fuba
+19|Canjica branca, crua|xi=180|milho
+20|Canjica com leite|ch=130 xi=200|mungunza
+21|*Flocos de milho com sal|xi=30|cereal corn flakes sucrilhos
+22|Flocos de milho sem sal|xi=30|cereal corn flakes
+23|Mingau de milho infantil, pó|cs=10|cereal
+24|Mistura de cereais para vitamina, pó|cs=10|trigo cevada aveia
+25|Cereal matinal de milho|xi=30|corn flakes
+26|*Cereal matinal de milho com açúcar|xi=30|sucrilhos corn flakes
+27|Creme de arroz, pó|cs=10|
+28|Creme de milho, pó|cs=10|
+29|Curau de milho verde|ch=130 cs=25|
+30|Mistura para curau, pó||
+31|Farinha de arroz|cs=10 xi=130|
+32|Farinha de centeio integral|cs=10 xi=120|
+33|Farinha de milho amarela|cs=10 xi=90|biju
+34|Farinha de rosca|cs=10|
+35|Farinha de trigo|cs=10 xi=120|
+36|Farinha láctea|cs=10|
+37|Massa de lasanha, cozida|pe=100|macarrao
+38|Massa de lasanha fresca, crua|pe=50|macarrao
+39|*Macarrão instantâneo, seco|pc=80|miojo lamen
+40|Macarrão, cru|pg=50|massa espaguete
+41|Macarrão com ovos, cru|pg=50|massa espaguete
+42|Amido de milho|cs=10 cc=3|maisena
+43|Fubá|cs=10 xi=120|milho
+44|Milho verde, cru|un=100 cs=20|espiga
+45|*Milho verde enlatado|cs=20|
+46|Mingau tradicional, pó|cs=10|
+47|Pamonha|un=160|milho
+48|Pão de forma de aveia|fa=25|
+49|Pão de soja|fa=25|
+50|Pão de forma de glúten|fa=25|
+51|Pão de forma de milho|fa=25|
+52|*Pão de forma integral|fa=25|
+53|**Pão francês|un=50|cacetinho pao de sal
+54|Pão sovado|un=50|bisnaga
+55|Pastel de carne, cru|un=70|
+56|*Pastel de carne, frito|un=80|
+57|Pastel de queijo, cru|un=70|
+58|*Pastel de queijo, frito|un=80|
+59|Massa de pastel, crua|un=30|
+60|Massa de pastel, frita|un=30|
+61|*Pipoca com óleo, sem sal|xi=12 po=50|
+62|*Polenta|fa=80 cs=35|angu
+63|Torrada de pão francês|un=10|
+64|*Abóbora cabotiá, cozida|cs=35 pe=60|jerimum japonesa kabocha
+65|Abóbora cabotiá, crua|pe=60|jerimum japonesa
+66|Abóbora menina, crua|pe=60|jerimum
+67|Abóbora moranga, crua|pe=60|jerimum
+68|Abóbora moranga, refogada|cs=35|jerimum
+69|Abóbora de pescoço, crua|pe=60|jerimum
+70|*Abobrinha, cozida|cs=30|italiana
+71|Abobrinha, crua|cs=20 un=200|italiana
+72|*Abobrinha, refogada|cs=30|italiana
+73|Abobrinha paulista, crua|cs=20|
+74|Acelga, crua|fo=15 pi=30|
+75|Agrião|pi=20 ra=5|
+76|Aipo|un=40|salsao
+77|*Alface americana|fo=15 pi=30|salada
+78|**Alface crespa|fo=10 pi=30|salada
+79|Alface lisa|fo=10 pi=30|salada
+80|Alface roxa|fo=10 pi=30|salada
+81|Alfavaca|ra=3|
+82|Alho, cru|un=3 cc=3|dente
+83|Alho-poró, cru|cs=10|
+84|Almeirão, cru|fo=10 pi=30|
+85|Almeirão, refogado|cs=25|
+86|*Mandioquinha, cozida|cs=30 un=70|batata baroa salsa
+87|Mandioquinha, crua|un=70|batata baroa salsa
+88|*Batata-doce, cozida|fa=40 un=150 cs=30|
+89|Batata-doce, crua|un=150|
+90|Batata chips|pc=45 un=2|frita salgadinho
+91|**Batata inglesa, cozida|un=140 cs=30|
+92|Batata inglesa, crua|un=140|
+93|*Batata frita|es=60 cs=25|inglesa
+94|Batata sauté|cs=30|inglesa manteiga
+95|*Berinjela, cozida|cs=25|
+96|Berinjela, crua|fa=20|
+97|*Beterraba, cozida|cs=20 fa=12|
+98|Beterraba, crua|cs=16|ralada
+99|Biscoito de polvilho|un=3 xi=25|doce
+100|*Brócolis, cozido|ra=30 cs=20|
+101|Brócolis, cru|ra=30|
+102|Cará, cozido|fa=40 cs=35|inhame
+103|Cará, cru|fa=40|inhame
+104|Caruru, cru|pi=30|
+105|Catalonha, crua|fo=15|
+106|Catalonha, refogada|cs=25|
+107|*Cebola, crua|cs=10 fa=10 un=70|
+108|Cebolinha|cs=5|cheiro verde
+109|**Cenoura, cozida|cs=25|
+110|*Cenoura, crua|cs=12 un=100|ralada
+111|Chicória, crua|fo=10 pi=30|escarola
+112|*Chuchu, cozido|cs=25|
+113|Chuchu, cru|un=250|
+114|Coentro seco|cc=1|
+115|Couve-manteiga, crua|fo=20 cs=8|
+116|*Couve-manteiga, refogada|cs=20|mineira
+117|Couve-flor, crua|ra=30|
+118|*Couve-flor, cozida|ra=30 cs=25|
+119|Espinafre, cru|pi=25|
+120|*Espinafre, refogado|cs=25|
+121|Farinha de mandioca, crua|cs=15|
+122|*Farinha de mandioca torrada|cs=15|
+123|Farinha de puba|cs=15|carima
+124|Fécula de mandioca|cs=12|goma polvilho
+125|Broto de feijão, cru|cs=10|moyashi
+126|Inhame, cru|un=100|
+127|Jiló, cru|un=25|
+128|Jurubeba, crua|cs=10|
+129|*Mandioca, cozida|pe=80 cs=30|aipim macaxeira
+130|Mandioca, crua|pe=80|aipim macaxeira
+131|*Farofa pronta|cs=15|mandioca temperada
+132|*Mandioca, frita|pe=50|aipim macaxeira
+133|Manjericão|fo=1 cs=3|
+134|Maxixe, cru|un=30|
+135|Mostarda em folha, crua|fo=15|
+136|*Nhoque de batata, cozido|es=90 pt=250|gnocchi
+137|Nabo, cru|fa=15|
+138|Palmito juçara em conserva|un=50 cs=20|
+139|*Palmito pupunha em conserva|un=50 cs=20|
+140|*Pão de queijo, assado|un=40|
+141|Pão de queijo, cru|un=45|
+142|*Pepino|fa=6 cs=15 un=200|
+143|Pimentão amarelo, cru|cs=10 un=150|
+144|Pimentão verde, cru|cs=10 un=150|
+145|Pimentão vermelho, cru|cs=10 un=150|
+146|Polvilho doce|cs=12|goma
+147|Quiabo, cru|un=12|
+148|Rabanete|un=15|
+149|*Repolho branco, cru|cs=10 pi=30|salada
+150|Repolho roxo, cru|cs=10 pi=30|salada
+151|Repolho roxo, refogado|cs=25|
+152|*Rúcula|pi=20 fo=5|salada
+153|Salsinha|cs=5|salsa cheiro verde
+154|Seleta de legumes enlatada|cs=25|jardineira
+155|Serralha, crua|pi=30|
+156|Taioba, crua|fo=20|
+157|**Tomate|fa=15 un=100 cs=20|salada
+158|Extrato de tomate|cs=20|
+159|*Molho de tomate|cs=20 ch=80|
+160|Purê de tomate|cs=20|polpa
+161|Tomate salada|fa=15 un=100|
+162|Vagem, crua|cs=20|
+163|*Abacate|cs=45 un=400|
+164|*Abacaxi|fa=75|
+165|Polpa de abacaxi congelada|un=100|
+166|Abiu|un=70|
+167|*Açaí com xarope de guaraná|po=300 ch=100|tigela sorvete
+168|Polpa de açaí congelada|un=100|puro
+169|Acerola|un=12|
+170|Polpa de acerola congelada|un=100|
+171|Calda de ameixa enlatada|cs=20|
+172|*Ameixa|un=50|
+173|Ameixa em calda|un=10|
+174|Atemoia|un=200|
+175|*Banana-da-terra, crua|un=150|
+176|Bananada|un=30|doce de banana barra
+177|Banana-figo|un=80|
+178|Banana-maçã|un=65|
+179|*Banana-nanica|un=90|caturra dagua
+180|Banana-ouro|un=40|
+181|Banana-pacova|un=150|
+182|**Banana-prata|un=75|
+183|Cacau, polpa|pe=30|
+184|Cajá-manga|un=60|
+185|Polpa de cajá congelada|un=100|
+186|Caju|un=90|
+187|Polpa de caju congelada|un=100|
+188|~Suco de caju concentrado|cs=15|
+189|*Caqui|un=110|chocolate
+190|Carambola|un=120|
+191|Seriguela|un=12|ciriguela
+192|Cupuaçu|pe=30|
+193|Polpa de cupuaçu congelada|un=100|
+194|Figo|un=55|
+195|Figo em calda|un=40|
+196|Fruta-pão|fa=80|
+197|Goiaba branca|un=170|
+198|Doce de goiaba em pasta|cs=20 fa=40|goiabada
+199|*Goiabada cascão|fa=40|doce
+200|**Goiaba vermelha|un=170|
+201|Graviola|fa=100|
+202|Polpa de graviola congelada|un=100|
+203|Jabuticaba|un=5 xi=100|
+204|Jaca|un=12 pi=100|
+205|Jambo|un=50|
+206|Jamelão|un=5|
+207|*Kiwi|un=75|
+208|*Laranja-baía|un=180|bahia
+209|~Suco de laranja-baía|co=200|bahia
+210|Laranja-da-terra|un=150|
+211|~Suco de laranja-da-terra|co=200|
+212|Laranja-lima|un=150|
+213|~Suco de laranja-lima|co=200|
+214|*Laranja-pera|un=150|
+215|**~Suco de laranja natural|co=200|pera
+216|Laranja-valência|un=150|
+217|~Suco de laranja-valência|co=200|
+218|~Suco de limão-cravo|cs=15|
+219|~Suco de limão-galego|cs=15|
+220|*Limão-taiti|un=60 cs=15|tahiti
+221|Maçã argentina|un=130|
+222|**Maçã Fuji|un=130|
+223|Macaúba|un=15|
+224|Doce de mamão em calda|cs=40|
+225|*Mamão formosa|fa=170|
+226|*Mamão papaia|fa=100 un=300|papaya
+227|Doce de mamão verde em calda|cs=40|
+228|Manga Haden|un=200 fa=60|
+229|*Manga Palmer|un=250 fa=60|
+230|Polpa de manga congelada|un=100|
+231|Manga Tommy|un=250 fa=60|
+232|*Maracujá|un=45 cs=15|polpa
+233|Polpa de maracujá congelada|un=100|
+234|~Suco de maracujá concentrado|cs=15|
+235|**Melancia|fa=200|
+236|*Melão|fa=90|
+237|*Mexerica murcote|un=130|tangerina bergamota
+238|Mexerica Rio|un=130|tangerina bergamota
+239|*Morango|un=12 xi=150|
+240|Nêspera|un=25|
+241|Pequi|un=10|
+242|Pera Park|un=130|
+243|*Pera Williams|un=130|
+244|*Pêssego|un=100|
+245|Pêssego em calda|me=40|
+246|Fruta-do-conde|un=200|pinha
+247|Pitanga|un=4|
+248|Polpa de pitanga congelada|un=100|
+249|Romã|un=150|
+250|Tamarindo|un=10|
+251|*Tangerina poncã|un=140|mexerica bergamota
+252|~Suco de tangerina|co=200|mexerica
+253|Tucumã|un=20|
+254|Umbu|un=20|
+255|Polpa de umbu congelada|un=100|
+256|*Uva Itália|un=8 xi=120|verde
+257|*Uva Rubi|un=8 xi=120|roxa
+258|*~Suco de uva integral|co=200|concentrado
+259|Azeite de dendê|cs=8|oleo
+260|**Azeite de oliva|cs=8 cc=3|oleo
+261|*Manteiga com sal|cc=5 cs=12|
+262|Manteiga sem sal|cc=5 cs=12|
+263|*Margarina com sal|cc=5 cs=12|
+264|Margarina sem sal, 80% de gordura|cc=5 cs=12|culinaria
+265|Margarina sem gordura trans, com sal|cc=5 cs=12|interesterificada
+266|Margarina sem gordura trans, sem sal|cc=5 cs=12|interesterificada
+267|Óleo de babaçu|cs=8|
+268|Óleo de canola|cs=8 cc=3|
+269|Óleo de girassol|cs=8 cc=3|
+270|Óleo de milho|cs=8 cc=3|
+271|Óleo de pequi|cs=8|
+272|*Óleo de soja|cs=8 cc=3|
+273|Abadejo, assado|fi=120|peixe
+274|Abadejo, cozido|fi=120|peixe
+275|Abadejo, cru|fi=150|peixe
+276|Abadejo, grelhado|fi=120|peixe
+277|*Atum em lata, no óleo|cs=20 la=120|peixe conserva
+278|Atum fresco, cru|fi=120|peixe
+279|Bacalhau salgado, cru|pe=100|peixe
+280|*Bacalhau, refogado|cs=30 pe=100|peixe
+281|Cação empanado, frito|po=120|peixe farinha
+282|Cação, cozido|pe=120|peixe
+283|Cação, cru|pe=150|peixe
+284|*Camarão, cozido|un=10 cs=25|
+285|Camarão, cru|un=12|
+286|Camarão com casca, frito|un=6|
+287|Caranguejo, cozido|un=60 cs=25|siri
+288|Corimba, cru|pe=120|peixe
+289|Corimbatá, assado|pe=120|peixe curimbata
+290|Corimbatá, cozido|pe=120|peixe curimbata
+291|Corvina de água doce, crua|fi=120|peixe
+292|Corvina do mar, crua|fi=120|peixe
+293|Corvina, assada|fi=120|peixe
+294|Corvina, cozida|fi=120|peixe
+295|Dourada, crua|fi=120|peixe
+296|Lambari congelado, cru|un=15|peixe
+297|Lambari, frito|un=12|peixe
+298|Lambari fresco, cru|un=15|peixe
+299|Manjuba empanada, frita|un=8|peixe farinha
+300|Manjuba, frita|un=8|peixe
+301|*Merluza, assada|fi=120|peixe
+302|Merluza, crua|fi=150|peixe
+303|Merluza, frita|fi=120|peixe
+304|Pescada branca, crua|fi=120|peixe
+305|Pescada branca, frita|fi=100|peixe
+306|Filé de pescada empanado, frito|fi=120|peixe farinha
+307|Filé de pescada, cru|fi=130|peixe
+308|*Filé de pescada, frito|fi=110|peixe
+309|Pescada ao escabeche|fi=150|peixe molho
+310|Pescadinha, crua|un=80|peixe
+311|Pintado, assado|pe=120|peixe
+312|Pintado, cru|pe=150|peixe
+313|Pintado, grelhado|pe=120|peixe
+314|Porquinho, cru|un=80|peixe
+315|Salmão com pele, grelhado|fi=120|peixe
+316|Salmão, cru|fi=130 fa=15|peixe sashimi
+317|*Salmão, grelhado|fi=120|peixe
+318|*Sardinha, assada|un=50|peixe
+319|*Sardinha em lata, no óleo|un=30 la=84|peixe conserva
+320|Sardinha, frita|un=45|peixe
+321|Sardinha, crua|un=60|peixe
+322|Tucunaré, cru|fi=130|peixe
+323|*Apresuntado|fa=15|frios
+324|Caldo de carne em tablete|to=10|
+325|Caldo de galinha em tablete|to=10|
+326|**Acém moído, cozido|cs=25|carne moida boi bovina
+327|Acém moído, cru||carne moida boi bovina
+328|Acém sem gordura, cozido|pe=100|carne boi bovina panela
+329|Acém sem gordura, cru|bi=120|carne boi bovina
+330|Almôndega bovina, crua|un=35|carne boi
+331|*Almôndega bovina, frita|un=30|carne boi
+332|Bucho, cozido|cs=30|carne boi bovina dobradinha
+333|Bucho, cru||carne boi bovina
+334|Capa de contrafilé com gordura, crua|bi=130|carne boi bovina
+335|Capa de contrafilé com gordura, grelhada|bi=100|carne boi bovina
+336|Capa de contrafilé sem gordura, crua|bi=130|carne boi bovina
+337|Capa de contrafilé sem gordura, grelhada|bi=100|carne boi bovina
+338|Charque, cozido|cs=25|carne boi bovina jaba
+339|Charque, cru||carne boi bovina jaba
+340|*Bife à milanesa|bi=120|carne boi bovina contrafile empanado
+341|Contrafilé de costela, cru|bi=130|carne boi bovina ancho
+342|Contrafilé de costela, grelhado|bi=100|carne boi bovina ancho
+343|Contrafilé com gordura, cru|bi=130|carne boi bovina bife
+344|*Contrafilé com gordura, grelhado|bi=100|carne boi bovina bife churrasco
+345|Contrafilé sem gordura, cru|bi=130|carne boi bovina bife
+346|*Contrafilé sem gordura, grelhado|bi=100|carne boi bovina bife
+347|*Costela bovina, assada|pe=100|carne boi churrasco
+348|Costela bovina, crua|pe=130|carne boi
+349|Coxão duro sem gordura, cozido|bi=100|carne boi bovina
+350|Coxão duro sem gordura, cru|bi=130|carne boi bovina
+351|*Coxão mole sem gordura, cozido|bi=100|carne boi bovina
+352|Coxão mole sem gordura, cru|bi=130|carne boi bovina
+353|*Cupim, assado|fa=80|carne boi bovina churrasco
+354|Cupim, cru||carne boi bovina
+355|Fígado bovino, cru|bi=120|carne boi
+356|*Fígado bovino, grelhado|bi=100|carne boi
+357|Filé-mignon sem gordura, cru|bi=130|carne boi bovina
+358|*Filé-mignon sem gordura, grelhado|bi=100|carne boi bovina bife medalhao
+359|Flanco sem gordura, cozido|bi=100|carne boi bovina
+360|Flanco sem gordura, cru|bi=130|carne boi bovina
+361|*Fraldinha com gordura, cozida|pe=100|carne boi bovina
+362|Fraldinha com gordura, crua|pe=130|carne boi bovina
+363|*Lagarto, cozido|fa=60|carne boi bovina
+364|Lagarto, cru|fa=80|carne boi bovina
+365|Língua bovina, cozida|fa=40|carne boi
+366|Língua bovina, crua||carne boi
+367|Maminha, crua|bi=130|carne boi bovina
+368|*Maminha, grelhada|bi=100 fa=60|carne boi bovina churrasco
+369|Miolo de alcatra sem gordura, cru|bi=130|carne boi bovina bife
+370|*Miolo de alcatra sem gordura, grelhado|bi=100|carne boi bovina bife
+371|*Músculo sem gordura, cozido|pe=80|carne boi bovina
+372|Músculo sem gordura, cru||carne boi bovina
+373|Paleta com gordura, crua||carne boi bovina
+374|Paleta sem gordura, cozida|pe=100|carne boi bovina
+375|Paleta sem gordura, crua||carne boi bovina
+376|Patinho sem gordura, cru|bi=130|carne boi bovina bife moida
+377|**Patinho sem gordura, grelhado|bi=100 cs=25|carne boi bovina bife moida
+378|Peito bovino sem gordura, cozido|pe=100|carne boi
+379|Peito bovino sem gordura, cru||carne boi
+380|Picanha com gordura, crua|bi=130|carne boi bovina
+381|*Picanha com gordura, grelhada|fa=100|carne boi bovina churrasco
+382|Picanha sem gordura, crua|bi=130|carne boi bovina
+383|*Picanha sem gordura, grelhada|fa=100|carne boi bovina churrasco
+384|*Carne-seca, cozida|cs=25|boi bovina jaba charque
+385|Carne-seca, crua||boi bovina jaba charque
+386|*Coxinha de frango, frita|un=80|salgado
+387|Croquete de carne, cru|un=30|salgado
+388|Croquete de carne, frito|un=25|salgado
+389|*Empada de frango, assada|un=60|salgado empadinha
+390|Empada de frango, pré-cozida|un=60|salgado empadinha
+391|Asa de frango com pele, crua|un=60|carne galinha
+392|Frango caipira inteiro com pele, cozido|pe=100|carne galinha
+393|Frango caipira inteiro sem pele, cozido|pe=100|carne galinha
+394|Coração de frango, cru|un=10|carne galinha
+395|*Coração de frango, grelhado|un=7|carne galinha churrasco
+396|*Coxa de frango com pele, assada|un=60|carne galinha
+397|Coxa de frango com pele, crua|un=90|carne galinha
+398|*Coxa de frango sem pele, cozida|un=50|carne galinha
+399|Coxa de frango sem pele, crua|un=70|carne galinha
+400|Fígado de frango, cru|un=35|carne galinha
+401|*Filé de frango à milanesa|fi=120|carne galinha empanado
+402|Frango inteiro com pele, cru||carne galinha
+403|*Frango inteiro sem pele, assado|pe=100|carne galinha
+404|Frango inteiro sem pele, cozido|pe=100|carne galinha
+405|Frango inteiro sem pele, cru||carne galinha
+406|*Peito de frango com pele, assado|fi=120|carne galinha
+407|Peito de frango com pele, cru|fi=150|carne galinha
+408|*Peito de frango sem pele, cozido|fi=100 cs=20|carne galinha desfiado
+409|Peito de frango sem pele, cru|fi=130|carne galinha
+410|**Peito de frango sem pele, grelhado|fi=100|carne galinha file
+411|*Sobrecoxa de frango com pele, assada|un=90|carne galinha
+412|Sobrecoxa de frango com pele, crua|un=130|carne galinha
+413|*Sobrecoxa de frango sem pele, assada|un=75|carne galinha
+414|Sobrecoxa de frango sem pele, crua|un=100|carne galinha
+415|Hambúrguer bovino, cru|un=56|carne boi
+416|Hambúrguer bovino, frito|un=50|carne boi
+417|*Hambúrguer bovino, grelhado|un=50|carne boi
+418|Linguiça de frango, crua|un=60|toscana
+419|Linguiça de frango, frita|un=50|toscana
+420|*Linguiça de frango, grelhada|un=50|toscana churrasco
+421|Linguiça de porco, crua|un=60|toscana suina
+422|Linguiça de porco, frita|un=50|toscana suina
+423|*Linguiça de porco, grelhada|un=50|toscana suina churrasco
+424|*Mortadela|fa=15|frios
+425|*Peru, assado|fa=50|carne
+426|Peru, cru||carne
+427|Bisteca de porco, crua|un=130|carne suina
+428|Bisteca de porco, frita|un=100|carne suina
+429|*Bisteca de porco, grelhada|un=100|carne suina
+430|*Costela de porco, assada|pe=100|carne suina costelinha
+431|Costela de porco, crua|pe=130|carne suina costelinha
+432|*Lombo de porco, assado|fa=80|carne suina
+433|Lombo de porco, cru|fa=100|carne suina
+434|Orelha de porco salgada, crua||carne suina
+435|*Pernil de porco, assado|fa=80|carne suina
+436|Pernil de porco, cru|fa=100|carne suina
+437|Rabo de porco salgado, cru||carne suina
+438|Presunto com capa de gordura|fa=15|frios
+439|**Presunto|fa=15|frios sem capa de gordura
+440|*Quibe, assado|un=80 pe=100|kibe
+441|Quibe, cru|cs=30|kibe
+442|*Quibe, frito|un=70|kibe salgado
+443|*Salame|fa=5|frios
+444|Toucinho, cru|fa=20|bacon
+445|Toucinho, frito|cs=10|bacon torresmo
+446|~Bebida láctea de pêssego|co=200|iogurte
+447|*Creme de leite|cs=15 cx=200|
+448|**Iogurte natural|po=170 cs=20|
+449|*Iogurte natural desnatado|po=170 cs=20|
+451|*~Iogurte de morango|po=100 co=200|
+452|~Iogurte de pêssego|po=100 co=200|
+453|*Leite condensado|cs=20|
+454|~Leite de cabra|co=200|
+455|*~Leite com achocolatado|co=200 cx=200|toddynho nescau vaca
+456|Leite desnatado em pó|cs=10|
+459|*Leite integral em pó|cs=10|ninho
+460|*~Leite fermentado|un=80|yakult
+461|*Queijo minas frescal|fa=30|branco
+462|Queijo minas meia cura|fa=30|
+463|**Queijo muçarela|fa=15|mozarela mussarela
+464|*Queijo parmesão|cs=10|ralado
+465|Queijo processado|un=17|polenguinho pasteurizado
+466|Petit suisse de morango|po=45|danoninho queijo
+467|*Queijo prato|fa=15|
+468|*Requeijão cremoso|cs=20 cc=8|queijo
+469|*Ricota|fa=30 cs=20|queijo
+470|~Isotônico|ga=500 co=200|gatorade bebida
+471|**~Café sem açúcar|xi=50 co=200|cafezinho
+472|*~Cachaça|do=50|pinga aguardente
+473|~Caldo de cana|co=300|garapa
+474|**~Cerveja pilsen|la=350 co=200 ga=600|chope
+475|~Chá de erva-doce|xi=200|
+476|*~Chá-mate sem açúcar|xi=200|
+477|*~Chá preto sem açúcar|xi=200|
+478|*~Água de coco|co=200 un=300|
+479|~Água tônica|la=350 co=200|refrigerante
+480|**~Refrigerante de cola|la=350 co=200|coca pepsi
+481|*~Refrigerante de guaraná|la=350 co=200|
+482|~Refrigerante de laranja|la=350 co=200|fanta
+483|~Refrigerante de limão|la=350 co=200|sprite soda
+484|*Omelete de queijo|un=110|ovo
+485|Ovo de codorna, cru|un=10|
+486|*Clara de ovo, cozida|un=33|
+487|Gema de ovo, cozida|un=17|
+488|**Ovo, cozido|un=50|galinha
+489|Ovo, cru|un=50|galinha
+490|*Ovo, frito|un=50|galinha
+491|*Achocolatado em pó|cs=15 cc=5|nescau toddy
+492|Açúcar cristal|cc=5 cs=15|
+493|Açúcar mascavo|cc=5 cs=15|
+494|*Açúcar refinado|cc=4 cs=12|branco
+495|**Chocolate ao leite|qd=6 un=25|barra
+496|Chocolate ao leite com castanha-do-pará|qd=6 un=25|barra
+497|Chocolate ao leite diet|qd=6 un=25|barra
+498|*Chocolate meio amargo|qd=6 un=25|barra
+499|Cocada branca|un=40|doce coco
+500|Doce de abóbora cremoso|cs=25|
+501|*Doce de leite|cs=20|
+502|Geleia de mocotó|cs=20 po=180|
+503|Xarope de glicose de milho|cs=20|karo
+504|Maria-mole|un=30|doce
+505|Maria-mole de coco queimado|un=30|doce
+506|Marmelada|fa=40|doce
+507|*Mel|cc=7 cs=20|
+508|Melado|cs=20|
+509|Quindim|un=50|doce
+510|Rapadura|pe=20|doce
+511|Café em pó|cs=8|
+512|Cappuccino em pó|cs=12|
+513|Fermento químico em pó|cc=4|
+514|Fermento biológico em tablete|to=15|
+515|Gelatina em pó|cs=10|
+517|Sal|cc=5|
+518|*Molho shoyu|cs=15 cc=5|soja
+519|Tempero à base de sal|cc=4|
+520|Azeitona preta|un=5|
+521|*Azeitona verde|un=4|
+522|Chantili em spray|cs=10|
+523|Leite de coco|cs=15 xi=200|
+524|*Maionese|cs=15 cc=5|
+525|Acarajé|un=100|
+526|*Arroz carreteiro|es=100 cs=30|carne
+527|*Baião de dois|es=100 cs=30|arroz feijao de corda
+528|Barreado|ch=130|carne
+529|Bife a cavalo|un=150|carne ovo contrafile
+530|*Bolinho de arroz|un=30|
+531|Camarão à baiana|cs=30 ch=130|
+532|Charuto de repolho|un=60|
+533|*Cuscuz de milho|fa=100 cs=30|nordestino
+534|Cuscuz paulista|fa=100|
+535|Molho cuxá|cs=25|
+536|Dobradinha|ch=130|bucho
+537|*Estrogonofe de carne|cs=30 ch=130|strogonoff
+538|*Estrogonofe de frango|cs=30 ch=130|strogonoff
+539|*Feijão tropeiro|cs=30|mineiro
+540|*Feijoada|ch=150|
+541|Frango com açafrão|cs=30 ch=130|
+542|*Macarrão à bolonhesa|pg=110 pt=300|massa espaguete carne moida
+543|Maniçoba|ch=150|
+544|Quibebe|cs=30|abobora
+545|*Salada de maionese|cs=30|legumes batata
+546|*Legumes cozidos no vapor|cs=25|salada
+547|*Salpicão de frango|cs=30|salada
+548|Sarapatel|ch=130|
+549|Tabule|cs=30|salada
+550|Tacacá|ch=200|
+551|*Tapioca com manteiga|un=100|beiju
+552|Tucupi|ch=130|
+553|Vaca atolada|ch=150|carne mandioca
+554|Vatapá|cs=30|
+555|Virado à paulista|pt=350|
+556|*Yakisoba|es=100 pt=350|macarrao
+557|Amendoim, cru|cs=15 pu=30|
+558|*Amendoim torrado e salgado|cs=15 pu=30|
+559|Ervilha em vagem|cs=20|
+560|*Ervilha enlatada|cs=20|
+561|**Feijão-carioca, cozido|ch=100 cs=25|
+562|Feijão-carioca, cru|xi=185|
+563|*Feijão-fradinho, cozido|ch=100 cs=25|corda macassar
+564|Feijão-fradinho, cru|xi=185|corda macassar
+565|Feijão-jalo, cozido|ch=100 cs=25|
+566|Feijão-jalo, cru|xi=185|
+567|*Feijão-preto, cozido|ch=100 cs=25|
+568|Feijão-preto, cru|xi=185|
+569|Feijão-rajado, cozido|ch=100 cs=25|
+570|Feijão-rajado, cru|xi=185|
+571|Feijão-rosinha, cozido|ch=100 cs=25|
+572|Feijão-rosinha, cru|xi=185|
+573|Feijão-roxo, cozido|ch=100 cs=25|
+574|Feijão-roxo, cru|xi=185|
+575|Grão-de-bico, cru|xi=180|
+576|Guandu, cru|xi=180|feijao
+577|*Lentilha, cozida|ch=100 cs=25|
+578|Lentilha, crua|xi=190|
+579|*Paçoca de amendoim|un=20|doce
+580|Pé de moleque|un=20|doce amendoim
+581|Farinha de soja|cs=10|
+582|~Leite de soja natural|co=200|extrato bebida
+583|Leite de soja em pó|cs=10|extrato
+584|*Tofu|fa=30|queijo de soja
+585|Tremoço, cru|cs=15|
+586|Tremoço em conserva|cs=15|
+587|*Amêndoa torrada e salgada|un=1.2 pu=30|
+588|*Castanha-de-caju torrada e salgada|un=2.5 pu=30|
+589|*Castanha-do-pará|un=4|brasil
+590|Coco, cru|pe=30 cs=8|ralado
+592|Farinha de mesocarpo de babaçu|cs=10|
+593|Gergelim|cs=10 cc=3|semente
+594|*Linhaça|cs=10 cc=3|semente
+595|Pinhão, cozido|un=6|
+596|Pupunha, cozida|un=30|
+597|*Nozes|un=5 pu=30|

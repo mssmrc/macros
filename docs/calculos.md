@@ -1,0 +1,33 @@
+# De onde vêm as contas
+
+As constantes ficam no topo de cada arquivo do `nucleo`.
+
+## Meta do dia (`perfil/CalculadoraMetas.kt`, `perfil/Perfil.kt`)
+
+1. **Taxa basal.** Com percentual de gordura: 370 + 21,6 × massa magra (Cunningham, 1991). Sem ele: Mifflin-St Jeor (1990).
+2. **Gasto.** Taxa basal × 1,2, 1,375 ou 1,55, conforme a rotina **sem treinos**. Os treinos entram à parte para não contar duas vezes.
+3. **Objetivo.** Perder: 17% abaixo do gasto. Ganhar: 7% acima. São escolhas moderadas do projeto.
+4. **Proteína.** 2,0 g/kg para perder, 1,6 para manter, 1,8 para ganhar, até 40% das calorias. A base de 1,6 g/kg vem da revisão de Morton e outros (2018).
+5. **Gordura.** O maior entre 25% das calorias e 0,7 g/kg.
+6. **Carboidrato.** O que sobra.
+
+Quando há muito excesso de gordura, as contas por kg usam um peso de referência menor.
+
+### Limites de segurança
+- Nunca menos de 1.200 kcal (feminino) ou 1.500 kcal (masculino), salvo quando o próprio gasto é menor.
+- Perda de no máximo 1% do peso por semana, usando 7.700 kcal por kg.
+- Sem déficit para menores de 18 anos, gestantes, lactantes e IMC abaixo de 18,5.
+
+Não afrouxe esses limites sem conversar com um profissional de saúde.
+
+## Gordura corporal (`perfil/GorduraCorporal.kt`)
+Por medidas: método da Marinha dos EUA (Hodgdon e Beckett, 1984). As figuras são uma aproximação visual.
+
+## Semana (`diario/MetaSemanal.kt`)
+De segunda a domingo. O que sobrou ou passou é dividido pelos dias que faltam, com ajuste de até 15% da meta por dia. Dia com menos da metade da meta conta como registro incompleto e fica fora.
+
+## Peso (`peso/TendenciaPeso.kt`)
+Média móvel exponencial com 10% por dia, para o sobe e desce de água não assustar. O ritmo semanal usa regressão linear dos últimos 28 dias e pede ao menos 3 pesagens em 7 dias.
+
+## Álcool
+7 kcal por grama. Entra nas calorias, mas não em proteína, carboidrato ou gordura.

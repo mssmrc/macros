@@ -1,0 +1,10 @@
+.gradle/
+build/
+.kotlin/
+.idea/
+*.iml
+local.properties
+# Nunca versionar chaves de assinatura nem chaves de API
+*.jks
+*.keystore
+keystore.properties

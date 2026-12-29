@@ -1,0 +1,70 @@
+package io.github.mssmrc.macros.lembretes
+
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import io.github.mssmrc.macros.dados.DiarioRepositorio
+import io.github.mssmrc.macros.dados.Preferencias
+import io.github.mssmrc.macros.nucleo.diario.Refeicao
+import kotlinx.coroutines.flow.first
+import java.time.DayOfWeek
+import java.time.LocalTime
+import java.time.ZonedDateTime
+import java.time.temporal.TemporalAdjusters
+
+/**
+ * Agenda os avisos no proprio celular, sem servidor. Cada alarme toca uma vez e, ao tocar,
+ * o LembreteReceptor chama [reagendar] para o proximo dia.
+ */
+class Agendador(
+    private val contexto: Context,
+    private val diario: DiarioRepositorio,
+    private val preferencias: Preferencias,
+) {
+    private val alarmes = contexto.getSystemService(AlarmManager::class.java)
+
+    suspend fun reagendar(agora: ZonedDateTime = ZonedDateTime.now()) {
+        diario.refeicoes.first().forEach { r ->
+            val aviso = intencao(r.id, r.nome)
+            if (r.lembrete && !r.arquivada) agendar(proximoHorario(agora, r), aviso) else alarmes.cancel(aviso)
+        }
+        val peso = intencao(ID_PESO, "")
+        if (preferencias.lembretePeso.first()) agendar(proximaPesagem(agora), peso) else alarmes.cancel(peso)
+    }
+
+    /**
+     * Avisa em ate 10 minutos depois do horario. Com o celular parado ha muito tempo o Android pode atrasar mais.
+     * Alarme exato exigiria uma permissao que nao vale o incomodo.
+     */
+    private fun agendar(quando: ZonedDateTime, aviso: PendingIntent) =
+        alarmes.setWindow(AlarmManager.RTC_WAKEUP, quando.toInstant().toEpochMilli(), JANELA_MS, aviso)
+
+    fun cancelar(refeicaoId: Long) = alarmes.cancel(intencao(refeicaoId, ""))
+
+    private fun intencao(id: Long, nome: String) = PendingIntent.getBroadcast(
+        contexto,
+        id.toInt(),
+        Intent(contexto, LembreteReceptor::class.java).putExtra(EXTRA_ID, id).putExtra(EXTRA_NOME, nome),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
+
+    companion object {
+        const val EXTRA_ID = "refeicaoId"
+        const val EXTRA_NOME = "nome"
+        const val ID_PESO = -1L
+        private const val JANELA_MS = 10 * 60 * 1000L
+        private val HORA_PESO = LocalTime.of(7, 0)
+
+        fun proximoHorario(agora: ZonedDateTime, refeicao: Refeicao): ZonedDateTime {
+            val hoje = agora.with(LocalTime.parse(refeicao.horario))
+            return if (hoje.isAfter(agora)) hoje else hoje.plusDays(1)
+        }
+
+        /** Segunda de manha, em jejum: o melhor momento para comparar uma semana com a outra. */
+        fun proximaPesagem(agora: ZonedDateTime): ZonedDateTime {
+            val nesta = agora.with(TemporalAdjusters.nextOrSame(DayOfWeek.MONDAY)).with(HORA_PESO)
+            return if (nesta.isAfter(agora)) nesta else nesta.plusWeeks(1)
+        }
+    }
+}
