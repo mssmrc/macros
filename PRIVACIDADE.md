@@ -39,7 +39,7 @@ Se a pessoa escolher "Entrar com o Google", o app pede uma única permissão do 
 
 - **Dados no celular:** desinstale o app ou use "Limpar dados" nas configurações do Android.
 - **Cópias no Drive:** no computador, abra o Google Drive, vá em Configurações, Gerenciar apps, Macros, Opções, e escolha excluir os dados ocultos do app.
-- **Acesso do app:** no app, em Perfil, toque na engrenagem, depois em Backup e conta Google, e então em "Sair da conta Google". Também dá para remover em [myaccount.google.com/connections](https://myaccount.google.com/connections).
+- **Acesso do app:** no app, em Perfil, toque em Config., depois em Backup e conta Google, e então em "Sair da conta Google". Também dá para remover em [myaccount.google.com/connections](https://myaccount.google.com/connections).
 
 ## Contato
 

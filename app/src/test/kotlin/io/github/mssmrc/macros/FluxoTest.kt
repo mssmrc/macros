@@ -120,7 +120,7 @@ open class FluxoTest {
 
         tocar("Perfil"); esperar("Sua meta"); foto("17-perfil")
         app.onNodeWithText("Meta conferida pelo seu peso").performScrollTo(); foto("17a-correcao")
-        app.onNodeWithContentDescription("Dados e ajustes").performScrollTo().performClick(); esperar("Seus dados"); foto("17b-ajustes")
+        app.onNodeWithContentDescription("Configurações").performScrollTo().performClick(); esperar("Seus dados"); foto("17b-ajustes")
         rolarETocar("Aparência"); esperar("Cor do app"); tocar("Escuro"); tocar("Mirtilo"); Thread.sleep(300); foto("18-aparencia")
         app.onNodeWithContentDescription("Voltar").performClick()
         rolarETocar("Backup e conta Google"); esperar("Entrar com o Google"); foto("20-backup")

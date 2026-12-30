@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -49,7 +48,7 @@ fun PerfilConteudo(e: EstadoPerfil, correcao: SituacaoCorrecao?, aoSalvar: (Perf
     val m = e.resultado.metas
     Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
         Cabecalho {
-            BarraTitulo("Sua meta") { BotaoIcone(Icones.Engrenagem, "Dados e ajustes", aoAbrirAjustes, Modifier.offset(x = 12.dp)) }
+            BarraTitulo("Sua meta") { BotaoCabecalho("Config.", aoAbrirAjustes, icone = Icones.Engrenagem, descricao = "Abrir dados e ajustes", leitura = "Configurações") }
             Row(Modifier.padding(top = 4.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(Formato.inteiro(m.kcal), Modifier.alignByBaseline(), style = MaterialTheme.typography.displayMedium)
                 Text("kcal por dia", Modifier.alignByBaseline())
