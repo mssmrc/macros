@@ -13,14 +13,16 @@ App Android, grátis e de código aberto, para registrar o que você come e acom
 - Contador de água, com lembrete só para quando você estiver atrás da meta, fibras e sódio.
 - Widgets: resumo do dia e botão de copo, com o tamanho que você escolher.
 - Mostra quanto ainda cabe hoje, com ideias tiradas do que você já come, e o saldo da semana.
+- Previsão do peso para os próximos três meses, pelo seu ritmo real, com margem de erro e comparada com a meta.
+- Gordura e massa magra estimadas pela fita métrica, com a leitura em palavras do que mudou.
 - Resumo da semana: médias de calorias, proteína e água, e a mudança no peso.
-- Lembrete de pesagem semanal, quinzenal ou mensal, no dia e na hora que você escolher.
+- Lembrete de peso e medidas semanal, quinzenal ou mensal, no dia e na hora que você escolher.
 - Medidas com fita métrica: cintura, quadril, peito, braço, coxa, panturrilha e pescoço.
 - Lê os treinos do relógio pelo Health Connect (Zepp, Samsung Health, Mi Fitness e outros) ou deixa registrar à mão, e desconta parte das calorias do que foi comido no dia.
 - Sugere um peso desejado pela altura e pela gordura corporal, ou usa o que você escolher, e estima quando você chega lá. Ao chegar, oferece a meta para manter.
 - Depois de algumas semanas, compara a meta com o que a balança mostra e sugere um acerto.
 - Avisa quando há versão nova.
-- Pratos favoritos, repetir refeição, lembretes, curvas de peso e de medidas, gráfico dos macros e dias seguidos de registro.
+- Pratos favoritos, repetir refeição, lembretes, curvas de medidas, gráfico dos macros e dias seguidos de registro.
 - Exporta os registros, com as medidas do corpo, em planilha ou PDF.
 - Modo claro e escuro e seis cores.
 - Backup em arquivo ou, com login opcional do Google, uma cópia por dia no Drive da pessoa.

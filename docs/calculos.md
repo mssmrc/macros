@@ -34,13 +34,13 @@ Ela escolhe calorias e macros. Mudar as calorias ajusta o carboidrato; mudar um 
 A fórmula erra para muita gente. Com quatro semanas de dados dá para medir: gasto real = calorias por dia (já sem os treinos) − variação do peso em kg por dia × 7.700.
 
 - **Dados mínimos:** 4 pesagens em pelo menos 20 dias e 14 dias com 60% da meta ou mais registrados.
-- **Certeza:** só sugere quando a diferença passa de 1,5 vez a margem de erro da reta das pesagens, com oscilação mínima de 0,4 kg. Quem se pesa mais vezes recebe a sugestão com diferenças menores.
+- **Certeza:** só sugere quando a diferença passa de 1,5 vez a margem de erro da reta das pesagens (`peso/Reta.kt`), com oscilação mínima de 0,4 kg. Quem se pesa mais vezes recebe a sugestão com diferenças menores.
 - **Cautela:** corrige metade da diferença, até 200 kcal por vez e 20% do gasto no total, com duas semanas entre uma sugestão e outra. Metade porque comida esquecida no registro parece gasto menor.
 - **Escolha da pessoa:** nada muda sem ela aceitar, e dá para desfazer no Perfil. Mudar rotina, altura, idade, sexo ou gordura zera a correção, que valia para a conta antiga.
 - **Limites:** o piso de calorias e o ritmo máximo continuam valendo. Menores de 18, gestantes e lactantes não recebem sugestão, e quem está abaixo do peso não recebe correção para baixo.
 
 ## Gordura corporal (`perfil/GorduraCorporal.kt`)
-Por medidas: método da Marinha dos EUA (Hodgdon e Beckett, 1984). As figuras são uma aproximação visual.
+Por medidas: método da Marinha dos EUA (Hodgdon e Beckett, 1984). O [erro padrão](https://apps.dtic.mil/sti/pdfs/ADA370117.pdf) é de cerca de 3,4 pontos para homens e 4,1 para mulheres. As figuras são uma aproximação visual.
 
 ## Treinos (`treino/Treino.kt`)
 - **Só o gasto além do repouso.** A taxa basal já está na meta. Se o relógio informa o gasto total, o app desconta a taxa basal do tempo do treino.
@@ -63,6 +63,24 @@ De segunda a domingo. O que sobrou ou passou é dividido pelos dias que faltam, 
 
 ## Peso (`peso/TendenciaPeso.kt`)
 Média móvel exponencial com 10% por dia, para o sobe e desce de água não assustar. O ritmo semanal usa regressão linear dos últimos 28 dias e pede ao menos 3 pesagens em 7 dias.
+
+## Previsão do peso (`peso/PrevisaoPeso.kt`)
+Mostra para onde o peso médio vai em três meses se nada mudar.
+
+- **A balança dá o ritmo.** É a reta das pesagens das quatro semanas antes da última. A comida e os treinos aparecem só como explicação: somar os dois contaria o mesmo efeito duas vezes, e a comida registrada costuma ficar abaixo da real.
+- **O ritmo diminui aos poucos.** Um corpo mais leve gasta menos. A cada semana, o app desconta do ritmo a diferença de gasto entre o peso de hoje e o daquele momento.
+- **Dados mínimos:** os mesmos da correção da meta, 4 pesagens em pelo menos 20 dias e 14 dias com a comida registrada. Antes disso a linha segue a meta, e a tela diz o que falta.
+- **Faixa:** 1,5 vez a margem de erro da reta, somada à oscilação normal de 0,4 kg. Cresce com o tempo. Enquanto a linha segue a meta, a margem é de 10% do gasto, o erro comum das fórmulas. A faixa não cobre mudança de hábito.
+- **Comparação com o plano:** o ritmo real contra o da meta. Diferença menor que 0,1 kg por semana, ou que a margem de erro, conta como igual; até 0,3 kg é "um pouco".
+- **Segurança:** menores de 18, gestantes e lactantes não veem previsão. A linha para no peso do IMC 18,5. Perda maior que 1% do peso por semana gera um aviso: em um [estudo com atletas](https://www.pubmed.gov/21896944/), quem perdeu 0,7% por semana ganhou mais massa magra do que quem perdeu 1,4%. Depois de 30 dias sem pesagem, a previsão some.
+
+## Gordura e massa magra pela fita (`peso/ComposicaoCorpo.kt`)
+Cada dia com cintura vira um ponto: a gordura pelo método da Marinha, com pescoço (e quadril, para mulheres) medidos até 14 dias antes ou depois, e o peso médio mais próximo. Massa magra é tudo o que não é gordura, inclusive água.
+
+- **Por que a tela é cautelosa.** Quem mede em casa varia [cerca de 2 cm na cintura](https://pmc.ncbi.nlm.nih.gov/articles/PMC4855335). E a fita acompanha mal mudanças pequenas: em [um estudo de oito semanas](https://pmc.ncbi.nlm.nih.gov/articles/PMC10282178/), ela acertou se a gordura tinha mudado em 83% dos homens e 56% das mulheres. Por isso as frases dizem "provavelmente", e o app não prevê gordura, só mostra o histórico.
+- **Quando conclui.** Com 4 medidas em pelo menos 20 dias, dentro de 35, e pesagens no mesmo período. Compara as retas da cintura e do peso e só diz que mudou quando a mudança passa de 1,5 vez a margem de erro, com oscilação mínima de 1 cm e 0,4 kg. Com uma medida por semana, isso dá uns 2 cm.
+- **Meta.** O app pergunta antes de usar a gordura nova, e só se todas as medidas dessas semanas ficarem pelo menos 2 pontos longe do perfil, para o mesmo lado, e a meta mudar 50 kcal ou mais. Quem escreveu a própria meta ou já a acertou pela balança não recebe a pergunta: o peso real vale mais que a fita. Se a pessoa recusa, o app espera quatro semanas.
+- **Quem não vê:** menores de 18, gestantes e lactantes.
 
 ## Peso desejado (`peso/PesoDesejado.kt`)
 - **Faixa saudável:** IMC de 18,5 a 24,9, a referência da [OMS](https://www.who.int/data/nutrition/nlis/info/malnutrition-in-women) para adultos.

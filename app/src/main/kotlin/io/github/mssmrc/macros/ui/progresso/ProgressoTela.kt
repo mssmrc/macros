@@ -1,15 +1,14 @@
 package io.github.mssmrc.macros.ui.progresso
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,89 +18,87 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.RoundRect
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.mssmrc.macros.nucleo.alimento.Texto
-import io.github.mssmrc.macros.nucleo.peso.LembretePeso
-import io.github.mssmrc.macros.nucleo.peso.MedidaCorpo
-import io.github.mssmrc.macros.nucleo.peso.ParteCorpo
-import io.github.mssmrc.macros.nucleo.peso.Pesagem
-import io.github.mssmrc.macros.nucleo.peso.PontoTendencia
+import io.github.mssmrc.macros.nucleo.peso.PrevisaoPeso
+import io.github.mssmrc.macros.nucleo.peso.Previsao
 import io.github.mssmrc.macros.ui.Formato
 import io.github.mssmrc.macros.ui.componentes.*
-import io.github.mssmrc.macros.ui.ajustes.LinhaLembretePeso
 import io.github.mssmrc.macros.ui.modelo
-import io.github.mssmrc.macros.ui.perfil.textoRumo
-import io.github.mssmrc.macros.ui.tema.Tema
-import java.time.LocalDate
 import kotlin.math.abs
 
+/** Um grafico, uma frase e duas linhas que abrem o detalhe. Coisa nova entra no detalhe, nao aqui. */
 @Composable
-fun ProgressoTela() {
+fun ProgressoTela(aoAbrirSemana: () -> Unit, aoAbrirMedidas: () -> Unit) {
     val modelo = modelo { dep, _ -> ProgressoModelo(dep) }
     val estado by modelo.estado.collectAsStateWithLifecycle()
-    estado?.let { ProgressoConteudo(it, modelo::pesar, modelo::apagar, modelo::medir, modelo::apagarMedida, modelo::salvarLembrete) }
+    var registrando by rememberSaveable { mutableStateOf(false) }
+    estado?.let { e ->
+        ProgressoConteudo(e, { registrando = true }, aoAbrirSemana, aoAbrirMedidas)
+        if (registrando) Registro(e, modelo) { registrando = false }
+    }
+}
+
+/** A folha de registrar e, a partir dela, a lista de pesagens. */
+@Composable
+internal fun Registro(e: EstadoProgresso, modelo: ProgressoModelo, aoFechar: () -> Unit) {
+    var lista by rememberSaveable { mutableStateOf(false) }
+    if (lista) FolhaPesagens(e.pesagens, modelo::apagar, aoFechar)
+    else FolhaRegistrar(e.sexo, e.pesagens, e.medidas, e.hoje, e.lembrete, { kg, medidas -> modelo.registrar(kg, medidas); aoFechar() }, modelo::salvarLembrete, { lista = true }, aoFechar)
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun ProgressoConteudo(e: EstadoProgresso, aoRegistrar: () -> Unit, aoAbrirSemana: () -> Unit, aoAbrirMedidas: () -> Unit) {
+    var corpo by rememberSaveable { mutableStateOf(false) }
+    Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
+        Cabecalho {
+            BarraTitulo("Progresso") { BotaoCabecalho("Registrar", aoRegistrar, icone = Icones.Mais) }
+            FlowRow(Modifier.padding(top = 6.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Etiqueta("Peso", { corpo = false }, marcada = !corpo, sobreCabecalho = true)
+                Etiqueta("Gordura e massa magra", { corpo = true }, marcada = corpo, sobreCabecalho = true)
+            }
+            if (corpo) PainelCorpo(e) else PainelPeso(e)
+        }
+        Cartao(Modifier.padding(start = MargemTela, end = MargemTela, top = 20.dp)) {
+            Linha("Semana", detalhe = resumoDaSemana(e.semana.saldo, e.metaKcal), aoTocar = aoAbrirSemana, divisor = true) { Icon(Icones.Avancar, null) }
+            Linha("Medidas", detalhe = resumoDasMedidas(e.medidas), aoTocar = aoAbrirMedidas) { Icon(Icones.Avancar, null) }
+        }
+    }
+}
+
+/** Numero grande a esquerda e o complemento a direita, ou embaixo quando nao cabe. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Destaque(numero: String, complemento: String?, junto: Boolean = false) =
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = if (junto) Arrangement.spacedBy(10.dp) else Arrangement.SpaceBetween) {
+    Text(numero, style = MaterialTheme.typography.displayMedium)
+    complemento?.let { Text(it, Modifier.align(Alignment.Bottom).padding(bottom = 4.dp), style = MaterialTheme.typography.labelMedium) }
 }
 
 @Composable
-fun ProgressoConteudo(
-    e: EstadoProgresso, aoPesar: (LocalDate, Double) -> Unit, aoApagar: (LocalDate) -> Unit, aoMedir: (Map<ParteCorpo, Double>) -> Unit,
-    aoApagarMedida: (MedidaCorpo) -> Unit, aoLembrar: (LembretePeso?) -> Unit,
-) {
-    var diasDosMacros by rememberSaveable { mutableStateOf(7) }
-    var folha by rememberSaveable { mutableStateOf<String?>(null) }
-    Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
-        Cabecalho {
-            BarraTitulo("Progresso") { BotaoCabecalho("Pesar hoje", { folha = "pesar" }, icone = Icones.Mais) }
-            val ultimo = e.pontos.lastOrNull() ?: e.pesagens.lastOrNull()?.let { PontoTendencia(it.data, it.kg, it.kg) }
-            Text("Peso médio", Modifier.padding(top = 6.dp))
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(ultimo?.let { Formato.kg(it.tendenciaKg) } ?: "–", style = MaterialTheme.typography.displayMedium)
-                textoRitmo(e)?.let { Text(it, Modifier.padding(start = 12.dp, bottom = 4.dp), style = MaterialTheme.typography.labelMedium) }
-            }
-            e.rumo?.let(::textoRumo)?.let { Text(it, Modifier.padding(top = 4.dp)) }
-            if (e.pontos.size >= 2) GraficoLinha(
-                e.pontos.map { PontoGrafico(it.data, it.pesoKg, it.tendenciaKg) },
-                "Peso médio de ${Formato.kg(e.pontos.first().tendenciaKg)} para ${Formato.kg(e.pontos.last().tendenciaKg)}", Tema.cores.destaque, Color.White,
-            )
-            else Text("Com a segunda pesagem, a curva aparece aqui. Pese-se em jejum.", Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyMedium)
-        }
-        Secao("Meta da semana") { Semana(e) }
-        e.semanaPassada?.let { SecaoSemanaPassada(it, e.agua) }
-        SecaoMacros(e.macros, e.hoje, e.metas, diasDosMacros) { diasDosMacros = it }
-        SecaoMedidas(e.medidas, aoMedir, aoApagarMedida)
-        Secao("Pesagens") {
-            LinhaLembretePeso(e.lembrete, aoLembrar)
-            if (e.pesagens.isNotEmpty()) BotaoTexto("Ver todas as pesagens", { folha = "lista" })
-        }
-        Secao("Ofensiva") {
-            Cartao(cor = Tema.cores.suave) {
-                Linha(
-                    if (e.ofensiva.atual == 0) "Comece hoje" else "${Formato.dias(e.ofensiva.atual)} registrando",
-                    detalhe = when {
-                        !e.ofensiva.registrouHoje && e.ofensiva.atual > 0 -> "Registre algo hoje para continuar."
-                        e.ofensiva.recorde > e.ofensiva.atual -> "Seu recorde é de ${Formato.dias(e.ofensiva.recorde)}."
-                        e.ofensiva.atual > 1 -> "É o seu recorde."
-                        else -> "Um registro por dia já conta."
-                    },
-                ) { androidx.compose.material3.Icon(Icones.Fogo, null) }
-            }
-        }
-    }
-    when (folha) {
-        "pesar" -> FolhaPeso(e.pesagens.lastOrNull()?.kg, { aoPesar(e.hoje, it); folha = null }) { folha = null }
-        "lista" -> FolhaPesagens(e.pesagens, aoApagar) { folha = null }
-    }
+private fun PainelPeso(e: EstadoProgresso) {
+    Destaque(e.pontos.lastOrNull()?.let { Formato.kg(it.tendenciaKg) } ?: "–", textoRitmo(e))
+    val curva = e.previsao as? PrevisaoPeso.Curva
+    val desejado = e.rumo?.desejado
+    val frase = if (desejado != null && e.rumo.previsao == Previsao.Chegou) "Você chegou aos ${Texto.numero(desejado)} kg." else textoCurva(e.previsao, desejado, e.hoje)
+    if (e.pontos.size >= 2 || curva != null) GraficoPeso(
+        e.pontos, curva, desejado, e.hoje,
+        "Peso médio de ${Formato.kg(e.pontos.first().tendenciaKg)} para ${Formato.kg(e.pontos.last().tendenciaKg)}" + (curva?.let { ". Previsão para ${Formato.diaCurto(it.curva.last().data)}: ${Formato.kg(it.curva.last().kg)}" } ?: ""),
+    )
+    Text(frase ?: if (e.pontos.size >= 2) "A linha é a média das suas pesagens." else "Com a segunda pesagem, a curva aparece aqui. Pese-se em jejum.", Modifier.padding(top = 10.dp))
+    curva?.ritmo?.let { Text(textoMotivo(it), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodyMedium) }
+}
+
+@Composable
+private fun PainelCorpo(e: EstadoProgresso) {
+    val pontos = e.composicao.pontos
+    pontos.lastOrNull()?.let { Destaque("${Texto.numero(it.gorduraPct, 0)}%", "de gordura", junto = true) }
+    if (pontos.size >= 2) GraficoComposicao(pontos, "Gordura de ${Formato.kg(pontos.first().gorduraKg)} para ${Formato.kg(pontos.last().gorduraKg)}, massa magra de ${Formato.kg(pontos.first().magraKg)} para ${Formato.kg(pontos.last().magraKg)}")
+    else pontos.lastOrNull()?.let { Text("São cerca de ${Formato.kg(it.gorduraKg)} de gordura e ${Formato.kg(it.magraKg)} de massa magra.", Modifier.padding(top = 8.dp)) }
+    Text(textoComposicao(e.composicao), Modifier.padding(top = 10.dp))
+    if (pontos.isNotEmpty()) Text(textoErroDaFita(e.composicao.partes), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodyMedium)
 }
 
 /** Ritmo da semana ou, para quem se pesa pouco, a diferenca da ultima pesagem para a anterior. */
@@ -110,74 +107,4 @@ private fun textoRitmo(e: EstadoProgresso): String? {
     e.ritmoSemanal?.let { return if (Texto.numero(abs(it), 1) == "0") "estável" else "${sinal(it)} por semana" }
     val (antes, agora) = e.pesagens.takeLast(2).takeIf { it.size == 2 } ?: return null
     return if (Texto.numero(abs(agora.kg - antes.kg), 1) == "0") "igual a ${Formato.diaCurto(antes.data)}" else "${sinal(agora.kg - antes.kg)} desde ${Formato.diaCurto(antes.data)}"
-}
-
-/** Frase curta sobre a semana. Fica separada para poder ser testada. */
-internal fun textoSemana(saldo: Int, sugestao: Int, meta: Int): String = when {
-    saldo == 0 -> "Sua meta é de ${Formato.inteiro(meta)} kcal por dia. O saldo da semana aparece aqui a partir do segundo dia registrado."
-    abs(saldo) < 100 -> "Você está dentro da meta. Siga com ${Formato.inteiro(meta)} kcal por dia."
-    saldo < 0 -> "Você está ${Formato.inteiro(-saldo)} kcal acima. Com ${Formato.inteiro(sugestao)} kcal por dia até domingo, a semana se aproxima da meta."
-    else -> "Você está ${Formato.inteiro(saldo)} kcal abaixo. Pode comer ${Formato.inteiro(sugestao)} kcal por dia até domingo."
-}
-
-@Composable
-private fun Semana(e: EstadoProgresso) {
-    val c = Tema.cores
-    Text(textoSemana(e.semana.saldo, e.semana.sugestaoPorDia, e.metaKcal), Modifier.padding(bottom = 14.dp))
-    val dias = (6L downTo 0).map { e.hoje.minusDays(it) }
-    // Saldo do dia: o que comeu menos os treinos.
-    fun saldo(dia: LocalDate) = ((e.kcalPorDia[dia] ?: 0.0) - (e.treinoPorDia[dia] ?: 0)).coerceAtLeast(0.0)
-    val maximo = maxOf(e.metaKcal * 1.1, dias.maxOf(::saldo) * 1.05)
-    val descricao = dias.joinToString { "${Formato.diaDaSemana(it)} ${Formato.inteiro(saldo(it))}" }
-    Canvas(Modifier.fillMaxWidth().height(150.dp).semantics { contentDescription = "Calorias por dia: $descricao" }) {
-        val vao = 8.dp.toPx()
-        val largura = (size.width - vao * 6) / 7
-        val raio = CornerRadius(8.dp.toPx())
-        dias.forEachIndexed { i, dia ->
-            val kcal = saldo(dia)
-            val altura = (kcal / maximo * size.height).toFloat()
-            if (altura > 0) {
-                val esquerda = i * (largura + vao)
-                val cor = when { dia == e.hoje -> c.textoSuave.copy(alpha = 0.45f); kcal > e.metaKcal * 1.05 -> c.proteina; else -> c.carbo }
-                drawPath(Path().apply { addRoundRect(RoundRect(Rect(esquerda, size.height - altura, esquerda + largura, size.height), topLeft = raio, topRight = raio)) }, cor)
-            }
-        }
-        val y = (size.height * (1 - e.metaKcal / maximo)).toFloat()
-        drawLine(c.texto, Offset(0f, y), Offset(size.width, y), 2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 5.dp.toPx())))
-    }
-    Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        dias.forEach { Text(if (it == e.hoje) "hoje" else Formato.diaDaSemana(it), Modifier.weight(1f), textAlign = TextAlign.Center, maxLines = 1, softWrap = false, style = MaterialTheme.typography.bodyMedium) }
-    }
-    TextoSuave("Linha tracejada: meta de ${Formato.inteiro(e.metaKcal)} kcal por dia. A semana conta de segunda a domingo." +
-        if (e.treinoPorDia.isEmpty()) "" else " As barras já descontam os treinos.", Modifier.padding(top = 8.dp))
-}
-
-@Composable
-internal fun FolhaPeso(ultimo: Double?, aoSalvar: (Double) -> Unit, aoFechar: () -> Unit) {
-    var texto by rememberSaveable { mutableStateOf(ultimo?.let { Texto.numero(it) }.orEmpty()) }
-    val kg = Formato.lerNumero(texto)?.takeIf { it in FAIXA_PESO }
-    fun passo(v: Double) { texto = Texto.numero(((kg ?: ultimo ?: 70.0) + v).coerceIn(FAIXA_PESO)) }
-    Folha("Peso de hoje", aoFechar) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            BotaoIcone(Icones.Menos, "Diminuir 100 gramas", { passo(-0.1) })
-            Campo(texto, { texto = it }, "Peso", Modifier.weight(1f), "kg", true)
-            BotaoIcone(Icones.Mais, "Aumentar 100 gramas", { passo(0.1) })
-        }
-        TextoSuave("Oscilar de um dia para o outro é normal. O app usa a média.")
-        BotaoPrincipal("Salvar", { kg?.let(aoSalvar) }, Modifier.fillMaxWidth(), ativo = kg != null)
-    }
-}
-
-val FAIXA_PESO = 25.0..350.0
-
-@Composable
-private fun FolhaPesagens(pesagens: List<Pesagem>, aoApagar: (LocalDate) -> Unit, aoFechar: () -> Unit) {
-    Folha("Pesagens", aoFechar) {
-        pesagens.asReversed().forEach { p ->
-            Linha(Formato.kg(p.kg), detalhe = Formato.diaCompleto(p.data)) {
-                // Sem nenhum peso nao ha como calcular a meta.
-                if (pesagens.size > 1) BotaoIcone(Icones.Lixeira, "Apagar pesagem de ${Formato.diaCurto(p.data)}", { aoApagar(p.data) })
-            }
-        }
-    }
 }

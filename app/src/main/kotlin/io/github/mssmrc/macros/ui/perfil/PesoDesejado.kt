@@ -21,7 +21,6 @@ import io.github.mssmrc.macros.ui.Formato
 import io.github.mssmrc.macros.ui.componentes.*
 import io.github.mssmrc.macros.ui.progresso.FolhaPeso
 import java.time.LocalDate
-import kotlin.math.abs
 import kotlin.math.roundToInt
 
 private fun kg(v: Double) = "${Texto.numero(v)} kg"
@@ -38,16 +37,6 @@ internal fun textoPrevisao(p: Previsao, desejadoKg: Double): String = when (p) {
         "Depois, para manter, seriam cerca de ${Formato.inteiro(p.manutencaoKcal)} kcal por dia."
     Previsao.Chegou -> "Você chegou ao peso desejado."
     Previsao.NaoChega -> "Com a meta de calorias atual, seu peso para antes de chegar a ${kg(desejadoKg)}. Mude a meta ou o peso desejado."
-}
-
-/** Uma linha, para o Progresso. Nulo sem peso desejado. */
-internal fun textoRumo(r: RumoPeso): String? {
-    val desejado = r.desejado ?: return null
-    return when (val p = r.previsao) {
-        Previsao.Chegou -> "Você chegou aos ${kg(desejado)}."
-        is Previsao.Chega -> "Faltam ${kg(abs(r.atual - desejado))} para ${kg(desejado)}. Previsão: ${Formato.mesEAno(p.data)}."
-        else -> "Faltam ${kg(abs(r.atual - desejado))} para ${kg(desejado)}."
-    }
 }
 
 /** Nulo se o texto nao for um peso permitido. */

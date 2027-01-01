@@ -16,6 +16,7 @@ import io.github.mssmrc.macros.nucleo.diario.Refeicao
 import io.github.mssmrc.macros.nucleo.diario.RegrasRefeicao
 import io.github.mssmrc.macros.nucleo.perfil.Metas
 import io.github.mssmrc.macros.nucleo.perfil.SugestaoMeta
+import io.github.mssmrc.macros.nucleo.peso.SugestaoGordura
 import io.github.mssmrc.macros.nucleo.relatorio.ResumoSemana
 import io.github.mssmrc.macros.nucleo.treino.TipoTreino
 import io.github.mssmrc.macros.nucleo.treino.TreinoContado
@@ -92,6 +93,8 @@ class HojeModelo(private val dep: Dependencias) : ViewModel() {
     val chegada = dep.perfil.chegada.comoEstado(this, null)
     /** Espera a resposta sobre manter o peso: duas metas novas ao mesmo tempo confundem. */
     val sugestao = combine(dep.correcao.situacao, dep.perfil.chegada) { s, chegada -> s?.sugestao.takeIf { chegada == null } }.comoEstado(this, null)
+    /** So depois das outras perguntas sobre a meta. */
+    val gordura = combine(dep.corpo.sugestao, dep.correcao.situacao, dep.perfil.chegada) { g, s, chegada -> g.takeIf { s?.sugestao == null && chegada == null } }.comoEstado(this, null)
     val resumo = dep.semana.novo.comoEstado(this, null)
 
     fun dispensarVersao(versao: String) { viewModelScope.launch { dep.versoes.dispensar(versao) } }
@@ -100,6 +103,9 @@ class HojeModelo(private val dep: Dependencias) : ViewModel() {
     fun fecharResumo(r: ResumoSemana) { viewModelScope.launch { dep.semana.marcarVisto(r) } }
     fun aceitarMeta(s: SugestaoMeta) { viewModelScope.launch { dep.correcao.aceitar(s) } }
     fun adiarMeta() { viewModelScope.launch { dep.correcao.adiar() } }
+
+    fun aceitarGordura(s: SugestaoGordura) { viewModelScope.launch { dep.corpo.aceitar(s) } }
+    fun adiarGordura() { viewModelScope.launch { dep.corpo.adiar() } }
 
     fun irPara(dia: LocalDate) {
         val hoje = estado.value?.hoje ?: return

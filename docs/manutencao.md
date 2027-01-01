@@ -67,6 +67,9 @@ O conteúdo sai de `nucleo/.../relatorio/Relatorio.kt`. A planilha também é mo
 - **Ritmo:** os números estão no enum `Ritmo` (`nucleo/.../perfil/Perfil.kt`). Meta e prazo mudam juntos, porque a previsão refaz a conta da meta.
 - **Parte do corpo nova:** uma linha em `ParteCorpo` (núcleo). A tela, o banco e o backup já a aceitam. Não mude os nomes existentes do enum: eles estão gravados.
 - **Aviso novo:** um `ID_` negativo e um bloco em `Agendador.reagendar`, e o texto em `LembreteReceptor`. Se o toque abrir uma tela, trate o número em `ui/Navegacao.kt`.
+- **Tela Progresso:** tem um gráfico, uma frase e duas linhas. Coisa nova entra em `SemanaTela`, em `MedidasTela` ou em uma linha a mais, não na tela principal. As frases estão em `ui/progresso/Textos.kt`, testadas no `TextosTest`.
+- **Previsão do peso:** a conta é o `Previsor` (`nucleo/.../peso/PrevisaoPeso.kt`), e o desenho, `GraficoPeso` (`ui/progresso/GraficosDoCorpo.kt`).
+- **Gordura e massa magra:** `ComposicaoCorpo` no núcleo. `CorpoRepositorio` junta os dados e guarda a resposta da pessoa.
 - **Resumo da semana:** a conta está em `nucleo/.../relatorio/ResumoSemana.kt`; cartão, aviso e Progresso usam o mesmo texto (`textoResumo`).
 
 ### Atualizar bibliotecas

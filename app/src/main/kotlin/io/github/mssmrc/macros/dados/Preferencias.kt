@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.Json
 import java.time.Instant
+import java.time.LocalDate
 import java.util.UUID
 
 val Context.armazemPreferencias by preferencesDataStore("preferencias")
@@ -66,6 +67,10 @@ class Preferencias(private val armazem: DataStore<Preferences>, private val chav
 
     suspend fun salvarAvisoResumo(ligado: Boolean) = gravar { it[RESUMO_AVISO] = if (ligado) LIGADO else "nao" }
     suspend fun salvarResumoVisto(inicio: String) = gravar { it[RESUMO_VISTO] = inicio }
+    /** Dia em que a pessoa preferiu manter a gordura do perfil. */
+    val gorduraAdiada: Flow<LocalDate?> = armazem.data.map { p -> p[GORDURA_ADIADA]?.let(LocalDate::parse) }.distinctUntilChanged()
+
+    suspend fun salvarGorduraAdiada(dia: LocalDate) = gravar { it[GORDURA_ADIADA] = dia.toString() }
     suspend fun salvarChegadaAdiada(peso: String) = gravar { it[CHEGADA_ADIADA] = peso }
 
     val ultimoBackup: Flow<String?> = armazem.data.map { it[ULTIMO_BACKUP] }.distinctUntilChanged()
@@ -179,6 +184,7 @@ class Preferencias(private val armazem: DataStore<Preferences>, private val chav
         const val LIGADO = "sim"
         val RESUMO_AVISO = stringPreferencesKey("resumoAviso")
         val RESUMO_VISTO = stringPreferencesKey("resumoVisto")
+        val GORDURA_ADIADA = stringPreferencesKey("gorduraAdiada")
         val CHEGADA_ADIADA = stringPreferencesKey("chegadaAdiada")
         val DRIVE_LIGADO = booleanPreferencesKey("driveLigado")
         val DRIVE_EMAIL = stringPreferencesKey("driveEmail")

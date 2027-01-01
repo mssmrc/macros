@@ -90,9 +90,9 @@ fun BarraTitulo(titulo: String, aoVoltar: (() -> Unit)? = null, acoes: @Composab
 
 /** Tela interna com titulo, botao de voltar e conteudo rolavel. */
 @Composable
-fun TelaInterna(titulo: String, aoVoltar: () -> Unit, conteudo: @Composable ColumnScope.() -> Unit) {
+fun TelaInterna(titulo: String, aoVoltar: () -> Unit, acoes: @Composable RowScope.() -> Unit = {}, conteudo: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.verticalScroll(rememberScrollState()).imePadding().navigationBarsPadding().padding(bottom = 24.dp)) {
-        Cabecalho { BarraTitulo(titulo, aoVoltar) }
+        Cabecalho { BarraTitulo(titulo, aoVoltar, acoes) }
         conteudo()
     }
 }

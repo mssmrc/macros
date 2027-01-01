@@ -34,7 +34,7 @@ class LembreteReceptor : BroadcastReceiver() {
         val id = intent.getLongExtra(Agendador.EXTRA_ID, 0)
         val nome = intent.getStringExtra(Agendador.EXTRA_NOME).orEmpty()
         if (id == Agendador.ID_PESO) {
-            notificar(contexto, id, "Hora de se pesar", "Em jejum, de preferência. Aproveite para tirar as medidas.", id)
+            notificar(contexto, id, "Hora de se pesar", "Em jejum, de preferência. Se tiver uma fita, meça também a cintura e o pescoço.", id)
         } else if (id == Agendador.ID_RESUMO) {
             // Com poucos dias registrados nao ha media que preste: nao avisa.
             app.dependencias.semana.semanaPassada.first()?.let { notificar(contexto, id, "Resumo da sua semana", textoResumo(it), id) }

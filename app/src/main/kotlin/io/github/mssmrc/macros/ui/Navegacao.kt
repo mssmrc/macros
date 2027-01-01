@@ -50,7 +50,9 @@ import io.github.mssmrc.macros.ui.inicio.InicioTela
 import io.github.mssmrc.macros.lembretes.Agendador
 import io.github.mssmrc.macros.ui.perfil.Ajuste
 import io.github.mssmrc.macros.ui.perfil.PerfilTela
+import io.github.mssmrc.macros.ui.progresso.MedidasTela
 import io.github.mssmrc.macros.ui.progresso.ProgressoTela
+import io.github.mssmrc.macros.ui.progresso.SemanaTela
 import io.github.mssmrc.macros.ui.registrar.RegistrarTela
 import io.github.mssmrc.macros.ui.tema.Tema
 import io.github.mssmrc.macros.ui.treinos.TreinosTela
@@ -61,6 +63,8 @@ import kotlinx.serialization.Serializable
 // Rotas. Tela nova: crie a rota, inclua um composable<> em Navegacao e, se for aba, em ABAS.
 @Serializable object RotaHoje
 @Serializable object RotaProgresso
+@Serializable object RotaSemana
+@Serializable object RotaMedidas
 @Serializable object RotaAlimentos
 @Serializable object RotaPerfil
 @Serializable data class RotaRegistrar(val dia: String, val refeicaoId: Long, val editar: Boolean = false)
@@ -105,7 +109,8 @@ fun Navegacao(refeicaoDaHora: () -> Long, registrarRefeicao: Long?, aoAtenderLem
     LaunchedEffect(registrarRefeicao) {
         when (registrarRefeicao) {
             null -> return@LaunchedEffect
-            Agendador.ID_PESO, Agendador.ID_RESUMO -> nav.irParaAba(RotaProgresso)
+            Agendador.ID_PESO -> nav.irParaAba(RotaProgresso)
+            Agendador.ID_RESUMO -> nav.abrirSemana()
             Agendador.ID_AGUA -> nav.irParaAba(RotaHoje)
             else -> registrar(LocalDate.now(), registrarRefeicao)
         }
@@ -114,8 +119,10 @@ fun Navegacao(refeicaoDaHora: () -> Long, registrarRefeicao: Long?, aoAtenderLem
 
     Column(Modifier.fillMaxSize().background(Tema.cores.fundo)) {
         NavHost(nav, RotaHoje, Modifier.weight(1f)) {
-            composable<RotaHoje> { HojeTela({ dia, id, editar -> registrar(dia, id, editar) }, { nav.navigate(RotaAjuste(Ajuste.REFEICOES)) }, { nav.irParaAba(RotaProgresso) }, { nav.navigate(RotaAjuste(Ajuste.TREINOS)) }) }
-            composable<RotaProgresso> { ProgressoTela() }
+            composable<RotaHoje> { HojeTela({ dia, id, editar -> registrar(dia, id, editar) }, { nav.navigate(RotaAjuste(Ajuste.REFEICOES)) }, { nav.abrirSemana() }, { nav.navigate(RotaAjuste(Ajuste.TREINOS)) }) }
+            composable<RotaProgresso> { ProgressoTela({ nav.navigate(RotaSemana) { launchSingleTop = true } }) { nav.navigate(RotaMedidas) { launchSingleTop = true } } }
+            composable<RotaSemana> { SemanaTela { nav.popBackStack() } }
+            composable<RotaMedidas> { MedidasTela { nav.popBackStack() } }
             composable<RotaAlimentos> { AlimentosTela({ nav.navigate(RotaReceita(it)) { launchSingleTop = true } }) { abrirIA() } }
             composable<RotaPerfil> { PerfilTela { nav.navigate(RotaAjustes) } }
             composable<RotaAjustes> { AjustesTela({ nav.navigate(RotaAjuste(it)) }) { nav.popBackStack() } }
@@ -141,6 +148,12 @@ private fun NavHostController.irParaAba(rota: Any) = navigate(rota) {
     popUpTo<RotaHoje> { saveState = true }
     launchSingleTop = true
     restoreState = true
+}
+
+/** Passa pelo Progresso, para o Voltar cair nele. */
+private fun NavHostController.abrirSemana() {
+    irParaAba(RotaProgresso)
+    navigate(RotaSemana) { launchSingleTop = true }
 }
 
 @Composable

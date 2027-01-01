@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
@@ -23,9 +24,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.mssmrc.macros.nucleo.diario.Ideia
+import io.github.mssmrc.macros.nucleo.diario.Ofensiva
 import io.github.mssmrc.macros.ui.Formato
 import io.github.mssmrc.macros.ui.agua.SecaoAgua
 import io.github.mssmrc.macros.ui.componentes.*
@@ -38,23 +41,25 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 @Composable
-fun HojeTela(aoRegistrar: (LocalDate, Long, editar: Boolean) -> Unit, aoEditarRefeicoes: () -> Unit, aoVerProgresso: () -> Unit, aoConectarRelogio: () -> Unit) {
+fun HojeTela(aoRegistrar: (LocalDate, Long, editar: Boolean) -> Unit, aoEditarRefeicoes: () -> Unit, aoVerSemana: () -> Unit, aoConectarRelogio: () -> Unit) {
     val modelo = modelo { dep, _ -> HojeModelo(dep) }
     val estado by modelo.estado.collectAsStateWithLifecycle()
     val versaoNova by modelo.versaoNova.collectAsStateWithLifecycle()
     val sugestao by modelo.sugestao.collectAsStateWithLifecycle()
     val chegada by modelo.chegada.collectAsStateWithLifecycle()
+    val gordura by modelo.gordura.collectAsStateWithLifecycle()
     val resumo by modelo.resumo.collectAsStateWithLifecycle()
     val agua by modelo.agua.collectAsStateWithLifecycle()
     estado?.let {
         HojeConteudo(
-            it, modelo::irPara, aoRegistrar, modelo::registrarIdeia, aoEditarRefeicoes, aoVerProgresso,
+            it, modelo::irPara, aoRegistrar, modelo::registrarIdeia, aoEditarRefeicoes,
             avisos = {
                 val espaco = Modifier.padding(start = MargemTela, end = MargemTela, top = 20.dp)
                 versaoNova?.let { v -> AvisoVersao(v, { modelo.dispensarVersao(v) }, espaco) }
                 chegada?.let { c -> AvisoChegada(c, modelo::manterPeso, { modelo.adiarManter(c) }, espaco) }
-                resumo?.let { r -> CartaoAviso("Resumo da sua semana", textoResumo(r), "Ver no Progresso", { modelo.fecharResumo(r); aoVerProgresso() }, { modelo.fecharResumo(r) }, espaco, "Fechar") }
+                resumo?.let { r -> CartaoAviso("Resumo da sua semana", textoResumo(r), "Ver a semana", { modelo.fecharResumo(r); aoVerSemana() }, { modelo.fecharResumo(r) }, espaco, "Fechar") }
                 sugestao?.let { s -> AvisoCorrecao(s, { modelo.aceitarMeta(s) }, modelo::adiarMeta, espaco) }
+                gordura?.let { g -> AvisoGordura(g, { modelo.aceitarGordura(g) }, modelo::adiarGordura, espaco) }
             },
             agua = { agua?.let { a -> SecaoAgua(a, modelo::beber, modelo::apagarCopo, modelo::ajustarAgua) } },
             treinos = { SecaoTreinos(it.treinos, it.relogioConectado, modelo::registrarTreino, modelo::contarTreino, modelo::apagarTreino, aoConectarRelogio) },
@@ -69,7 +74,6 @@ fun HojeConteudo(
     aoRegistrar: (LocalDate, Long, Boolean) -> Unit,
     aoRegistrarIdeia: (Ideia, Long) -> Unit,
     aoEditarRefeicoes: () -> Unit,
-    aoVerProgresso: () -> Unit,
     avisos: @Composable () -> Unit,
     agua: @Composable () -> Unit,
     treinos: @Composable () -> Unit,
@@ -83,9 +87,7 @@ fun HojeConteudo(
                     if (e.dia == e.hoje) Formato.diaCompleto(e.dia) else Formato.relativo(e.dia, e.hoje).replaceFirstChar { it.uppercase() },
                     Modifier.weight(1f).offset(x = (-8).dp), style = MaterialTheme.typography.titleLarge,
                 )
-                if (e.dia == e.hoje) {
-                    BotaoCabecalho("${e.ofensiva.atual}", aoVerProgresso, icone = Icones.Fogo, descricao = "Ver ofensiva e progresso", leitura = "Ofensiva de ${Formato.dias(e.ofensiva.atual)}")
-                } else {
+                if (e.dia != e.hoje) {
                     BotaoCabecalho("Hoje", { aoMudarDia(e.hoje) })
                     BotaoIcone(Icones.Avancar, "Próximo dia", { aoMudarDia(e.dia.plusDays(1)) })
                 }
@@ -100,7 +102,7 @@ fun HojeConteudo(
                 Text("Inclui ${Formato.inteiro(e.consumido.alcool * 7)} kcal de álcool", Modifier.padding(top = 10.dp), style = MaterialTheme.typography.bodyMedium)
             }
         }
-        if (e.dia == e.hoje) avisos()
+        if (e.dia == e.hoje) { LinhaOfensiva(e.ofensiva); avisos() }
         Secao("Refeições") {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 e.refeicoes.forEach { r -> CartaoRefeicao(r) { editar -> aoRegistrar(e.dia, r.refeicao.id, editar) } }
@@ -128,6 +130,24 @@ fun HojeConteudo(
             }
         }
     }
+}
+
+/** Quantos dias seguidos com registro, em uma linha discreta. */
+@Composable
+private fun LinhaOfensiva(o: Ofensiva) = Row(
+    Modifier.fillMaxWidth().padding(start = MargemTela, end = MargemTela, top = 14.dp).semantics(mergeDescendants = true) {},
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
+) {
+    Icon(Icones.Fogo, null, Modifier.size(20.dp), tint = Tema.cores.botao)
+    TextoSuave(textoOfensiva(o))
+}
+
+internal fun textoOfensiva(o: Ofensiva): String = when {
+    o.atual == 0 -> "Registre algo hoje para começar uma sequência."
+    !o.registrouHoje -> "${Formato.dias(o.atual)} registrando. Registre algo hoje para continuar."
+    o.recorde > o.atual -> "${Formato.dias(o.atual)} registrando. Seu recorde é de ${Formato.dias(o.recorde)}."
+    o.atual > 1 -> "${Formato.dias(o.atual)} registrando. É o seu recorde."
+    else -> "1 dia registrando."
 }
 
 private fun detalheIdeia(i: Ideia): String {

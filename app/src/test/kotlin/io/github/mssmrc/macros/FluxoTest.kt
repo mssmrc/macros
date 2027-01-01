@@ -12,6 +12,7 @@ import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -104,10 +105,33 @@ open class FluxoTest {
         }
         esperar("Você chegou aos 62 kg"); esperar("Ideias para o que ainda cabe"); foto("26-chegada")
         app.onNodeWithText("Outra quantidade").performScrollTo(); foto("27-ideias")
-        tocar("Progresso"); esperar("Semana passada"); foto("28a-topo"); app.onNodeWithText("Macros").performScrollTo(); foto("28-semana")
-        app.onNodeWithText("Tirar medidas").performScrollTo(); foto("28b-medidas"); rolarETocar("Cintura"); esperar("a menos desde"); foto("29-cintura")
-        rolarETocar("Fechar"); app.waitUntilDoesNotExist(hasText("Fechar"), 5_000)
+        tocar("Progresso"); rolarETocar("Semana"); esperar("Semana passada"); foto("28a-topo"); app.onNodeWithText("Macros").performScrollTo(); foto("28-semana")
+        app.onNodeWithContentDescription("Voltar").performScrollTo().performClick(); esperar("Você chegou aos 62 kg"); foto("28c-progresso")
+        rolarETocar("Medidas"); esperar("Últimas medidas"); foto("28b-medidas"); rolarETocar("Cintura"); esperar("a menos desde"); foto("29-cintura")
+        rolarETocar("Fechar"); app.waitUntilDoesNotExist(hasText("Fechar"), 5_000); app.onNodeWithContentDescription("Voltar").performClick()
         tocar("Hoje"); rolarETocar("Passar a manter"); app.waitUntilDoesNotExist(hasText("Você chegou aos 62 kg"), 5_000)
+    }
+
+    /** Dois meses perdendo peso, com a fita toda semana: a previsao usa o ritmo real e a gordura nova e oferecida. */
+    @Test fun `previsao no ritmo real e composicao do corpo`() {
+        val dep = (app.activity.application as MacrosApp).dependencias
+        val hoje = LocalDate.now()
+        runBlocking {
+            dep.perfil.salvar(Perfil(Sexo.MASCULINO, LocalDate.of(1990, 5, 1), 178.0, 27.0, objetivo = Objetivo.PERDER, pesoDesejadoKg = 78.0))
+            val balanca = listOf(0.0, 0.4, -0.3, 0.2, -0.2, 0.3, 0.0, -0.3, 0.1)
+            for (i in 0..8) {
+                val dia = hoje.minusDays(7L * (8 - i))
+                dep.perfil.pesar(dia, 89.0 - i * 0.55 + balanca[i])
+                dep.perfil.medir(dia, mapOf(ParteCorpo.CINTURA to 97.0 - i, ParteCorpo.PESCOCO to 39.0))
+            }
+            val comida = Alimento("meu:1", "Comida", Alimento.GRUPO_USUARIO, Nutrientes(1550.0, 140.0, 130.0, 50.0), medidas = listOf(Medida("dia", 100.0)))
+            for (i in 1L..25L) dep.diario.adicionar(hoje.minusDays(i), 1, listOf(ItemComida.de(comida, Porcao(1.0, comida.medidas.first()))))
+        }
+        esperar("25 dias registrando"); esperar("Atualizar sua gordura corporal?"); app.onNode(hasText("Atualizar sua", substring = true)).performScrollTo(); foto("30-gordura")
+        app.onAllNodesWithText("Progresso").onFirst().performClick(); esperar("No seu ritmo"); foto("31-previsao")
+        tocar("Gordura e massa magra"); esperar("de cintura"); foto("32-composicao")
+        tocar("Hoje"); app.onNode(hasText("Usar ", substring = true)).performScrollTo().performClick()
+        app.waitUntilDoesNotExist(hasText("Atualizar sua gordura corporal?"), 5_000)
     }
 
     /** As preferencias vivem no processo inteiro; sem limpar, o tema de um teste vaza para o proximo. */
@@ -134,7 +158,7 @@ open class FluxoTest {
         tocar("Almoço"); tocar("Salvar"); app.waitUntilDoesNotExist(hasText("Registrar comida"), 5_000)
 
         // Texto exato: "338 kcal" tambem aparece no prato favorito, antes de o almoco atualizar.
-        app.waitUntilAtLeastOneExists(hasText("338 kcal"), 15_000); tocar("Almoço"); foto("11-hoje"); esperar("2 unidades, 100 g")
+        app.waitUntilAtLeastOneExists(hasText("338 kcal"), 15_000); rolarETocar("Almoço"); foto("11-hoje"); esperar("2 unidades, 100 g")
         rolarETocar("Ideias para o que ainda cabe"); foto("12-hoje-fim")
 
         rolarETocar("Bebi um copo de 250 ml"); esperar("meta de 2 litros"); esperar("250 ml")
@@ -145,14 +169,15 @@ open class FluxoTest {
         esperar("= saldo de"); rolarETocar("Corrida"); esperar("Descontar do dia"); foto("12c-treino-aberto")
         rolarETocar("Fechar"); app.waitUntilDoesNotExist(hasText("Descontar do dia"), 5_000)
 
-        tocar("Progresso"); esperar("Meta da semana"); esperar("para 75 kg. Previsão"); foto("13-progresso")
-        tocar("Pesar hoje"); foto("14-pesar"); tocar("Salvar")
-        rolarETocar("Tirar medidas"); digitar("Cintura", "88,5"); digitar("Braço", "33"); foto("14c-medir"); rolarETocar("Salvar"); esperar("88,5 cm")
-        rolarETocar("Cintura"); esperar("aparece a curva"); foto("14d-historico"); rolarETocar("Fechar")
-        app.waitUntilDoesNotExist(hasText("aparece a curva", substring = true), 5_000)
-        rolarETocar("Lembrete de pesagem"); esperar("Próximo aviso"); foto("14e-lembrete"); tocar("Quinzenal"); foto("14f-quinzenal"); rolarETocar("Salvar")
-        esperar("A cada duas semanas"); app.onNodeWithText("Tirar medidas").performScrollTo(); foto("14g-medidas")
-        app.onNodeWithText("Macros").performScrollTo(); foto("14b-macros")
+        tocar("Progresso"); esperar("Seguindo a meta"); foto("13-progresso")
+        tocar("Registrar"); esperar("Registrar hoje"); foto("14-registrar")
+        rolarETocar("Lembrete de peso e medidas"); esperar("Próximo aviso"); foto("14e-lembrete"); tocar("Quinzenal"); foto("14f-quinzenal"); app.onAllNodesWithText("Salvar").onLast().performScrollTo().performClick()
+        esperar("A cada duas semanas"); digitar("Cintura", "88,5"); digitar("Pescoço", "38"); rolarETocar("Medir outras partes"); digitar("Braço", "33"); foto("14c-medir"); rolarETocar("Salvar")
+        app.waitUntilDoesNotExist(hasText("Registrar hoje"), 5_000); esperar("Cintura: 88,5 cm")
+        tocar("Gordura e massa magra"); esperar("de gordura e"); foto("14h-composicao")
+        rolarETocar("Medidas"); esperar("Últimas medidas"); foto("14g-medidas"); rolarETocar("Cintura"); esperar("aparece a curva"); foto("14d-historico"); rolarETocar("Fechar")
+        app.waitUntilDoesNotExist(hasText("aparece a curva", substring = true), 5_000); app.onNodeWithContentDescription("Voltar").performClick()
+        rolarETocar("Semana"); esperar("Meta da semana"); foto("14a-semana"); app.onNodeWithText("Macros").performScrollTo(); foto("14b-macros"); app.onNodeWithContentDescription("Voltar").performScrollTo().performClick()
         tocar("Alimentos"); esperar("Ovo com arroz"); foto("15-alimentos")
         rolarETocar("Cadastrar alimento"); digitar("Nome", "Granola da feira"); digitar("Calorias", "420"); digitar("Proteína", "10"); foto("16-novo-alimento")
         rolarETocar("Salvar"); esperar("Granola da feira")

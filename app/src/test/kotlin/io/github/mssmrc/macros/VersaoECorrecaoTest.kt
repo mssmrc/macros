@@ -16,6 +16,7 @@ import io.github.mssmrc.macros.nucleo.diario.ItemComida
 import io.github.mssmrc.macros.nucleo.perfil.Atividade
 import io.github.mssmrc.macros.nucleo.perfil.Perfil
 import io.github.mssmrc.macros.nucleo.perfil.Sexo
+import io.github.mssmrc.macros.nucleo.peso.ParteCorpo
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
@@ -103,5 +104,27 @@ class VersaoECorrecaoTest {
         dep.correcao.adiar()
         assertNull(dep.correcao.situacao.first()!!.sugestao)
         assertEquals(antes, dep.perfil.metas.first()!!.metas.kcal)
+    }
+
+    @Test fun `gordura da fita so entra no perfil se a pessoa aceitar`() = runBlocking {
+        val dep = Dependencias(contexto, banco, prefs, flowOf(hoje))
+        dep.perfil.salvar(Perfil(Sexo.MASCULINO, LocalDate.of(1990, 5, 1), 178.0, 27.0))
+        for (i in 0L..4L) {
+            dep.perfil.pesar(hoje.minusDays(7 * i), 85.0)
+            dep.perfil.medir(hoje.minusDays(7 * i), mapOf(ParteCorpo.CINTURA to 88.0, ParteCorpo.PESCOCO to 38.0))
+        }
+        assertEquals(5, dep.corpo.composicao.first()!!.pontos.size)
+        val s = dep.corpo.sugestao.first()!!
+        assertEquals(27.0, dep.perfil.perfil.first()!!.gorduraPct!!, 0.0)
+        dep.corpo.adiar()
+        assertNull(dep.corpo.sugestao.first())
+        // Quatro semanas depois a pergunta pode voltar, mas as medidas ja estao velhas.
+        assertNull(Dependencias(contexto, banco, prefs, flowOf(hoje.plusDays(28))).corpo.sugestao.first())
+        prefs.salvarGorduraAdiada(hoje.minusDays(28))
+        assertEquals(s, dep.corpo.sugestao.first())
+        dep.corpo.aceitar(s)
+        assertEquals(19.0, dep.perfil.perfil.first()!!.gorduraPct!!, 0.0)
+        assertEquals(s.metaNova, dep.perfil.metas.first()!!.metas.kcal)
+        assertNull(dep.corpo.sugestao.first())
     }
 }

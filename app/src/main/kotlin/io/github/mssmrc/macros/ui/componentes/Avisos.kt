@@ -19,6 +19,7 @@ import io.github.mssmrc.macros.dados.Chegada
 import io.github.mssmrc.macros.dados.versao.Versoes
 import io.github.mssmrc.macros.nucleo.alimento.Texto
 import io.github.mssmrc.macros.nucleo.perfil.SugestaoMeta
+import io.github.mssmrc.macros.nucleo.peso.SugestaoGordura
 import io.github.mssmrc.macros.ui.Formato
 import io.github.mssmrc.macros.ui.tema.Tema
 
@@ -53,6 +54,17 @@ fun AvisoChegada(c: Chegada, aoManter: () -> Unit, aoDispensar: () -> Unit, modi
     "Você chegou aos ${Texto.numero(c.pesoKg)} kg", "Para ficar nesse peso, sua meta passa a ser de ${Formato.inteiro(c.kcalManter)} kcal por dia.",
     "Passar a manter", aoManter, aoDispensar, modifier,
 )
+
+@Composable
+fun AvisoGordura(s: SugestaoGordura, aoAceitar: () -> Unit, aoDispensar: () -> Unit, modifier: Modifier = Modifier) {
+    val nova = "${Texto.numero(s.nova)}%"
+    CartaoAviso(
+        "Atualizar sua gordura corporal?",
+        "Há quatro semanas, a fita indica cerca de $nova de gordura. " + (s.antes?.let { "No seu perfil está ${Texto.numero(it)}%. " } ?: "") +
+            "Com a mudança, a meta vai de ${Formato.inteiro(s.metaAtual)} para ${Formato.inteiro(s.metaNova)} kcal por dia.",
+        "Usar $nova", aoAceitar, aoDispensar, modifier,
+    )
+}
 
 @Composable
 fun AvisoCorrecao(s: SugestaoMeta, aoAceitar: () -> Unit, aoDispensar: () -> Unit, modifier: Modifier = Modifier) {

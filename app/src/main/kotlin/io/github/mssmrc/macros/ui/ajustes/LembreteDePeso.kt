@@ -40,14 +40,14 @@ internal fun textoLembrete(l: LembretePeso?): String {
 fun LinhaLembretePeso(atual: LembretePeso?, aoSalvar: (LembretePeso?) -> Unit) {
     var aberta by rememberSaveable { mutableStateOf(false) }
     val pedirPermissao = pedidoDeNotificacao()
-    Cartao { Linha("Lembrete de pesagem", detalhe = textoLembrete(atual), aoTocar = { aberta = true }) { androidx.compose.material3.Icon(Icones.Lapis, null) } }
+    Cartao { Linha("Lembrete de peso e medidas", detalhe = textoLembrete(atual), aoTocar = { aberta = true }) { androidx.compose.material3.Icon(Icones.Lapis, null) } }
     if (aberta) FolhaLembrete(atual, { if (it != null) pedirPermissao(); aoSalvar(it); aberta = false }) { aberta = false }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun FolhaLembrete(atual: LembretePeso?, aoSalvar: (LembretePeso?) -> Unit, aoFechar: () -> Unit) {
-    val inicial = atual ?: LembretePeso(Frequencia.MENSAL)
+    val inicial = atual ?: LembretePeso()
     var frequencia by rememberSaveable { mutableStateOf(inicial.frequencia) }
     var diaSemana by rememberSaveable { mutableIntStateOf(inicial.diaSemana) }
     var diaMes by rememberSaveable { mutableStateOf("${inicial.diaMes}") }
@@ -57,7 +57,7 @@ private fun FolhaLembrete(atual: LembretePeso?, aoSalvar: (LembretePeso?) -> Uni
     val inicio = if (atual != null && atual.frequencia == frequencia && atual.diaSemana == diaSemana) atual.inicio else LocalDate.now()
     val novo = LembretePeso(frequencia, diaSemana, dia ?: inicial.diaMes, "%02d:%02d".format(horario.hour, horario.minute), inicio)
 
-    Folha("Lembrete de pesagem", aoFechar) {
+    Folha("Lembrete de peso e medidas", aoFechar) {
         Segmentado(listOf(Frequencia.SEMANAL to "Semanal", Frequencia.QUINZENAL to "Quinzenal", Frequencia.MENSAL to "Mensal"), frequencia, { frequencia = it })
         if (frequencia == Frequencia.MENSAL) Campo(
             diaMes, { diaMes = it.filter(Char::isDigit).take(2) }, "Dia do mês", numerico = true, erro = "De 1 a 31.".takeIf { diaMes.isNotEmpty() && dia == null },
@@ -66,7 +66,7 @@ private fun FolhaLembrete(atual: LembretePeso?, aoSalvar: (LembretePeso?) -> Uni
         }
         TimeInput(horario, Modifier.align(Alignment.CenterHorizontally))
         if (frequencia != Frequencia.MENSAL || dia != null) Text("Próximo aviso: ${Formato.diaCompleto(novo.proximo(ZonedDateTime.now()).toLocalDate()).replaceFirstChar(Char::lowercase)}, às ${novo.horario}.")
-        if (frequencia != Frequencia.SEMANAL) TextoSuave("Para o app também conferir se a sua meta de calorias está certa, ele precisa de uma pesagem por semana.")
+        if (frequencia != Frequencia.SEMANAL) TextoSuave("Para prever seu peso pelo ritmo real e conferir se a sua meta está certa, o app precisa de uma pesagem por semana.")
         BotaoPrincipal("Salvar", { aoSalvar(novo) }, Modifier.fillMaxWidth(), ativo = frequencia != Frequencia.MENSAL || dia != null)
         if (atual != null) BotaoTexto("Desligar lembrete", { aoSalvar(null) }, Modifier.align(Alignment.CenterHorizontally))
     }

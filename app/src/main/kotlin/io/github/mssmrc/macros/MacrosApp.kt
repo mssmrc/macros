@@ -6,6 +6,7 @@ import io.github.mssmrc.macros.dados.AguaRepositorio
 import io.github.mssmrc.macros.dados.AlimentoRepositorio
 import io.github.mssmrc.macros.dados.BackupRepositorio
 import io.github.mssmrc.macros.dados.BancoDados
+import io.github.mssmrc.macros.dados.CorpoRepositorio
 import io.github.mssmrc.macros.dados.CorrecaoRepositorio
 import io.github.mssmrc.macros.dados.DiarioRepositorio
 import io.github.mssmrc.macros.dados.PerfilRepositorio
@@ -63,6 +64,7 @@ class Dependencias(
     val perfil = PerfilRepositorio(banco, preferencias, hoje)
     val treinos = TreinoRepositorio(banco, perfil, preferencias, fonteTreinos) { ligado -> LeituraTreinos.agendar(contexto, ligado) }
     val correcao = CorrecaoRepositorio(perfil, diario, treinos, hoje)
+    val corpo = CorpoRepositorio(perfil, diario, treinos, preferencias, hoje)
     val versoes = Versoes(preferencias)
     val agua = AguaRepositorio(banco, preferencias)
     /** O que os widgets mostram. */
