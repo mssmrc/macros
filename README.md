@@ -4,13 +4,13 @@ App Android, grátis e de código aberto, para registrar o que você come e acom
 
 ## O que já faz
 
-- Calcula a meta do dia para perder, manter ou ganhar peso, com limites de segurança.
+- Calcula a meta do dia para perder, manter ou ganhar peso, em ritmo leve, moderado ou rápido, com limites de segurança.
 - Ou usa a meta de calorias e macros que você definir.
 - Registro digitando: "2 ovos" ou "150 g de arroz" já traz o alimento com a quantidade.
 - 733 alimentos em medidas brasileiras (colher de sopa, concha, copo), mais os que você cadastrar e as suas receitas.
-- Foto do prato com observações, texto ou voz: uma IA lista os alimentos e o app calcula pela tabela. Precisa de uma chave sua; a do Gemini é gratuita.
+- Foto do prato com observações, texto ou voz: uma IA lista os alimentos e o app calcula pela tabela. Precisa de uma chave sua; a do Gemini é gratuita. Dá para deixar uma segunda IA de reserva, que assume quando a primeira falha.
 - Código de barras, pela Open Food Facts, e leitura do rótulo por foto.
-- Contador de água, fibras e sódio.
+- Contador de água, com lembrete só para quando você estiver atrás da meta, fibras e sódio.
 - Widgets: resumo do dia e botão de copo, com o tamanho que você escolher.
 - Mostra quanto ainda cabe hoje, com ideias tiradas do que você já come, e o saldo da semana.
 - Resumo da semana: médias de calorias, proteína e água, e a mudança no peso.
@@ -21,7 +21,7 @@ App Android, grátis e de código aberto, para registrar o que você come e acom
 - Depois de algumas semanas, compara a meta com o que a balança mostra e sugere um acerto.
 - Avisa quando há versão nova.
 - Pratos favoritos, repetir refeição, lembretes, curvas de peso e de medidas, gráfico dos macros e dias seguidos de registro.
-- Exporta os registros em planilha ou PDF.
+- Exporta os registros, com as medidas do corpo, em planilha ou PDF.
 - Modo claro e escuro e seis cores.
 - Backup em arquivo ou, com login opcional do Google, uma cópia por dia no Drive da pessoa.
 

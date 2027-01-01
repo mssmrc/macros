@@ -29,6 +29,7 @@ import io.github.mssmrc.macros.Dependencias
 import io.github.mssmrc.macros.nucleo.perfil.Atividade
 import io.github.mssmrc.macros.nucleo.perfil.CalculadoraMetas
 import io.github.mssmrc.macros.nucleo.perfil.Objetivo
+import io.github.mssmrc.macros.nucleo.perfil.Ritmo
 import io.github.mssmrc.macros.nucleo.perfil.Perfil
 import io.github.mssmrc.macros.nucleo.perfil.Sexo
 import io.github.mssmrc.macros.nucleo.peso.PesoDesejado
@@ -38,6 +39,7 @@ import io.github.mssmrc.macros.ui.modelo
 import io.github.mssmrc.macros.ui.perfil.CampoNascimento
 import io.github.mssmrc.macros.ui.perfil.EscolhaGordura
 import io.github.mssmrc.macros.ui.perfil.EscolhaObjetivo
+import io.github.mssmrc.macros.ui.perfil.EscolhaRitmo
 import io.github.mssmrc.macros.ui.perfil.EscolhaPesoDesejado
 import io.github.mssmrc.macros.ui.perfil.EscolhaRotina
 import io.github.mssmrc.macros.ui.perfil.EscolhaSexo
@@ -77,6 +79,7 @@ fun InicioConteudo(aoConcluir: (Perfil, Double) -> Unit, aoRestaurar: (comGoogle
     var peso by rememberSaveable { mutableStateOf("") }
     var gestante by rememberSaveable { mutableStateOf(false) }
     var gordura by rememberSaveable { mutableStateOf<Double?>(null) }
+    var ritmo by rememberSaveable { mutableStateOf(Ritmo.MODERADO) }
     var desejado by rememberSaveable { mutableStateOf("") }
     var rotina by rememberSaveable { mutableStateOf<Atividade?>(null) }
 
@@ -86,7 +89,7 @@ fun InicioConteudo(aoConcluir: (Perfil, Double) -> Unit, aoRestaurar: (comGoogle
     val kg = Formato.lerNumero(peso)?.takeIf { it in FAIXA_PESO }
     val dadosCompletos = sexo != null && data != null && cm != null && kg != null
     val semDesejado = if (!dadosCompletos) null else Perfil(
-        sexo!!, data, cm, gordura, rotina ?: Atividade.SEDENTARIO, objetivo ?: Objetivo.MANTER, gestante && sexo == Sexo.FEMININO,
+        sexo!!, data, cm, gordura, rotina ?: Atividade.SEDENTARIO, objetivo ?: Objetivo.MANTER, gestante && sexo == Sexo.FEMININO, ritmo,
     )
     val escolhePeso = semDesejado != null && kg != null && PesoDesejado.limites(semDesejado, kg, hoje) != null
     val kgDesejado = if (escolhePeso) lerPesoDesejado(desejado, semDesejado!!, kg!!, hoje) else null
@@ -112,7 +115,7 @@ fun InicioConteudo(aoConcluir: (Perfil, Double) -> Unit, aoRestaurar: (comGoogle
             when (atual) {
                 Passo.OBJETIVO -> {
                     Text("Conte seu objetivo e o app calcula calorias, proteína, carboidrato e gordura para o seu dia.")
-                    EscolhaObjetivo(objetivo) { objetivo = it }
+                    EscolhaObjetivo(objetivo) { if (it != objetivo) ritmo = Ritmo.MODERADO; objetivo = it }
                     TextoSuave("Tudo fica guardado neste celular, sem precisar de conta. O app não substitui médico nem nutricionista.")
                     BotaoContorno("Já uso o app: entrar com o Google", { aoRestaurar(true) }, Modifier.fillMaxWidth())
                     BotaoTexto("Restaurar de um arquivo", { aoRestaurar(false) })
@@ -136,12 +139,15 @@ fun InicioConteudo(aoConcluir: (Perfil, Double) -> Unit, aoRestaurar: (comGoogle
                     Text("Pense no seu dia comum, sem contar os treinos.")
                     EscolhaRotina(rotina) { rotina = it }
                 }
-                Passo.PESO -> if (semDesejado != null && kg != null) EscolhaPesoDesejado(semDesejado, kg, hoje, desejado) { desejado = it }
+                Passo.PESO -> if (semDesejado != null && kg != null) {
+                    EscolhaPesoDesejado(semDesejado, kg, hoje, desejado) { desejado = it }
+                    EscolhaRitmo(semDesejado, kg, hoje) { ritmo = it }
+                }
                 Passo.META -> if (perfil != null && kg != null) ResumoDaMeta(perfil, kg, hoje)
             }
         }
         BotaoPrincipal(
-            if (atual == Passo.META) "Começar" else if (atual == Passo.GORDURA && gordura == null || atual == Passo.PESO && desejado.isBlank()) "Pular" else "Continuar",
+            if (atual == Passo.META) "Começar" else if (atual == Passo.GORDURA && gordura == null || atual == Passo.PESO && desejado.isBlank() && ritmo == Ritmo.MODERADO) "Pular" else "Continuar",
             { if (atual != Passo.META) passo++ else if (perfil != null && kg != null) aoConcluir(perfil, kg) },
             Modifier.fillMaxWidth().padding(MargemTela), ativo = podeSeguir,
         )
@@ -149,7 +155,7 @@ fun InicioConteudo(aoConcluir: (Perfil, Double) -> Unit, aoRestaurar: (comGoogle
 }
 
 private enum class Passo(val titulo: String) {
-    OBJETIVO("Qual é o seu objetivo?"), DADOS("Sobre você"), GORDURA("Gordura corporal"), ROTINA("Sua rotina"), PESO("Seu peso desejado"), META("Sua meta por dia")
+    OBJETIVO("Qual é o seu objetivo?"), DADOS("Sobre você"), GORDURA("Gordura corporal"), ROTINA("Sua rotina"), PESO("Peso desejado e ritmo"), META("Sua meta por dia")
 }
 
 @Composable

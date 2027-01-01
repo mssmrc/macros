@@ -54,6 +54,13 @@ class PesoDesejadoTest {
         assertTrue(PesoDesejado.previsao(homem.copy(objetivo = Objetivo.GANHAR), 70.0, 75.0, hoje) is Previsao.Chega)
     }
 
+    @Test fun `ritmo muda o prazo`() {
+        for ((o, alvo) in listOf(Objetivo.PERDER to 80.0, Objetivo.GANHAR to 95.0)) {
+            val semanas = Ritmo.entries.map { (PesoDesejado.previsao(homem.copy(objetivo = o, ritmo = it, atividade = Atividade.LEVE), 90.0, alvo, hoje) as Previsao.Chega).semanas }
+            assertTrue("$semanas", semanas[0] > semanas[1] && semanas[1] > semanas[2])
+        }
+    }
+
     @Test fun `meta manual perto do gasto nao chega`() {
         val gasto = CalculadoraMetas.calcular(homem, 90.0, hoje).gasto
         assertEquals(Previsao.NaoChega, PesoDesejado.previsao(homem.copy(metaManual = Metas(gasto - 200, 150, 200, 60)), 90.0, 60.0, hoje))

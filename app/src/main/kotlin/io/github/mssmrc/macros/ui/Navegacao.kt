@@ -106,6 +106,7 @@ fun Navegacao(refeicaoDaHora: () -> Long, registrarRefeicao: Long?, aoAtenderLem
         when (registrarRefeicao) {
             null -> return@LaunchedEffect
             Agendador.ID_PESO, Agendador.ID_RESUMO -> nav.irParaAba(RotaProgresso)
+            Agendador.ID_AGUA -> nav.irParaAba(RotaHoje)
             else -> registrar(LocalDate.now(), registrarRefeicao)
         }
         aoAtenderLembrete()

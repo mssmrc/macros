@@ -13,12 +13,23 @@ enum class Sexo { FEMININO, MASCULINO }
 @Serializable
 enum class Atividade(val fator: Double) { SEDENTARIO(1.2), LEVE(1.375), MODERADO(1.55) }
 
-/** [fatorCalorias] multiplica o gasto; [proteinaPorKg] em g por kg de peso de referencia. */
+/** [proteinaPorKg] em g por kg de peso de referencia. */
 @Serializable
-enum class Objetivo(val fatorCalorias: Double, val proteinaPorKg: Double) {
-    PERDER(0.83, 2.0),
-    MANTER(1.0, 1.6),
-    GANHAR(1.07, 1.8),
+enum class Objetivo(val proteinaPorKg: Double) { PERDER(2.0), MANTER(1.6), GANHAR(1.8) }
+
+/** Parte do gasto que sai para perder ou entra para ganhar. Os limites de seguranca valem para todos. */
+@Serializable
+enum class Ritmo(private val perder: Double, private val ganhar: Double) {
+    LEVE(0.10, 0.05),
+    MODERADO(0.17, 0.07),
+    RAPIDO(0.25, 0.12);
+
+    /** Multiplica o gasto. */
+    fun fator(objetivo: Objetivo) = when (objetivo) {
+        Objetivo.PERDER -> 1 - perder
+        Objetivo.MANTER -> 1.0
+        Objetivo.GANHAR -> 1 + ganhar
+    }
 }
 
 @Serializable
@@ -31,6 +42,7 @@ data class Perfil(
     val atividade: Atividade = Atividade.SEDENTARIO,
     val objetivo: Objetivo = Objetivo.MANTER,
     val gestanteOuLactante: Boolean = false,
+    val ritmo: Ritmo = Ritmo.MODERADO,
     /** Onde a pessoa quer chegar ao perder ou ganhar peso. Nulo se ela nao escolheu. */
     val pesoDesejadoKg: Double? = null,
     /** Meta escrita pela pessoa. Nulo usa a calculada. */
@@ -44,16 +56,19 @@ data class Perfil(
 
     /**
      * A correcao foi medida contra a formula antiga: se a formula muda, ela deixa de valer.
-     * O peso desejado vale para um objetivo: 70 kg para quem perdia nao serve para quem quer ganhar.
+     * O peso desejado e o ritmo valem para um objetivo: 70 kg para quem perdia nao serve para quem quer ganhar.
      */
     fun comNovosDados(dados: Perfil): Perfil {
-        val novo = if (objetivo == dados.objetivo) dados else dados.copy(pesoDesejadoKg = null)
+        val novo = if (objetivo == dados.objetivo) dados else dados.copy(pesoDesejadoKg = null, ritmo = Ritmo.MODERADO)
         val mesmaFormula = sexo == novo.sexo && nascimento == novo.nascimento && alturaCm == novo.alturaCm && gorduraPct == novo.gorduraPct && atividade == novo.atividade
         return if (mesmaFormula) novo else novo.copy(ajusteKcal = 0, correcaoEm = null)
     }
 
     /** Chegou ao peso: as calorias passam a ser as do gasto, mesmo para quem escreveu a propria meta. */
-    fun paraManter() = copy(objetivo = Objetivo.MANTER, pesoDesejadoKg = null, metaManual = null)
+    fun paraManter() = copy(objetivo = Objetivo.MANTER, pesoDesejadoKg = null, metaManual = null, ritmo = Ritmo.MODERADO)
+
+    /** Menor de idade e gestante seguem orientacao de profissional, entao o app nao oferece ritmo. */
+    fun escolheRitmo(hoje: LocalDate) = objetivo != Objetivo.MANTER && idade(hoje) >= 18 && !gestanteOuLactante
 
     fun imc(pesoKg: Double): Double = pesoKg / ((alturaCm / 100) * (alturaCm / 100))
 }

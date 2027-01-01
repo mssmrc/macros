@@ -7,6 +7,8 @@ import io.github.mssmrc.macros.nucleo.alimento.somar
 import io.github.mssmrc.macros.nucleo.diario.ItemComida
 import io.github.mssmrc.macros.nucleo.diario.Refeicao
 import io.github.mssmrc.macros.nucleo.diario.Registro
+import io.github.mssmrc.macros.nucleo.peso.MedidaCorpo
+import io.github.mssmrc.macros.nucleo.peso.ParteCorpo
 import io.github.mssmrc.macros.nucleo.peso.Pesagem
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -28,18 +30,21 @@ data class DiaRelatorio(
 }
 
 /** Registros de um periodo, prontos para virar CSV ou PDF. */
-data class Relatorio(val de: LocalDate, val ate: LocalDate, val dias: List<DiaRelatorio>) {
+data class Relatorio(val de: LocalDate, val ate: LocalDate, val dias: List<DiaRelatorio>, val medidas: List<MedidaCorpo> = emptyList()) {
     private val comComida = dias.filter { it.refeicoes.isNotEmpty() }
     val diasComComida get() = comComida.size
 
     /** Media so dos dias com comida registrada. Nulo quando nao ha nenhum. */
     val media: Nutrientes? = comComida.takeIf { it.isNotEmpty() }?.map { it.comido }?.somar()?.times(1.0 / comComida.size)
+    /** Centimetros por dia e parte, do dia mais antigo para o mais novo. */
+    val medidasPorDia: Map<LocalDate, Map<ParteCorpo, Double>> = medidas.groupBy { it.data }.toSortedMap().mapValues { (_, m) -> m.associate { it.parte to it.cm } }
+    val partesMedidas = ParteCorpo.entries.filter { p -> medidas.any { it.parte == p } }
     val pesos = dias.mapNotNull { d -> d.pesoKg?.let { d.data to it } }
 
     companion object {
         fun montar(
             de: LocalDate, ate: LocalDate, refeicoes: List<Refeicao>, registros: List<Registro>,
-            treinoPorDia: Map<LocalDate, Int>, agua: List<Copo>, pesagens: List<Pesagem>,
+            treinoPorDia: Map<LocalDate, Int>, agua: List<Copo>, pesagens: List<Pesagem>, medidas: List<MedidaCorpo> = emptyList(),
         ): Relatorio {
             val periodo = de..ate
             val porDia = registros.filter { it.data in periodo }.groupBy { it.data }
@@ -54,7 +59,7 @@ data class Relatorio(val de: LocalDate, val ate: LocalDate, val dias: List<DiaRe
                     treino[dia] ?: 0, aguaPorDia[dia] ?: 0, peso[dia],
                 )
             }
-            return Relatorio(de, ate, dias)
+            return Relatorio(de, ate, dias, medidas.filter { it.data in periodo })
         }
     }
 }
@@ -93,6 +98,12 @@ object PlanilhaCsv {
                 }
             }
         },
+    )
+
+    /** Uma linha por dia medido, so com as partes que a pessoa mede. */
+    fun medidas(r: Relatorio) = montar(
+        listOf("Data") + r.partesMedidas.map { "${it.nome} (cm)" },
+        r.medidasPorDia.map { (dia, cm) -> listOf(dia.format(data)) + r.partesMedidas.map { cm[it]?.let(::numero).orEmpty() } },
     )
 
     private fun montar(titulos: List<String>, linhas: List<List<String>>) = (listOf(titulos) + linhas).joinToString("\r\n", MARCA_UTF8, "\r\n") { it.joinToString(";") }

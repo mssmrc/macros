@@ -66,7 +66,7 @@ object CalculadoraMetas {
         val gasto = gastoDaFormula + if (avisos.isEmpty()) perfil.ajusteKcal else max(perfil.ajusteKcal, 0)
         val piso = min(if (perfil.sexo == Sexo.FEMININO) PISO_FEMININO else PISO_MASCULINO, gastoDaFormula.roundToInt())
 
-        var kcal = gasto * objetivo.fatorCalorias
+        var kcal = gasto * (if (perfil.escolheRitmo(hoje)) perfil.ritmo else Ritmo.MODERADO).fator(objetivo)
         val semDeficit = avisos.isNotEmpty()
         if (semDeficit) kcal = max(kcal, gasto)
         val menorPeloRitmo = gasto - pesoKg * PERDA_MAXIMA_SEMANAL * KCAL_POR_KG / 7

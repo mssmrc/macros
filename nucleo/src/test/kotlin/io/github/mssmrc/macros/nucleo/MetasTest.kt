@@ -34,6 +34,21 @@ class MetasTest {
         assertTrue(k.getValue(Objetivo.MANTER) < k.getValue(Objetivo.GANHAR))
     }
 
+    @Test fun `ritmo muda a meta dentro dos limites`() {
+        fun meta(p: Perfil, peso: Double, r: Ritmo) = CalculadoraMetas.calcular(p.copy(ritmo = r), peso, hoje)
+        for (peso in 45..200 step 5) for (o in Objetivo.entries) for (p in listOf(homem, mulher)) for (a in Atividade.entries) {
+            val (leve, moderado, rapido) = Ritmo.entries.map { meta(p.copy(objetivo = o, atividade = a), peso.toDouble(), it) }
+            val m = listOf(leve, moderado, rapido).map { it.metas.kcal }
+            assertEquals("$peso $o", if (o == Objetivo.PERDER) m.sortedDescending() else m.sorted(), m)
+            assertTrue("$peso $o $rapido", rapido.metas.kcal >= rapido.piso - 5 && (rapido.gasto - rapido.metas.kcal) * 7 / 7700.0 <= peso * 0.01 + 0.01)
+        }
+        assertEquals(listOf(0.90, 0.83, 0.75), Ritmo.entries.map { meta(homem.copy(atividade = Atividade.MODERADO), 80.0, it).let { r -> Math.round(r.metas.kcal * 100.0 / r.gasto) / 100.0 } })
+        // Menor e gestante nao escolhem ritmo, nem um guardado de antes vale.
+        val jovem = homem.copy(nascimento = LocalDate.of(2010, 1, 1), objetivo = Objetivo.GANHAR)
+        assertEquals(meta(jovem, 60.0, Ritmo.MODERADO).metas, meta(jovem, 60.0, Ritmo.RAPIDO).metas)
+        assertEquals(Ritmo.MODERADO, homem.copy(ritmo = Ritmo.RAPIDO).let { it.comNovosDados(it.copy(objetivo = Objetivo.GANHAR)) }.ritmo)
+    }
+
     private fun semDeficit(p: Perfil, peso: Double, aviso: Aviso) {
         val r = CalculadoraMetas.calcular(p, peso, hoje)
         assertTrue("$r", aviso in r.avisos)

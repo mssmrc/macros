@@ -6,7 +6,14 @@ As constantes ficam no topo de cada arquivo do `nucleo`.
 
 1. **Taxa basal.** Com percentual de gordura: 370 + 21,6 × massa magra (Cunningham, 1991). Sem ele: Mifflin-St Jeor (1990).
 2. **Gasto.** Taxa basal × 1,2, 1,375 ou 1,55, conforme a rotina **sem treinos**. Os treinos entram à parte para não contar duas vezes.
-3. **Objetivo.** Perder: 17% abaixo do gasto. Ganhar: 7% acima. São escolhas moderadas do projeto.
+3. **Objetivo e ritmo.** São escolhas do projeto, em parte do gasto. O padrão é o moderado.
+
+   | | Leve | Moderado | Rápido |
+   |---|---|---|---|
+   | Perder | 10% abaixo | 17% abaixo | 25% abaixo |
+   | Ganhar | 5% acima | 7% acima | 12% acima |
+
+   Os limites abaixo valem para todos os ritmos. Por isso, para quem gasta pouco, o rápido pode dar a mesma meta do moderado, e a tela avisa. Menores de 18, gestantes e lactantes não escolhem ritmo. Mudar o objetivo volta ao moderado.
 4. **Proteína.** 2,0 g/kg para perder, 1,6 para manter, 1,8 para ganhar, até 40% das calorias. A base de 1,6 g/kg vem da revisão de Morton e outros (2018).
 5. **Gordura.** O maior entre 25% das calorias e 0,7 g/kg.
 6. **Carboidrato.** O que sobra.
@@ -46,6 +53,7 @@ Por medidas: método da Marinha dos EUA (Hodgdon e Beckett, 1984). As figuras s�
 - **Fibras:** 25 g por dia ou mais. **Sódio:** até 2.000 mg por dia. São as referências da OMS para adultos.
 - O sódio dos alimentos vem da TACO e do USDA. O sal do preparo só conta se for registrado. Registros anteriores à versão 0.5.0 ficam sem sódio; ao repetir uma refeição ou um prato daquela época, o app completa pela tabela.
 - **Água:** 2 litros são só um ponto de partida que a pessoa muda. O app não calcula necessidade de água.
+- **Lembrete de água** (`agua/Agua.kt`): às 10, 13, 16 e 19 h. O esperado cresce por igual das 8 às 22 h, e o aviso só aparece se faltar um copo ou mais (ou 10% da meta, o que for menor) para o esperado daquela hora.
 
 ## Receitas (`receita/Receita.kt`)
 Soma dos ingredientes dividida pelas porções. Com o peso final informado, os valores por 100 g consideram a água que evaporou.
@@ -64,7 +72,7 @@ Média móvel exponencial com 10% por dia, para o sobe e desce de água não ass
 - **Quem não vê:** menores de 18, gestantes e lactantes, e quem quer manter.
 - **Chegada:** quando o peso médio alcança o desejado, o app oferece a meta de manutenção. Nada muda sem a pessoa aceitar.
 
-O peso desejado não altera as calorias do dia: elas seguem o peso atual e o objetivo.
+O peso desejado não altera as calorias do dia: elas seguem o peso atual, o objetivo e o ritmo.
 
 ## Resumo da semana (`relatorio/ResumoSemana.kt`)
 Médias de segunda a domingo, só com os dias que têm metade da meta ou mais; com menos de três, não há resumo. A água conta só os dias em que foi registrada. O peso compara as médias móveis, não duas pesagens soltas.

@@ -27,6 +27,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.mssmrc.macros.dados.ia.IAs
 import io.github.mssmrc.macros.nucleo.alimento.Alimento
 import io.github.mssmrc.macros.nucleo.diario.ItemComida
 import io.github.mssmrc.macros.ui.componentes.*
@@ -53,7 +54,7 @@ fun FolhaComida(comFoto: Boolean, aoUsar: (List<ItemComida>) -> Unit, aoConectar
         BotaoTexto("Falar", falar, icone = Icones.Microfone)
         Andamento(e)
         BotaoPrincipal("Reconhecer", { modelo.reconhecerComida(texto) }, Modifier.fillMaxWidth(), ativo = !e.ocupado && (if (comFoto) e.foto != null else texto.isNotBlank()))
-        TextoSuave("${if (comFoto) "A foto e as observações vão" else "O texto vai"} para o ${ia.provedor.nome}, com a sua chave.")
+        TextoSuave("${if (comFoto) "A foto e as observações vão" else "O texto vai"} para o ${destino(ia)}")
     }
 }
 
@@ -94,7 +95,7 @@ fun CadastroAlimento(
         TextoSuave("Mostre a tabela nutricional inteira, de perto e sem reflexo.")
         Andamento(e)
         BotaoPrincipal("Ler a tabela", { modelo.lerRotulo(atual) }, Modifier.fillMaxWidth(), ativo = !e.ocupado && e.foto != null)
-        TextoSuave("A foto vai para o ${ia.provedor.nome}, com a sua chave.")
+        TextoSuave("A foto vai para o ${destino(ia)}")
     } else key(lido) {
         FormularioAlimento(atual, nomeInicial, aoSalvar, textoSalvar, lido?.aviso ?: aviso, novo, aoLerRotulo = { lendo = true }, aoFechar = aoFechar)
     }
@@ -118,9 +119,17 @@ private fun EscolhaDaFoto(e: EstadoLeitura, modelo: LeituraModelo) {
     }
 }
 
+/** Quem recebe os dados, com a reserva, para a pessoa saber antes de enviar. */
+private fun destino(ia: IAs): String {
+    val primeira = ia.fila.first().provedor
+    val reserva = ia.fila.getOrNull(1)?.provedor ?: return "${primeira.nome}, com a sua chave."
+    return "${primeira.nome}, com a sua chave. Se não houver resposta, vai para ${if (reserva == primeira) "a sua reserva no mesmo serviço" else "o ${reserva.nome}"}."
+}
+
 @Composable
 private fun Andamento(e: EstadoLeitura) {
     if (e.ocupado) LinearProgressIndicator(Modifier.fillMaxWidth(), color = Tema.cores.botao, trackColor = Tema.cores.linha)
+    e.andamento?.let { TextoSuave(it) }
     e.erro?.let { Text(it, color = Tema.cores.erro) }
 }
 

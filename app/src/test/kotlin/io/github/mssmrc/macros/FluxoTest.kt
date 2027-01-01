@@ -3,6 +3,7 @@ package io.github.mssmrc.macros
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
@@ -118,8 +119,9 @@ open class FluxoTest {
         digitar("Nascimento", "01051990"); digitar("Altura", "178"); digitar("Peso atual", "80,4"); foto("02-dados")
         tocar("Continuar"); app.onNodeWithContentDescription("Cerca de 22% de gordura").performClick(); foto("03-gordura")
         tocar("Continuar"); tocar("Caminho um pouco"); foto("04-rotina")
-        tocar("Continuar"); esperar("Seu peso desejado"); foto("04b-peso-desejado")
+        tocar("Continuar"); esperar("Peso desejado e ritmo"); foto("04b-peso-desejado")
         rolarETocar("Usar a sugestão: 75 kg"); esperar("Seguindo a meta à risca"); foto("04c-peso-escolhido")
+        rolarETocar("Rápido"); app.onNode(hasText("para perder cerca de", substring = true)).performScrollTo(); foto("04d-rapido"); rolarETocar("Leve"); rolarETocar("Moderado")
         tocar("Continuar"); esperar("Sua meta por dia"); foto("05-meta"); tocar("Começar")
 
         esperar("Refeições"); foto("06-hoje-vazio")
@@ -136,7 +138,7 @@ open class FluxoTest {
         rolarETocar("Ideias para o que ainda cabe"); foto("12-hoje-fim")
 
         rolarETocar("Bebi um copo de 250 ml"); esperar("meta de 2 litros"); esperar("250 ml")
-        rolarETocar("Mudar o copo e a meta"); foto("12a-copo"); rolarETocar("Salvar"); app.waitUntilDoesNotExist(hasText("Tamanho do copo"), 5_000)
+        rolarETocar("Copo, meta e lembrete"); app.onNodeWithContentDescription("Lembrete de água").performScrollTo().performClick(); foto("12a-copo"); rolarETocar("Salvar"); app.waitUntilDoesNotExist(hasText("Tamanho do copo"), 5_000)
         app.onNodeWithText("Fibras e sódio").performScrollTo(); foto("12d-fibras")
 
         rolarETocar("Registrar treino"); rolarETocar("Corrida"); digitar("Minutos", "30"); foto("12b-treino"); rolarETocar("Salvar treino")
@@ -162,10 +164,13 @@ open class FluxoTest {
         app.onNodeWithContentDescription("Registrar comida").performClick(); esperar("Código"); foto("16c-registrar")
         buscar("arroz de forno"); tocar("Arroz de forno"); esperar("1 porção, 75 g")
         app.onNodeWithContentDescription("Registrar por foto").performClick(); esperar("Conectar uma IA"); foto("16d-sem-ia"); rolarETocar("Conectar uma IA")
-        esperar("Chave do Gemini"); foto("16e-ia"); app.onNodeWithContentDescription("Voltar").performScrollTo().performClick()
+        esperar("Chave do Gemini"); foto("16e-ia")
+        rolarETocar("Reserva"); esperar("Nenhuma"); rolarETocar("DeepSeek"); esperar("Chave do DeepSeek"); foto("16f-ia-reserva"); app.onNodeWithText("O que é enviado").performScrollTo(); foto("16g-ia-fim")
+        app.onNodeWithContentDescription("Voltar").performScrollTo().performClick()
         esperar("No prato, 1 item"); app.onNodeWithContentDescription("Voltar").performClick(); tocar("Sair")
 
         tocar("Perfil"); esperar("Sua meta"); foto("17-perfil")
+        rolarETocar("Leve"); esperar("200 g por semana"); foto("17f-ritmo"); rolarETocar("Moderado")
         app.onNodeWithText("Peso desejado").performScrollTo(); foto("17e-peso")
         rolarETocar("Definida por mim"); esperar("Sua meta do dia")
         app.onNode(hasSetTextAction() and hasText("Calorias", substring = true)).performTextReplacement("1200"); esperar("O mínimo para você")
@@ -181,11 +186,11 @@ open class FluxoTest {
         app.onNodeWithContentDescription("Voltar").performClick()
         rolarETocar("Sobre o app"); esperar("Procurar versão nova"); foto("23-sobre")
         app.onNodeWithContentDescription("Voltar").performClick()
-        rolarETocar("Exportar registros"); foto("22b-exportar"); tocar("Planilha (CSV)"); esperar("Duas planilhas")
-        rolarETocar("Fechar"); app.waitUntilDoesNotExist(hasText("Duas planilhas", substring = true), 5_000)
+        rolarETocar("Exportar registros"); foto("22b-exportar"); tocar("Planilha (CSV)"); esperar("Uma planilha por dia")
+        rolarETocar("Fechar"); app.waitUntilDoesNotExist(hasText("Uma planilha por dia", substring = true), 5_000)
         rolarETocar("Contar um problema"); digitar("O que aconteceu", "O botão não abre"); foto("22-problema"); rolarETocar("Fechar")
         app.waitUntilDoesNotExist(hasText("O que aconteceu", substring = true), 5_000)
-        rolarETocar("Refeições e lembretes"); esperar("Suas refeições"); tocar("Jantar"); foto("19-refeicao")
+        rolarETocar("Refeições e lembretes"); esperar("Suas refeições"); app.onNodeWithContentDescription("Lembrete de água").performScrollTo().assertIsOn(); foto("19a-lembretes"); app.onNodeWithText("Jantar").performScrollTo(); tocar("Jantar"); foto("19-refeicao")
         app.onNodeWithText("Editar refeição").assertExists()
     }
 }

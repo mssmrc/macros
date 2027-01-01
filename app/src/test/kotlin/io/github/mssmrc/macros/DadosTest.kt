@@ -125,7 +125,7 @@ class DadosTest {
         dep.diario.adicionar(hoje, 2, listOf(fatia))
         dep.diario.salvarPrato("Domingo", listOf(fatia))
         dep.agua.beber(hoje, 300)
-        dep.agua.ajustar(AjusteAgua(300, 2500))
+        dep.agua.ajustar(AjusteAgua(300, 2500, lembrete = true))
         dep.perfil.medir(hoje, mapOf(ParteCorpo.CINTURA to 82.5, ParteCorpo.BRACO to 31.0))
         dep.preferencias.salvarLembretePeso(LembretePeso(Frequencia.MENSAL, diaMes = 5))
         dep.alimentos.salvarReceita(Receita(0, "Bolo cortado", listOf(fatia), 2.0))
@@ -144,7 +144,7 @@ class DadosTest {
         assertEquals(dep.diario.registros(hoje).first(), outro.diario.registros(hoje).first())
         assertEquals(dep.diario.pratos.first(), outro.diario.pratos.first())
         assertEquals(300, outro.agua.copos(hoje).first().single().ml)
-        assertEquals(AjusteAgua(300, 2500), outro.agua.ajuste.first())
+        assertEquals(AjusteAgua(300, 2500, lembrete = true), outro.agua.ajuste.first())
         assertEquals(2, outro.perfil.medidas.first().size)
         assertEquals(dep.perfil.medidas.first(), outro.perfil.medidas.first())
         assertEquals(5, outro.preferencias.lembretePeso.first()?.diaMes)
@@ -203,7 +203,11 @@ class DadosTest {
         assertEquals(41, tudo.dias.size)
         assertEquals(7, dep.exportador.relatorio(hoje, 7).dias.size)
         val planilhas = dep.exportador.gravar(tudo, FormatoExportacao.CSV).map { uri -> contexto.contentResolver.openInputStream(uri)!!.use { it.readBytes().toString(Charsets.UTF_8) } }
-        assertTrue("29/12/2026;720;" in planilhas[0]); assertEquals(84, planilhas[1].lines().size)
+        assertTrue("29/12/2026;720;" in planilhas[0]); assertEquals(84, planilhas[1].lines().size); assertEquals(2, planilhas.size)
+        dep.perfil.medir(hoje.minusDays(90), mapOf(ParteCorpo.CINTURA to 92.0))
+        val comMedidas = dep.exportador.relatorio(hoje, null)
+        assertEquals(hoje.minusDays(90), comMedidas.de)
+        assertEquals(3, dep.exportador.gravar(comMedidas, FormatoExportacao.CSV).size)
     }
 
     /** Cria um banco como o de uma versao antiga, preenche e abre com a versao de hoje. */

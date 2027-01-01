@@ -10,7 +10,9 @@ import io.github.mssmrc.macros.dados.Preferencias
 import io.github.mssmrc.macros.dados.ia.Cofre
 import io.github.mssmrc.macros.dados.ia.ErroIA
 import io.github.mssmrc.macros.dados.ia.MotivoIA
+import io.github.mssmrc.macros.dados.ia.ErroDasDuas
 import io.github.mssmrc.macros.dados.ia.ProvedorIA
+import io.github.mssmrc.macros.dados.ia.VagaIA
 import io.github.mssmrc.macros.dados.rede.Rede
 import io.github.mssmrc.macros.dados.rede.RespostaHttp
 import kotlinx.coroutines.flow.first
@@ -32,6 +34,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
+import java.io.IOException
 import java.time.LocalDate
 
 /** Pedidos e respostas de cada IA e da base de produtos, com uma rede de mentira. */
@@ -48,7 +51,12 @@ class IaTest {
 
     private class RedeDeTeste(var resposta: RespostaHttp = RespostaHttp(200, "")) : Rede {
         var url = ""; var cabecalhos = emptyMap<String, String>(); var corpo = ""
-        override suspend fun pedir(metodo: String, url: String, cabecalhos: Map<String, String>, corpo: String?): RespostaHttp {
+        val esperas = mutableListOf<Int>()
+        val porUrl = mutableMapOf<String, RespostaHttp>()
+        var falhar: (String) -> IOException? = { null }
+        override suspend fun pedir(metodo: String, url: String, cabecalhos: Map<String, String>, corpo: String?, esperaMs: Int): RespostaHttp {
+            esperas += esperaMs; falhar(url)?.let { throw it }
+            porUrl.entries.firstOrNull { it.key in url }?.let { return it.value }
             this.url = url; this.cabecalhos = cabecalhos; this.corpo = corpo.orEmpty()
             return resposta
         }
@@ -78,15 +86,15 @@ class IaTest {
             ProvedorIA.CLAUDE to """{"stop_reason":"end_turn","content":[{"type":"thinking","thinking":""},{"type":"text","text":${texto(comida)}}]}""",
         )
         for (p in ProvedorIA.entries) {
-            dep.assistente.escolher(p)
-            dep.assistente.salvarChave(p, " chave-$p ")
+            dep.assistente.escolher(VagaIA.PRINCIPAL, p)
+            dep.assistente.salvarChave(VagaIA.PRINCIPAL, p, " chave-$p ")
             rede.resposta = RespostaHttp(200, respostas.getValue(p))
             assertEquals(90.0, dep.assistente.comida("com feijão", "Zm90bw==").single().porcao.gramas, 0.0)
             assertTrue(rede.cabecalhos.values.any { it.removePrefix("Bearer ") == "chave-$p" })
             assertFalse("chave-$p" in rede.url)
             assertTrue("com feijão" in rede.corpo && "Zm90bw==" in rede.corpo)
         }
-        dep.assistente.escolher(ProvedorIA.GEMINI); rede.resposta = RespostaHttp(200, respostas.getValue(ProvedorIA.GEMINI))
+        dep.assistente.escolher(VagaIA.PRINCIPAL, ProvedorIA.GEMINI); rede.resposta = RespostaHttp(200, respostas.getValue(ProvedorIA.GEMINI))
         dep.assistente.comida("um ovo", null)
         assertEquals("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent", rede.url)
         val corpo = Json.parseToJsonElement(rede.corpo)
@@ -95,22 +103,72 @@ class IaTest {
     }
 
     @Test fun `chave fica trancada e fora do backup`() = runBlocking {
-        dep.assistente.salvarChave(ProvedorIA.GEMINI, "segredo123")
-        assertEquals("321oderges", prefs.ia.first().chave)
+        dep.assistente.salvarChave(VagaIA.PRINCIPAL, ProvedorIA.GEMINI, "segredo123")
+        assertEquals("321oderges", prefs.ia.first().principal.chave)
         assertTrue(prefs.exportar().none { "iaChave" in it.key })
-        dep.assistente.apagarChave(ProvedorIA.GEMINI)
+        dep.assistente.apagarChave(VagaIA.PRINCIPAL, ProvedorIA.GEMINI)
         assertFalse(prefs.ia.first().ligada)
-        assertEquals(MotivoIA.SEM_CHAVE, motivo { dep.assistente.testar() })
+        assertEquals(MotivoIA.SEM_CHAVE, motivo { dep.assistente.testar(VagaIA.PRINCIPAL) })
     }
 
     @Test fun `erros viram motivos claros`() = runBlocking {
-        dep.assistente.salvarChave(ProvedorIA.GEMINI, "k")
-        fun com(codigo: Int, corpo: String = "{}") = motivo { rede.resposta = RespostaHttp(codigo, corpo); dep.assistente.testar() }
+        dep.assistente.salvarChave(VagaIA.PRINCIPAL, ProvedorIA.GEMINI, "k")
+        fun com(codigo: Int, corpo: String = "{}") = motivo { rede.resposta = RespostaHttp(codigo, corpo); dep.assistente.testar(VagaIA.PRINCIPAL) }
         assertEquals(MotivoIA.CHAVE_RECUSADA, com(401))
         assertEquals(MotivoIA.CHAVE_RECUSADA, com(400, """{"error":{"message":"API key not valid. Please pass a valid API key."}}"""))
         assertEquals(MotivoIA.LIMITE, com(429)); assertEquals(MotivoIA.LIMITE, com(402))
         assertEquals(MotivoIA.MODELO_INVALIDO, com(404)); assertEquals(MotivoIA.FORA_DO_AR, com(503))
         assertEquals(MotivoIA.SEM_RESPOSTA, com(200, """{"promptFeedback":{"blockReason":"SAFETY"}}"""))
+    }
+
+    @Test fun `quando a principal falha, a reserva responde`() = runBlocking {
+        val ia = dep.assistente
+        val ok = RespostaHttp(200, """{"choices":[{"message":{"content":${texto(comida)}}}]}""")
+        ia.salvarChave(VagaIA.PRINCIPAL, ProvedorIA.GEMINI, "g")
+        ia.escolher(VagaIA.RESERVA, ProvedorIA.DEEPSEEK); ia.salvarChave(VagaIA.RESERVA, ProvedorIA.DEEPSEEK, "d")
+        val trocas = mutableListOf<String>()
+        suspend fun ler() = ia.comida("um ovo", null) { de, para -> trocas += "$de-$para" }.single().porcao.gramas
+
+        // Erro do servico, demora e resposta sem sentido levam para a reserva.
+        rede.resposta = ok
+        for (ruim in listOf(RespostaHttp(503, "{}"), RespostaHttp(429, "{}"), RespostaHttp(401, "{}"), RespostaHttp(200, """{"candidates":[{"content":{"parts":[{"text":"oi"}]}}]}"""))) {
+            rede.porUrl["googleapis"] = ruim
+            assertEquals(90.0, ler(), 0.0)
+        }
+        assertEquals("Bearer d", rede.cabecalhos["Authorization"])
+        rede.porUrl.clear(); rede.falhar = { if ("googleapis" in it) IOException("demorou") else null }; rede.esperas.clear()
+        assertEquals(90.0, ler(), 0.0)
+        assertEquals(List(5) { "GEMINI-DEEPSEEK" }, trocas)
+        assertTrue(rede.esperas[0] < rede.esperas[1])
+        assertEquals(MotivoIA.SEM_CONEXAO, prefs.ia.first().falha)
+
+        // As duas falham: a pessoa ve os dois motivos, menos quando falta internet.
+        rede.porUrl["deepseek"] = RespostaHttp(402, "{}")
+        val erro = assertThrows(ErroDasDuas::class.java) { runBlocking { ler() } }
+        assertEquals(listOf(ProvedorIA.GEMINI to MotivoIA.SEM_CONEXAO, ProvedorIA.DEEPSEEK to MotivoIA.LIMITE), erro.falhas)
+        rede.falhar = { IOException("sem rede") }
+        assertEquals(MotivoIA.SEM_CONEXAO, assertThrows(ErroIA::class.java) { runBlocking { ler() } }.also { assertFalse(it is ErroDasDuas) }.motivo)
+
+        // Principal sem chave: a reserva responde direto.
+        rede.falhar = { null }; rede.porUrl.clear(); trocas.clear()
+        ia.apagarChave(VagaIA.PRINCIPAL, ProvedorIA.GEMINI)
+        assertEquals(90.0, ler(), 0.0)
+        assertTrue(trocas.isEmpty() && prefs.ia.first().falha == null)
+    }
+
+    @Test fun `reserva aproveita a chave salva e nao repete a principal`() = runBlocking {
+        val ia = dep.assistente
+        ia.salvarChave(VagaIA.PRINCIPAL, ProvedorIA.GEMINI, "g")
+        assertNull(prefs.ia.first().reserva)
+        ia.escolher(VagaIA.RESERVA, ProvedorIA.GEMINI)
+        prefs.ia.first().let { assertTrue(it.reserva!!.chaveEmprestada && it.reservaRepetida); assertEquals(1, it.fila.size) }
+        ia.escolherModelo(VagaIA.RESERVA, ProvedorIA.GEMINI, ProvedorIA.GEMINI.modelos.last())
+        prefs.ia.first().let { assertEquals(2, it.fila.size); assertNull(it.principal.modelo) }
+        ia.salvarChave(VagaIA.RESERVA, ProvedorIA.GEMINI, "outra")
+        assertEquals(listOf("g", "artuo"), prefs.ia.first().fila.map { it.chave })
+        assertTrue(prefs.exportar().none { "Chave" in it.key })
+        ia.escolher(VagaIA.RESERVA, null)
+        assertEquals(1, prefs.ia.first().fila.size)
     }
 
     @Test fun `codigo de barras pergunta so o codigo`() = runBlocking {

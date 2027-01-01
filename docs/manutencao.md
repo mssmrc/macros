@@ -49,12 +49,13 @@ Crie uma classe com a interface `DestinoBackup` (`gravar` e `ler`), em `dados/Ba
 
 ### IA
 - **Como funciona:** a IA recebe a lista numerada de alimentos e devolve números e gramas; o app faz a conta com a tabela. As instruções e a leitura da resposta estão em `nucleo/.../ia/LeituraIA.kt`, com teste.
+- **Reserva:** `Assistente.perguntar` tenta a fila `IAs.fila` na ordem. Qualquer falha da principal (chave, limite, demora, resposta sem sentido) leva à reserva. Com reserva, a principal tem 40 segundos em vez de 90. As preferências de cada uma usam o prefixo de `VagaIA`.
 - **Modelo novo ou aposentado:** mude a lista `modelos` em `dados/ia/Provedores.kt`. O primeiro é o padrão. A pessoa também pode digitar outro nome na tela, então um modelo desligado não a deixa parada.
 - **Outra IA:** uma linha em `ProvedorIA`, com as conversões de pedido e resposta. Inclua o caso no `IaTest`.
 - Chaves de API ficam criptografadas no celular (`Cofre`) e nunca entram no Git nem no backup.
 
 ### Internet
-Todo acesso passa pela interface `Rede` (`dados/rede/`), e os testes usam uma de mentira. A Open Food Facts pede um `User-Agent` próprio e aceita poucas consultas por minuto: consulte só quando a pessoa ler um código.
+Todo acesso passa pela interface `Rede` (`dados/rede/`), e os testes usam uma de mentira. Quem chama diz quanto tempo esperar. A Open Food Facts pede um `User-Agent` próprio e aceita poucas consultas por minuto: consulte só quando a pessoa ler um código.
 
 ### Widget novo
 Siga o comentário no topo de `widget/Widgets.kt`. Passe por ele no `WidgetTest`, que desenha em `app/build/telas/widgets`. A imagem da lista de widgets do Android fica em `res/drawable-nodpi/previa_*.png`.
@@ -63,6 +64,7 @@ Siga o comentário no topo de `widget/Widgets.kt`. Passe por ele no `WidgetTest`
 O conteúdo sai de `nucleo/.../relatorio/Relatorio.kt`. A planilha também é montada lá; o desenho do PDF fica em `dados/exportar/RelatorioPdf.kt`, e só dá para conferir em um Android de verdade.
 
 ### Medidas e lembretes
+- **Ritmo:** os números estão no enum `Ritmo` (`nucleo/.../perfil/Perfil.kt`). Meta e prazo mudam juntos, porque a previsão refaz a conta da meta.
 - **Parte do corpo nova:** uma linha em `ParteCorpo` (núcleo). A tela, o banco e o backup já a aceitam. Não mude os nomes existentes do enum: eles estão gravados.
 - **Aviso novo:** um `ID_` negativo e um bloco em `Agendador.reagendar`, e o texto em `LembreteReceptor`. Se o toque abrir uma tela, trate o número em `ui/Navegacao.kt`.
 - **Resumo da semana:** a conta está em `nucleo/.../relatorio/ResumoSemana.kt`; cartão, aviso e Progresso usam o mesmo texto (`textoResumo`).

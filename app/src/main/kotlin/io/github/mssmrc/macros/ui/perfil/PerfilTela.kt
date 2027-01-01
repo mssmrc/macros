@@ -66,7 +66,10 @@ fun PerfilConteudo(e: EstadoPerfil, correcao: SituacaoCorrecao?, aoSalvar: (Perf
             e.resultado.avisos.forEach { Text(texto(it), Modifier.padding(vertical = 2.dp)) }
         }
         SecaoMetaDoDia(e.resultado) { aoSalvar(p.copy(metaManual = it)) }
-        Secao("Objetivo") { EscolhaObjetivo(p.objetivo) { aoSalvar(p.copy(objetivo = it)) } }
+        Secao("Objetivo") {
+            EscolhaObjetivo(p.objetivo) { aoSalvar(p.copy(objetivo = it)) }
+            EscolhaRitmo(p, e.rumo.atual, LocalDate.now(), Modifier.padding(top = 16.dp)) { aoSalvar(p.copy(ritmo = it)) }
+        }
         SecaoPeso(p, e.rumo, LocalDate.now(), aoPesar, aoSalvar)
         Secao("Gordura corporal") { EscolhaGordura(p.sexo, p.gorduraPct, p.alturaCm) { aoSalvar(p.copy(gorduraPct = it)) } }
         Secao("Rotina, sem contar treinos") {

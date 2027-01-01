@@ -9,16 +9,17 @@ class RespostaHttp(val codigo: Int, val corpo: String)
 
 /** Uma chamada HTTP. Separada para os testes usarem respostas prontas. Lanca IOException sem rede. */
 fun interface Rede {
-    suspend fun pedir(metodo: String, url: String, cabecalhos: Map<String, String>, corpo: String?): RespostaHttp
+    /** [esperaMs]: quanto aguardar pela resposta antes de desistir. */
+    suspend fun pedir(metodo: String, url: String, cabecalhos: Map<String, String>, corpo: String?, esperaMs: Int): RespostaHttp
 }
 
 object RedeAndroid : Rede {
-    override suspend fun pedir(metodo: String, url: String, cabecalhos: Map<String, String>, corpo: String?) = withContext(Dispatchers.IO) {
+    override suspend fun pedir(metodo: String, url: String, cabecalhos: Map<String, String>, corpo: String?, esperaMs: Int) = withContext(Dispatchers.IO) {
         val c = URL(url).openConnection() as HttpURLConnection
         try {
             c.requestMethod = metodo
             c.connectTimeout = 20_000
-            c.readTimeout = 90_000
+            c.readTimeout = esperaMs
             cabecalhos.forEach(c::setRequestProperty)
             if (corpo != null) {
                 c.doOutput = true

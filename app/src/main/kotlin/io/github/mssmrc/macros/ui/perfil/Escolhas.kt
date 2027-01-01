@@ -35,14 +35,20 @@ import androidx.compose.ui.unit.dp
 import io.github.mssmrc.macros.nucleo.alimento.Texto
 import io.github.mssmrc.macros.nucleo.perfil.Atividade
 import io.github.mssmrc.macros.nucleo.perfil.Aviso
+import io.github.mssmrc.macros.nucleo.perfil.CalculadoraMetas
 import io.github.mssmrc.macros.nucleo.perfil.GorduraCorporal
 import io.github.mssmrc.macros.nucleo.perfil.Objetivo
+import io.github.mssmrc.macros.nucleo.perfil.Perfil
+import io.github.mssmrc.macros.nucleo.perfil.ResultadoMetas
+import io.github.mssmrc.macros.nucleo.perfil.Ritmo
 import io.github.mssmrc.macros.nucleo.perfil.Sexo
 import io.github.mssmrc.macros.ui.Formato
 import io.github.mssmrc.macros.ui.componentes.*
 import io.github.mssmrc.macros.ui.tema.Tema
 import java.time.DateTimeException
 import java.time.LocalDate
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
 // Perguntas do perfil, usadas no cadastro inicial e na tela Perfil.
 
@@ -62,6 +68,31 @@ fun texto(a: Aviso) = when (a) {
 @Composable
 fun EscolhaObjetivo(escolhido: Objetivo?, aoEscolher: (Objetivo) -> Unit) =
     Segmentado(Objetivo.entries.map { it to nome(it) }, escolhido, aoEscolher)
+
+private fun nome(r: Ritmo) = when (r) { Ritmo.LEVE -> "Leve"; Ritmo.MODERADO -> "Moderado"; Ritmo.RAPIDO -> "Rápido" }
+
+/** Leve, moderado ou rapido, com o que cada um da por dia e por semana. Nao aparece quando nao se aplica. */
+@Composable
+fun EscolhaRitmo(perfil: Perfil, pesoKg: Double, hoje: LocalDate, modifier: Modifier = Modifier, aoEscolher: (Ritmo) -> Unit) {
+    val r = CalculadoraMetas.calcular(perfil, pesoKg, hoje)
+    // Abaixo do peso, quem pediu para perder recebe a meta de manter.
+    if (!perfil.escolheRitmo(hoje) || r.objetivo != perfil.objetivo) return
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Ritmo", style = MaterialTheme.typography.titleSmall)
+        if (r.manual) TextoSuave("Com a meta definida por você, o ritmo depende das calorias que você escolheu.")
+        else {
+            Segmentado(Ritmo.entries.map { it to nome(it) }, perfil.ritmo, aoEscolher)
+            Text(textoRitmo(r))
+        }
+    }
+}
+
+internal fun textoRitmo(r: ResultadoMetas): String {
+    val porSemana = abs(r.metas.kcal - r.gasto) * 7 / CalculadoraMetas.KCAL_POR_KG
+    val quanto = if (porSemana >= 0.95) "${Texto.numero(porSemana)} kg" else "${(porSemana * 20).roundToInt() * 50} g"
+    return "${Formato.inteiro(r.metas.kcal)} kcal por dia, para ${if (r.objetivo == Objetivo.PERDER) "perder" else "ganhar"} cerca de $quanto por semana." +
+        if (Aviso.PISO_DE_CALORIAS in r.avisos || Aviso.RITMO_LIMITADO in r.avisos) " Este é o máximo seguro para você: um ritmo mais rápido não muda a meta." else ""
+}
 
 @Composable
 fun EscolhaSexo(escolhido: Sexo?, aoEscolher: (Sexo) -> Unit) =

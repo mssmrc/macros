@@ -24,7 +24,7 @@ O app só usa IA se a pessoa cadastrar a própria chave do Gemini (Google), da D
 
 - **O que é enviado:** a foto que ela tirar ou escolher, o texto que escrever ou ditar e a lista de nomes de alimentos do app. Perfil, peso e registros não são enviados.
 - **Quando:** só quando ela pede para ler uma foto, um texto ou um rótulo.
-- **Para onde:** direto do celular para a IA escolhida, que trata os dados conforme a política dela. No plano gratuito do Gemini, o Google pode usar o conteúdo para melhorar os produtos dele ([termos](https://ai.google.dev/gemini-api/terms)).
+- **Para onde:** direto do celular para a IA escolhida, que trata os dados conforme a política dela. Se a pessoa escolher também uma IA reserva, o mesmo conteúdo vai para ela, mas só quando a principal falha. No plano gratuito do Gemini, o Google pode usar o conteúdo para melhorar os produtos dele ([termos](https://ai.google.dev/gemini-api/terms)).
 - **A chave:** fica criptografada no celular e fora de todos os backups.
 
 O app não guarda as fotos depois da leitura.

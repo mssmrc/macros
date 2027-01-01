@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import io.github.mssmrc.macros.dados.DiarioRepositorio
 import io.github.mssmrc.macros.dados.Preferencias
+import io.github.mssmrc.macros.nucleo.agua.LembreteAgua
 import io.github.mssmrc.macros.nucleo.diario.Refeicao
 import io.github.mssmrc.macros.nucleo.peso.Frequencia
 import io.github.mssmrc.macros.nucleo.peso.LembretePeso
@@ -33,6 +34,8 @@ class Agendador(
         preferencias.lembretePeso.first()?.let { agendar(it.proximo(agora), peso) } ?: alarmes.cancel(peso)
         val resumo = intencao(ID_RESUMO, "")
         if (preferencias.avisoResumo.first()) agendar(AVISO_RESUMO.proximo(agora), resumo) else alarmes.cancel(resumo)
+        val agua = intencao(ID_AGUA, "")
+        if (preferencias.agua.first().lembrete) agendar(LembreteAgua.proximo(agora), agua) else alarmes.cancel(agua)
     }
 
     /**
@@ -56,6 +59,7 @@ class Agendador(
         const val EXTRA_NOME = "nome"
         const val ID_PESO = -1L
         const val ID_RESUMO = -3L
+        const val ID_AGUA = -4L
         /** Segunda de manha, com a semana anterior completa. */
         private val AVISO_RESUMO = LembretePeso(Frequencia.SEMANAL, diaSemana = 1, horario = "09:00")
         private const val JANELA_MS = 10 * 60 * 1000L

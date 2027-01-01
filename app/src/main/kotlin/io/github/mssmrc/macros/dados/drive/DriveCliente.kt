@@ -23,7 +23,9 @@ fun interface Http {
 
 object HttpAndroid : Http {
     override suspend fun pedir(metodo: String, url: String, token: String, tipo: String?, corpo: String?) =
-        RedeAndroid.pedir(metodo, url, buildMap { put("Authorization", "Bearer $token"); if (tipo != null) put("Content-Type", tipo) }, corpo)
+        RedeAndroid.pedir(metodo, url, buildMap { put("Authorization", "Bearer $token"); if (tipo != null) put("Content-Type", tipo) }, corpo, ESPERA_MS)
+
+    private const val ESPERA_MS = 90_000
 }
 
 /** O passe do Google venceu ou foi cancelado. */

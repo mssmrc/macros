@@ -25,25 +25,30 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import io.github.mssmrc.macros.Dependencias
+import io.github.mssmrc.macros.nucleo.agua.AjusteAgua
 import io.github.mssmrc.macros.nucleo.diario.Refeicao
 import io.github.mssmrc.macros.nucleo.diario.RegrasRefeicao
 import io.github.mssmrc.macros.nucleo.peso.LembretePeso
+import io.github.mssmrc.macros.ui.agua.LinhaLembreteAgua
 import io.github.mssmrc.macros.ui.comoEstado
 import io.github.mssmrc.macros.ui.componentes.*
 import io.github.mssmrc.macros.ui.modelo
 import io.github.mssmrc.macros.ui.tema.Tema
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 class RefeicoesModelo(private val dep: Dependencias) : ViewModel() {
     val refeicoes = dep.diario.refeicoes.map { l -> l.filter { !it.arquivada } }.comoEstado(this, emptyList())
     val avisoResumo = dep.preferencias.avisoResumo.comoEstado(this, false)
+    val agua = dep.agua.ajuste.comoEstado(this, AjusteAgua())
     val lembretePeso = dep.preferencias.lembretePeso.comoEstado(this, null)
 
     fun salvar(r: Refeicao) = mudar { dep.diario.salvarRefeicao(r) }
     fun remover(r: Refeicao) = mudar { if (dep.diario.removerRefeicao(r)) dep.lembretes.cancelar(r.id) }
     fun lembrarPeso(l: LembretePeso?) = mudar { dep.preferencias.salvarLembretePeso(l) }
 
+    fun lembrarAgua(ligado: Boolean) = mudar { dep.agua.ajustar(dep.agua.ajuste.first().copy(lembrete = ligado)) }
     fun avisarResumo(ligado: Boolean) = mudar { dep.preferencias.salvarAvisoResumo(ligado) }
 
     private fun mudar(tarefa: suspend () -> Unit) {
@@ -55,15 +60,16 @@ class RefeicoesModelo(private val dep: Dependencias) : ViewModel() {
 fun RefeicoesTela(aoVoltar: () -> Unit) {
     val modelo = modelo { dep, _ -> RefeicoesModelo(dep) }
     val refeicoes by modelo.refeicoes.collectAsStateWithLifecycle()
+    val agua by modelo.agua.collectAsStateWithLifecycle()
     val lembretePeso by modelo.lembretePeso.collectAsStateWithLifecycle()
     val avisoResumo by modelo.avisoResumo.collectAsStateWithLifecycle()
-    RefeicoesConteudo(refeicoes, lembretePeso, avisoResumo, modelo::salvar, modelo::remover, modelo::lembrarPeso, modelo::avisarResumo, aoVoltar)
+    RefeicoesConteudo(refeicoes, lembretePeso, agua.lembrete, avisoResumo, modelo::salvar, modelo::remover, modelo::lembrarPeso, modelo::lembrarAgua, modelo::avisarResumo, aoVoltar)
 }
 
 @Composable
 fun RefeicoesConteudo(
-    refeicoes: List<Refeicao>, lembretePeso: LembretePeso?, avisoResumo: Boolean, aoSalvar: (Refeicao) -> Unit, aoRemover: (Refeicao) -> Unit,
-    aoLembrarPeso: (LembretePeso?) -> Unit, aoAvisarResumo: (Boolean) -> Unit, aoVoltar: () -> Unit,
+    refeicoes: List<Refeicao>, lembretePeso: LembretePeso?, lembreteAgua: Boolean, avisoResumo: Boolean, aoSalvar: (Refeicao) -> Unit, aoRemover: (Refeicao) -> Unit,
+    aoLembrarPeso: (LembretePeso?) -> Unit, aoLembrarAgua: (Boolean) -> Unit, aoAvisarResumo: (Boolean) -> Unit, aoVoltar: () -> Unit,
 ) {
     var editando by remember { mutableStateOf<Refeicao?>(null) }
     val pedirPermissao = pedidoDeNotificacao()
@@ -82,6 +88,7 @@ fun RefeicoesConteudo(
         Secao("Peso") {
             LinhaLembretePeso(lembretePeso, aoLembrarPeso)
         }
+        Secao("Água") { Cartao { LinhaLembreteAgua(lembreteAgua, aoLembrarAgua) } }
         Secao("Semana") {
             Cartao {
                 Linha("Resumo da semana", detalhe = "Toda segunda, às 9 h: suas médias e o peso") {

@@ -54,7 +54,7 @@ fun FolhaExportar(aoFechar: () -> Unit) {
     Folha("Exportar registros", aoFechar) {
         Segmentado(listOf(7 to "7 dias", 30 to "30 dias", 90 to "90 dias", TUDO to "Tudo"), dias, { dias = it })
         Segmentado(FormatoExportacao.entries.map { it to it.nome }, formato, { formato = it })
-        TextoSuave(if (formato == FormatoExportacao.PDF) "Um documento com as médias e cada dia. Bom para mostrar ao nutricionista ou ao médico." else "Duas planilhas, uma por dia e outra por alimento. Abrem no Excel e no Google Planilhas.")
+        TextoSuave(if (formato == FormatoExportacao.PDF) "Um documento com as médias, cada dia e as suas medidas. Bom para mostrar ao nutricionista ou ao médico." else "Uma planilha por dia, outra por alimento e, se você tirou medidas, uma terceira com elas. Abrem no Excel e no Google Planilhas.")
         e.aviso?.let { androidx.compose.material3.Text(it) }
         BotaoPrincipal(if (e.ocupado) "Criando..." else "Criar e escolher para onde enviar", { modelo.exportar(dias.takeIf { it != TUDO }, formato) }, Modifier.fillMaxWidth(), ativo = !e.ocupado)
         BotaoTexto("Fechar", aoFechar)

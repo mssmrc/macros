@@ -10,7 +10,10 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import io.github.mssmrc.macros.dados.drive.EstadoDrive
 import io.github.mssmrc.macros.dados.ia.AjusteIA
+import io.github.mssmrc.macros.dados.ia.IAs
+import io.github.mssmrc.macros.dados.ia.MotivoIA
 import io.github.mssmrc.macros.dados.ia.ProvedorIA
+import io.github.mssmrc.macros.dados.ia.VagaIA
 import io.github.mssmrc.macros.dados.versao.EstadoVersao
 import io.github.mssmrc.macros.nucleo.agua.AjusteAgua
 import io.github.mssmrc.macros.nucleo.agua.RegrasAgua
@@ -83,23 +86,36 @@ class Preferencias(private val armazem: DataStore<Preferences>, private val chav
         AjusteAgua(
             p[AGUA_COPO]?.toIntOrNull()?.coerceIn(RegrasAgua.COPO) ?: AjusteAgua().copoMl,
             p[AGUA_META]?.toIntOrNull()?.coerceIn(RegrasAgua.META) ?: AjusteAgua().metaMl,
+            p[AGUA_LEMBRETE] == LIGADO,
         )
     }.distinctUntilChanged()
 
-    suspend fun salvarAgua(a: AjusteAgua) = gravar { it[AGUA_COPO] = a.copoMl.toString(); it[AGUA_META] = a.metaMl.toString() }
+    suspend fun salvarAgua(a: AjusteAgua) = gravar { it[AGUA_COPO] = a.copoMl.toString(); it[AGUA_META] = a.metaMl.toString(); it[AGUA_LEMBRETE] = if (a.lembrete) LIGADO else "nao" }
 
     /** A chave fica criptografada por um segredo que so existe neste celular, e nunca entra no backup. */
-    val ia: Flow<AjusteIA> = combine(armazem.data, chaves.data) { p, c ->
-        val provedor = ProvedorIA.porId(p[IA_PROVEDOR])
-        AjusteIA(provedor, c[chaveIA(provedor)], p[modeloIA(provedor)])
+    val ia: Flow<IAs> = combine(armazem.data, chaves.data) { p, c ->
+        fun ajuste(vaga: VagaIA, provedor: ProvedorIA) = AjusteIA(provedor, c[chaveIA(vaga, provedor)], p[modeloIA(vaga, provedor)])
+        val reserva = ProvedorIA.entries.firstOrNull { it.id == p[IA_RESERVA] }?.let { provedor ->
+            // Quem ja tem a chave desse provedor nao precisa cola-la de novo.
+            ajuste(VagaIA.RESERVA, provedor).let { if (it.ligada) it else it.copy(chave = c[chaveIA(VagaIA.PRINCIPAL, provedor)], chaveEmprestada = true) }
+        }
+        IAs(ajuste(VagaIA.PRINCIPAL, ProvedorIA.porId(p[IA_PROVEDOR])), reserva, MotivoIA.entries.firstOrNull { it.name == p[IA_FALHA] })
     }.distinctUntilChanged()
 
-    suspend fun salvarProvedorIA(provedor: ProvedorIA) = gravar { it[IA_PROVEDOR] = provedor.id }
-    suspend fun salvarChaveIA(provedor: ProvedorIA, cifrada: String?) {
-        chaves.edit { if (cifrada == null) it.remove(chaveIA(provedor)) else it[chaveIA(provedor)] = cifrada }
+    /** Nulo so vale para a reserva: nenhuma. */
+    suspend fun salvarProvedorIA(vaga: VagaIA, provedor: ProvedorIA?) = gravar {
+        val onde = if (vaga == VagaIA.PRINCIPAL) IA_PROVEDOR else IA_RESERVA
+        if (provedor == null) it.remove(onde) else it[onde] = provedor.id
+        it.remove(IA_FALHA)
+    }
+    suspend fun salvarChaveIA(vaga: VagaIA, provedor: ProvedorIA, cifrada: String?) {
+        chaves.edit { if (cifrada == null) it.remove(chaveIA(vaga, provedor)) else it[chaveIA(vaga, provedor)] = cifrada }
     }
 
-    suspend fun salvarModeloIA(provedor: ProvedorIA, modelo: String?) = gravar { if (modelo == null) it.remove(modeloIA(provedor)) else it[modeloIA(provedor)] = modelo }
+    suspend fun salvarModeloIA(vaga: VagaIA, provedor: ProvedorIA, modelo: String?) =
+        gravar { if (modelo == null) it.remove(modeloIA(vaga, provedor)) else it[modeloIA(vaga, provedor)] = modelo }
+
+    suspend fun salvarFalhaIA(motivo: MotivoIA?) = gravar { if (motivo == null) it.remove(IA_FALHA) else it[IA_FALHA] = motivo.name }
 
     val versao: Flow<EstadoVersao> = armazem.data.map { p ->
         EstadoVersao(p[VERSAO_ULTIMA], p[VERSAO_CONFERIDA]?.let(Instant::ofEpochMilli), p[VERSAO_DISPENSADA])
@@ -147,10 +163,13 @@ class Preferencias(private val armazem: DataStore<Preferences>, private val chav
     }
 
     private companion object {
-        fun chaveIA(p: ProvedorIA) = stringPreferencesKey("iaChave-${p.id}")
-        fun modeloIA(p: ProvedorIA) = stringPreferencesKey("iaModelo-${p.id}")
+        fun chaveIA(v: VagaIA, p: ProvedorIA) = stringPreferencesKey("${v.prefixo}Chave-${p.id}")
+        fun modeloIA(v: VagaIA, p: ProvedorIA) = stringPreferencesKey("${v.prefixo}Modelo-${p.id}")
+        val IA_RESERVA = stringPreferencesKey("iaReservaProvedor")
+        val IA_FALHA = stringPreferencesKey("iaFalhaPrincipal")
         val IA_PROVEDOR = stringPreferencesKey("iaProvedor")
         val AGUA_COPO = stringPreferencesKey("aguaCopo")
+        val AGUA_LEMBRETE = stringPreferencesKey("aguaLembrete")
         val AGUA_META = stringPreferencesKey("aguaMeta")
         val PERFIL = stringPreferencesKey("perfil")
         val MODO = stringPreferencesKey("modo")
@@ -175,6 +194,6 @@ class Preferencias(private val armazem: DataStore<Preferences>, private val chav
         val ULTIMO_BACKUP = stringPreferencesKey("ultimoBackup")
 
         /** Ajustes que vao no backup. */
-        val NO_BACKUP = listOf(MODO, COR, TREINO_PARTE, TREINO_ORIGEM, AGUA_COPO, AGUA_META, LEMBRETE_PESAGEM, RESUMO_AVISO)
+        val NO_BACKUP = listOf(MODO, COR, TREINO_PARTE, TREINO_ORIGEM, AGUA_COPO, AGUA_META, AGUA_LEMBRETE, LEMBRETE_PESAGEM, RESUMO_AVISO)
     }
 }

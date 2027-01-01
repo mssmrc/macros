@@ -8,13 +8,15 @@ import android.text.TextPaint
 import android.text.TextUtils
 import io.github.mssmrc.macros.nucleo.agua.RegrasAgua
 import io.github.mssmrc.macros.nucleo.alimento.Nutrientes
+import io.github.mssmrc.macros.nucleo.alimento.Texto
+import io.github.mssmrc.macros.nucleo.peso.ParteCorpo
 import io.github.mssmrc.macros.nucleo.relatorio.DiaRelatorio
 import io.github.mssmrc.macros.nucleo.relatorio.Relatorio
 import io.github.mssmrc.macros.ui.Formato
 import java.io.OutputStream
 import java.time.format.DateTimeFormatter
 
-/** Desenha o relatorio em folhas A4: resumo, tabela por dia e o que foi comido. */
+/** Desenha o relatorio em folhas A4: resumo, tabela por dia, medidas e o que foi comido. */
 class RelatorioPdf(private val relatorio: Relatorio) {
     private val doc = PdfDocument()
     private var folha: PdfDocument.Page? = null
@@ -32,7 +34,9 @@ class RelatorioPdf(private val relatorio: Relatorio) {
         escrever("Registros do app Macros", titulo, 26f)
         escrever("De ${relatorio.de.format(DATA)} a ${relatorio.ate.format(DATA)}", suave, 22f)
         resumo()
-        if (relatorio.dias.isNotEmpty()) { tabela(); detalhes() }
+        if (relatorio.dias.isNotEmpty()) tabela()
+        if (relatorio.medidas.isNotEmpty()) medidas()
+        detalhes()
         fecharFolha()
         doc.writeTo(saida)
         doc.close()
@@ -67,15 +71,30 @@ class RelatorioPdf(private val relatorio: Relatorio) {
         y += 18f
     }
 
-    private fun cabecalhoTabela() {
-        colunas(listOf("Dia", "Calorias", "Treinos", "Prot. (g)", "Carbo (g)", "Gord. (g)", "Água", "Peso"), forte)
+    private fun medidas() {
+        val partes = relatorio.partesMedidas
+        fun cabecalho() = cabecalho(listOf("Dia") + partes.map { it.nome }, COLUNAS_MEDIDAS)
+        espaco(60f)
+        escrever("Medidas com fita, em centímetros", secao, 20f)
+        cabecalho()
+        relatorio.medidasPorDia.forEach { (dia, cm) ->
+            if (y + 16 > FIM) { novaFolha(); cabecalho() }
+            colunas(listOf(dia.format(DATA)) + partes.map { p -> cm[p]?.let { Texto.numero(it) } ?: "–" }, normal, COLUNAS_MEDIDAS)
+        }
+        y += 18f
+    }
+
+    private fun cabecalhoTabela() = cabecalho(listOf("Dia", "Calorias", "Treinos", "Prot. (g)", "Carbo (g)", "Gord. (g)", "Água", "Peso"), COLUNAS)
+
+    private fun cabecalho(titulos: List<String>, posicoes: List<Float>) {
+        colunas(titulos, forte, posicoes)
         tela().drawLine(MARGEM, y - 9f, LARGURA - MARGEM, y - 9f, linha)
         y += 3f
     }
 
-    private fun colunas(textos: List<String>, p: TextPaint) {
+    private fun colunas(textos: List<String>, p: TextPaint, posicoes: List<Float> = COLUNAS) {
         espaco(15f)
-        textos.forEachIndexed { i, t -> tela().drawText(t, COLUNAS[i], y, p) }
+        textos.forEachIndexed { i, t -> tela().drawText(t, posicoes[i], y, p) }
         y += 15f
     }
 
@@ -137,6 +156,7 @@ class RelatorioPdf(private val relatorio: Relatorio) {
         const val MARGEM = 40f
         const val FIM = ALTURA - 48f
         val COLUNAS = listOf(40f, 108f, 166f, 220f, 276f, 334f, 392f, 470f)
+        val COLUNAS_MEDIDAS = List(1 + ParteCorpo.entries.size) { if (it == 0) MARGEM else 108f + 64f * (it - 1) }
         val DATA: DateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
     }
 }

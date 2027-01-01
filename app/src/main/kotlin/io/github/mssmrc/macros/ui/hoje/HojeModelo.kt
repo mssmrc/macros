@@ -86,7 +86,7 @@ class HojeModelo(private val dep: Dependencias) : ViewModel() {
 
     fun beber(ml: Int) { estado.value?.dia?.let { dia -> viewModelScope.launch { dep.agua.beber(dia, ml) } } }
     fun apagarCopo(id: Long) { viewModelScope.launch { dep.agua.apagar(id) } }
-    fun ajustarAgua(ajuste: AjusteAgua) { viewModelScope.launch { dep.agua.ajustar(ajuste) } }
+    fun ajustarAgua(ajuste: AjusteAgua) { viewModelScope.launch { dep.agua.ajustar(ajuste); dep.lembretes.reagendar() } }
 
     val versaoNova = dep.versoes.nova.comoEstado(this, null)
     val chegada = dep.perfil.chegada.comoEstado(this, null)
