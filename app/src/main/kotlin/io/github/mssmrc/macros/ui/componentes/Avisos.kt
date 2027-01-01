@@ -15,7 +15,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
+import io.github.mssmrc.macros.dados.Chegada
 import io.github.mssmrc.macros.dados.versao.Versoes
+import io.github.mssmrc.macros.nucleo.alimento.Texto
 import io.github.mssmrc.macros.nucleo.perfil.SugestaoMeta
 import io.github.mssmrc.macros.ui.Formato
 import io.github.mssmrc.macros.ui.tema.Tema
@@ -23,13 +25,13 @@ import io.github.mssmrc.macros.ui.tema.Tema
 /** Cartao de destaque com um pedido, uma acao principal e a opcao de deixar para depois. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun CartaoAviso(titulo: String, texto: String, acao: String, aoAceitar: () -> Unit, aoDispensar: () -> Unit, modifier: Modifier = Modifier) =
+fun CartaoAviso(titulo: String, texto: String, acao: String, aoAceitar: () -> Unit, aoDispensar: () -> Unit, modifier: Modifier = Modifier, recusa: String = "Agora não") =
     Cartao(modifier, Tema.cores.suave, PaddingValues(16.dp)) {
         Text(titulo, style = MaterialTheme.typography.titleSmall)
         Text(texto, Modifier.padding(top = 4.dp, bottom = 10.dp), style = MaterialTheme.typography.bodyMedium)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             BotaoPrincipal(acao, aoAceitar)
-            BotaoTexto("Agora não", aoDispensar)
+            BotaoTexto(recusa, aoDispensar)
         }
     }
 
@@ -45,6 +47,12 @@ fun baixarVersao(contexto: Context) = try {
 } catch (_: ActivityNotFoundException) {
     // Celular sem navegador.
 }
+
+@Composable
+fun AvisoChegada(c: Chegada, aoManter: () -> Unit, aoDispensar: () -> Unit, modifier: Modifier = Modifier) = CartaoAviso(
+    "Você chegou aos ${Texto.numero(c.pesoKg)} kg", "Para ficar nesse peso, sua meta passa a ser de ${Formato.inteiro(c.kcalManter)} kcal por dia.",
+    "Passar a manter", aoManter, aoDispensar, modifier,
+)
 
 @Composable
 fun AvisoCorrecao(s: SugestaoMeta, aoAceitar: () -> Unit, aoDispensar: () -> Unit, modifier: Modifier = Modifier) {

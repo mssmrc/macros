@@ -47,6 +47,7 @@ import io.github.mssmrc.macros.ui.componentes.Icones
 import io.github.mssmrc.macros.ui.componentes.TextoJusto
 import io.github.mssmrc.macros.ui.hoje.HojeTela
 import io.github.mssmrc.macros.ui.inicio.InicioTela
+import io.github.mssmrc.macros.lembretes.Agendador
 import io.github.mssmrc.macros.ui.perfil.Ajuste
 import io.github.mssmrc.macros.ui.perfil.PerfilTela
 import io.github.mssmrc.macros.ui.progresso.ProgressoTela
@@ -89,7 +90,7 @@ fun NavegacaoInicial() {
     }
 }
 
-/** App com o perfil pronto. [registrarRefeicao] vem do toque em um lembrete. */
+/** App com o perfil pronto. [registrarRefeicao] vem do toque em um lembrete; os de peso e da semana abrem o Progresso. */
 @Composable
 fun Navegacao(refeicaoDaHora: () -> Long, registrarRefeicao: Long?, aoAtenderLembrete: () -> Unit) {
     val nav = rememberNavController()
@@ -102,7 +103,12 @@ fun Navegacao(refeicaoDaHora: () -> Long, registrarRefeicao: Long?, aoAtenderLem
     val abrirIA: () -> Unit = { nav.navigate(RotaAjuste(Ajuste.IA)) { launchSingleTop = true } }
 
     LaunchedEffect(registrarRefeicao) {
-        if (registrarRefeicao != null) { registrar(LocalDate.now(), registrarRefeicao); aoAtenderLembrete() }
+        when (registrarRefeicao) {
+            null -> return@LaunchedEffect
+            Agendador.ID_PESO, Agendador.ID_RESUMO -> nav.irParaAba(RotaProgresso)
+            else -> registrar(LocalDate.now(), registrarRefeicao)
+        }
+        aoAtenderLembrete()
     }
 
     Column(Modifier.fillMaxSize().background(Tema.cores.fundo)) {

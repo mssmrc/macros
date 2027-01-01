@@ -4,6 +4,8 @@ import io.github.mssmrc.macros.nucleo.alimento.*
 import io.github.mssmrc.macros.nucleo.backup.*
 import io.github.mssmrc.macros.nucleo.diario.*
 import io.github.mssmrc.macros.nucleo.perfil.*
+import io.github.mssmrc.macros.nucleo.peso.MedidaCorpo
+import io.github.mssmrc.macros.nucleo.peso.ParteCorpo
 import io.github.mssmrc.macros.nucleo.peso.Pesagem
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
@@ -31,6 +33,11 @@ class BackupTest {
     @Test fun `ignora campos que ainda nao conhece`() {
         val texto = ArquivoBackup.gravar(completo).replaceFirst("{", "{\"campoNovo\":1,")
         assertEquals(completo, ArquivoBackup.ler(texto))
+    }
+
+    @Test fun `le a cintura dos backups da 0-5-0`() {
+        val texto = ArquivoBackup.gravar(completo).replaceFirst("{", "{\"cinturas\":[{\"data\":\"2026-12-29\",\"cm\":88.5}],").replace(Regex(",\"cinturas\":\\[]"), "")
+        assertEquals(listOf(MedidaCorpo(dia, ParteCorpo.CINTURA, 88.5)), ArquivoBackup.ler(texto).todasAsMedidas)
     }
 
     @Test fun `recusa arquivo errado com mensagem clara`() {

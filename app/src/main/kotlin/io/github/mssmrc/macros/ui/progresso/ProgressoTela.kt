@@ -32,12 +32,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.mssmrc.macros.nucleo.alimento.Texto
-import io.github.mssmrc.macros.nucleo.peso.Cintura
+import io.github.mssmrc.macros.nucleo.peso.LembretePeso
+import io.github.mssmrc.macros.nucleo.peso.MedidaCorpo
+import io.github.mssmrc.macros.nucleo.peso.ParteCorpo
 import io.github.mssmrc.macros.nucleo.peso.Pesagem
 import io.github.mssmrc.macros.nucleo.peso.PontoTendencia
 import io.github.mssmrc.macros.ui.Formato
 import io.github.mssmrc.macros.ui.componentes.*
+import io.github.mssmrc.macros.ui.ajustes.LinhaLembretePeso
 import io.github.mssmrc.macros.ui.modelo
+import io.github.mssmrc.macros.ui.perfil.textoRumo
 import io.github.mssmrc.macros.ui.tema.Tema
 import java.time.LocalDate
 import kotlin.math.abs
@@ -46,12 +50,13 @@ import kotlin.math.abs
 fun ProgressoTela() {
     val modelo = modelo { dep, _ -> ProgressoModelo(dep) }
     val estado by modelo.estado.collectAsStateWithLifecycle()
-    estado?.let { ProgressoConteudo(it, modelo::pesar, modelo::apagar, modelo::medirCintura, modelo::apagarCintura) }
+    estado?.let { ProgressoConteudo(it, modelo::pesar, modelo::apagar, modelo::medir, modelo::apagarMedida, modelo::salvarLembrete) }
 }
 
 @Composable
 fun ProgressoConteudo(
-    e: EstadoProgresso, aoPesar: (LocalDate, Double) -> Unit, aoApagar: (LocalDate) -> Unit, aoMedir: (LocalDate, Double) -> Unit, aoApagarCintura: (LocalDate) -> Unit,
+    e: EstadoProgresso, aoPesar: (LocalDate, Double) -> Unit, aoApagar: (LocalDate) -> Unit, aoMedir: (Map<ParteCorpo, Double>) -> Unit,
+    aoApagarMedida: (MedidaCorpo) -> Unit, aoLembrar: (LembretePeso?) -> Unit,
 ) {
     var diasDosMacros by rememberSaveable { mutableStateOf(7) }
     var folha by rememberSaveable { mutableStateOf<String?>(null) }
@@ -62,17 +67,23 @@ fun ProgressoConteudo(
             Text("Peso médio", Modifier.padding(top = 6.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(ultimo?.let { Formato.kg(it.tendenciaKg) } ?: "–", style = MaterialTheme.typography.displayMedium)
-                e.ritmoSemanal?.let { Text(textoRitmo(it), Modifier.padding(bottom = 4.dp), style = MaterialTheme.typography.labelMedium) }
+                textoRitmo(e)?.let { Text(it, Modifier.padding(start = 12.dp, bottom = 4.dp), style = MaterialTheme.typography.labelMedium) }
             }
+            e.rumo?.let(::textoRumo)?.let { Text(it, Modifier.padding(top = 4.dp)) }
             if (e.pontos.size >= 2) GraficoLinha(
                 e.pontos.map { PontoGrafico(it.data, it.pesoKg, it.tendenciaKg) },
                 "Peso médio de ${Formato.kg(e.pontos.first().tendenciaKg)} para ${Formato.kg(e.pontos.last().tendenciaKg)}", Tema.cores.destaque, Color.White,
             )
-            else Text("Pese-se uma vez por semana, em jejum, para ver a curva aqui.", Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyMedium)
+            else Text("Com a segunda pesagem, a curva aparece aqui. Pese-se em jejum.", Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyMedium)
         }
         Secao("Meta da semana") { Semana(e) }
+        e.semanaPassada?.let { SecaoSemanaPassada(it, e.agua) }
         SecaoMacros(e.macros, e.hoje, e.metas, diasDosMacros) { diasDosMacros = it }
-        SecaoCintura(e.cinturas, { folha = "cintura" }) { folha = "cinturas" }
+        SecaoMedidas(e.medidas, aoMedir, aoApagarMedida)
+        Secao("Pesagens") {
+            LinhaLembretePeso(e.lembrete, aoLembrar)
+            if (e.pesagens.isNotEmpty()) BotaoTexto("Ver todas as pesagens", { folha = "lista" })
+        }
         Secao("Ofensiva") {
             Cartao(cor = Tema.cores.suave) {
                 Linha(
@@ -86,41 +97,19 @@ fun ProgressoConteudo(
                 ) { androidx.compose.material3.Icon(Icones.Fogo, null) }
             }
         }
-        if (e.pesagens.isNotEmpty()) BotaoTexto("Ver todas as pesagens", { folha = "lista" }, Modifier.padding(horizontal = MargemTela - 4.dp, vertical = 12.dp))
     }
     when (folha) {
         "pesar" -> FolhaPeso(e.pesagens.lastOrNull()?.kg, { aoPesar(e.hoje, it); folha = null }) { folha = null }
-        "cintura" -> FolhaCintura(e.cinturas.lastOrNull()?.cm, { aoMedir(e.hoje, it); folha = null }) { folha = null }
-        "cinturas" -> Folha("Medidas da cintura", { folha = null }) {
-            e.cinturas.asReversed().forEach { m ->
-                Linha("${Texto.numero(m.cm)} cm", detalhe = Formato.diaCompleto(m.data)) { BotaoIcone(Icones.Lixeira, "Apagar medida de ${Formato.diaCurto(m.data)}", { aoApagarCintura(m.data) }) }
-            }
-        }
         "lista" -> FolhaPesagens(e.pesagens, aoApagar) { folha = null }
     }
 }
 
-private fun textoRitmo(kgPorSemana: Double): String {
-    val valor = Texto.numero(abs(kgPorSemana), 1)
-    return if (valor == "0") "estável" else "${if (kgPorSemana < 0) "−" else "+"}$valor kg por semana"
-}
-
-@Composable
-private fun SecaoCintura(cinturas: List<Cintura>, aoMedir: () -> Unit, aoVerTodas: () -> Unit) = Secao("Cintura") {
-    val ultima = cinturas.lastOrNull()
-    if (ultima == null) TextoSuave("Meça na altura do umbigo, uma vez por semana. A cintura mostra mudanças que a balança não mostra.")
-    else Cartao(margem = PaddingValues(16.dp)) {
-        Text("${Texto.numero(ultima.cm)} cm", style = MaterialTheme.typography.titleLarge)
-        if (cinturas.size >= 2) {
-            val diferenca = Texto.numero(abs(ultima.cm - cinturas.first().cm))
-            TextoSuave(if (diferenca == "0") "Igual à primeira medida." else "$diferenca cm a ${if (ultima.cm < cinturas.first().cm) "menos" else "mais"} desde ${Formato.diaCurto(cinturas.first().data)}.")
-            GraficoLinha(cinturas.map { PontoGrafico(it.data, it.cm) }, "Cintura de ${Texto.numero(cinturas.first().cm)} para ${Texto.numero(ultima.cm)} centímetros", Tema.cores.botao, Tema.cores.botao)
-        } else TextoSuave("Medida em ${Formato.diaCurto(ultima.data)}. Com a segunda, aparece a curva.")
-    }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        BotaoTexto("Medir hoje", aoMedir, icone = Icones.Mais)
-        if (cinturas.isNotEmpty()) BotaoTexto("Ver medidas", aoVerTodas)
-    }
+/** Ritmo da semana ou, para quem se pesa pouco, a diferenca da ultima pesagem para a anterior. */
+private fun textoRitmo(e: EstadoProgresso): String? {
+    fun sinal(v: Double) = "${if (v < 0) "−" else "+"}${Texto.numero(abs(v), 1)} kg"
+    e.ritmoSemanal?.let { return if (Texto.numero(abs(it), 1) == "0") "estável" else "${sinal(it)} por semana" }
+    val (antes, agora) = e.pesagens.takeLast(2).takeIf { it.size == 2 } ?: return null
+    return if (Texto.numero(abs(agora.kg - antes.kg), 1) == "0") "igual a ${Formato.diaCurto(antes.data)}" else "${sinal(agora.kg - antes.kg)} desde ${Formato.diaCurto(antes.data)}"
 }
 
 /** Frase curta sobre a semana. Fica separada para poder ser testada. */
@@ -164,7 +153,7 @@ private fun Semana(e: EstadoProgresso) {
 }
 
 @Composable
-private fun FolhaPeso(ultimo: Double?, aoSalvar: (Double) -> Unit, aoFechar: () -> Unit) {
+internal fun FolhaPeso(ultimo: Double?, aoSalvar: (Double) -> Unit, aoFechar: () -> Unit) {
     var texto by rememberSaveable { mutableStateOf(ultimo?.let { Texto.numero(it) }.orEmpty()) }
     val kg = Formato.lerNumero(texto)?.takeIf { it in FAIXA_PESO }
     fun passo(v: Double) { texto = Texto.numero(((kg ?: ultimo ?: 70.0) + v).coerceIn(FAIXA_PESO)) }
@@ -176,17 +165,6 @@ private fun FolhaPeso(ultimo: Double?, aoSalvar: (Double) -> Unit, aoFechar: () 
         }
         TextoSuave("Oscilar de um dia para o outro é normal. O app usa a média.")
         BotaoPrincipal("Salvar", { kg?.let(aoSalvar) }, Modifier.fillMaxWidth(), ativo = kg != null)
-    }
-}
-
-@Composable
-private fun FolhaCintura(ultima: Double?, aoSalvar: (Double) -> Unit, aoFechar: () -> Unit) {
-    var texto by rememberSaveable { mutableStateOf(ultima?.let { Texto.numero(it) }.orEmpty()) }
-    val cm = Formato.lerNumero(texto)?.takeIf { it in Cintura.FAIXA }
-    Folha("Cintura de hoje", aoFechar) {
-        Campo(texto, { texto = it }, "Cintura", unidade = "cm", numerico = true)
-        TextoSuave("Use uma fita métrica na altura do umbigo, sem apertar, depois de soltar o ar.")
-        BotaoPrincipal("Salvar", { cm?.let(aoSalvar) }, Modifier.fillMaxWidth(), ativo = cm != null)
     }
 }
 

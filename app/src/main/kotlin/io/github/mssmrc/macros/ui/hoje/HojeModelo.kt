@@ -3,16 +3,20 @@ package io.github.mssmrc.macros.ui.hoje
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.mssmrc.macros.Dependencias
+import io.github.mssmrc.macros.dados.Chegada
 import io.github.mssmrc.macros.nucleo.agua.AjusteAgua
 import io.github.mssmrc.macros.nucleo.alimento.Nutrientes
 import io.github.mssmrc.macros.nucleo.alimento.somar
+import io.github.mssmrc.macros.nucleo.diario.Ideia
+import io.github.mssmrc.macros.nucleo.diario.IdeiasDoDia
 import io.github.mssmrc.macros.nucleo.diario.ItemComida
 import io.github.mssmrc.macros.nucleo.diario.Ofensiva
-import io.github.mssmrc.macros.nucleo.diario.PratoFavorito
+import io.github.mssmrc.macros.nucleo.diario.Restante
 import io.github.mssmrc.macros.nucleo.diario.Refeicao
 import io.github.mssmrc.macros.nucleo.diario.RegrasRefeicao
 import io.github.mssmrc.macros.nucleo.perfil.Metas
 import io.github.mssmrc.macros.nucleo.perfil.SugestaoMeta
+import io.github.mssmrc.macros.nucleo.relatorio.ResumoSemana
 import io.github.mssmrc.macros.nucleo.treino.TipoTreino
 import io.github.mssmrc.macros.nucleo.treino.TreinoContado
 import io.github.mssmrc.macros.ui.agua.AguaDoDia
@@ -21,7 +25,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
@@ -38,14 +41,14 @@ data class EstadoHoje(
     val ofensiva: Ofensiva,
     val treinos: List<TreinoContado>,
     val relogioConectado: Boolean,
-    /** Pratos favoritos que cabem nas calorias que restam. */
-    val pratosQueCabem: List<PratoFavorito>,
+    val restante: Restante,
+    /** O que a pessoa ja come e ainda cabe hoje, do que mais ajuda para o que menos ajuda. */
+    val ideias: List<Ideia>,
 ) {
     val consumido: Nutrientes = refeicoes.map { it.total }.somar()
     val kcalDosTreinos = treinos.sumOf { it.contadas }
     /** Meta do perfil. E contra ela que a tela compara o saldo: comido menos treinos. */
     val metaFixa = metas.kcal - kcalDosTreinos
-    val restante = metas.kcal - consumido.kcal
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -62,17 +65,20 @@ class HojeModelo(private val dep: Dependencias) : ViewModel() {
         ) { (refeicoes, registros), metas, pratos, comRegistro, (treinos, ajuste) ->
             if (metas == null) return@combine null
             val porRefeicao = registros.groupBy({ it.refeicaoId }, { it.item })
-            val estado = EstadoHoje(
+            val porDia = metas.metas.comExtra(treinos.sumOf { it.contadas })
+            val restante = Restante.de(porDia, registros.map { it.item.nutrientes }.somar())
+            EstadoHoje(
                 dia = dia,
                 hoje = hoje,
-                metas = metas.metas.comExtra(treinos.sumOf { it.contadas }),
+                metas = porDia,
                 refeicoes = RegrasRefeicao.doDia(refeicoes, registros).map { RefeicaoDoDia(it, porRefeicao[it.id].orEmpty()) },
                 ofensiva = Ofensiva.calcular(comRegistro, hoje),
                 treinos = treinos,
                 relogioConectado = ajuste.ultimaLeitura != null,
-                pratosQueCabem = emptyList(),
+                restante = restante,
+                ideias = if (dia != hoje) emptyList()
+                else IdeiasDoDia.escolher(porDia, restante, pratos.map { Ideia(it.nome, it.itens) } + dep.alimentos.habituais(hoje).map { Ideia(it.nome, listOf(it)) }),
             )
-            estado.copy(pratosQueCabem = pratos.filter { it.nutrientes.kcal <= estado.restante }.sortedByDescending { it.nutrientes.proteina }.take(4))
         }
     }.comoEstado(this, null)
 
@@ -83,9 +89,15 @@ class HojeModelo(private val dep: Dependencias) : ViewModel() {
     fun ajustarAgua(ajuste: AjusteAgua) { viewModelScope.launch { dep.agua.ajustar(ajuste) } }
 
     val versaoNova = dep.versoes.nova.comoEstado(this, null)
-    val sugestao = dep.correcao.situacao.map { it?.sugestao }.comoEstado(this, null)
+    val chegada = dep.perfil.chegada.comoEstado(this, null)
+    /** Espera a resposta sobre manter o peso: duas metas novas ao mesmo tempo confundem. */
+    val sugestao = combine(dep.correcao.situacao, dep.perfil.chegada) { s, chegada -> s?.sugestao.takeIf { chegada == null } }.comoEstado(this, null)
+    val resumo = dep.semana.novo.comoEstado(this, null)
 
     fun dispensarVersao(versao: String) { viewModelScope.launch { dep.versoes.dispensar(versao) } }
+    fun manterPeso() { viewModelScope.launch { dep.perfil.manterPeso() } }
+    fun adiarManter(c: Chegada) { viewModelScope.launch { dep.perfil.adiarManter(c) } }
+    fun fecharResumo(r: ResumoSemana) { viewModelScope.launch { dep.semana.marcarVisto(r) } }
     fun aceitarMeta(s: SugestaoMeta) { viewModelScope.launch { dep.correcao.aceitar(s) } }
     fun adiarMeta() { viewModelScope.launch { dep.correcao.adiar() } }
 
@@ -94,9 +106,9 @@ class HojeModelo(private val dep: Dependencias) : ViewModel() {
         diaEscolhido.value = dia.takeIf { it < hoje }
     }
 
-    fun registrarPrato(prato: PratoFavorito, refeicaoId: Long) {
+    fun registrarIdeia(ideia: Ideia, refeicaoId: Long) {
         val dia = estado.value?.dia ?: return
-        viewModelScope.launch { dep.diario.adicionar(dia, refeicaoId, dep.alimentos.completarSodio(prato.itens)) }
+        viewModelScope.launch { dep.diario.adicionar(dia, refeicaoId, dep.alimentos.completarSodio(ideia.itens)) }
     }
 
     fun registrarTreino(tipo: TipoTreino, minutos: Int, kcal: Double?) {

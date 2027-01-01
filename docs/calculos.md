@@ -56,5 +56,21 @@ De segunda a domingo. O que sobrou ou passou é dividido pelos dias que faltam, 
 ## Peso (`peso/TendenciaPeso.kt`)
 Média móvel exponencial com 10% por dia, para o sobe e desce de água não assustar. O ritmo semanal usa regressão linear dos últimos 28 dias e pede ao menos 3 pesagens em 7 dias.
 
+## Peso desejado (`peso/PesoDesejado.kt`)
+- **Faixa saudável:** IMC de 18,5 a 24,9, a referência da [OMS](https://www.who.int/data/nutrition/nlis/info/malnutrition-in-women) para adultos.
+- **Sugestão para perder, com gordura informada:** o peso em que a pessoa teria 18% (masculino) ou 25% (feminino) de gordura, o começo da [faixa média do ACE](https://www.acefitness.org/about-ace/press-room/in-the-news/8602/body-fat-percentage-charting-averages-in-men-and-women-very-well-health/). A conta supõe que um quarto do que se perde é massa magra, uma [regra aproximada](https://pubmed.ncbi.nlm.nih.gov/24447775/). Pode passar do IMC 24,9 em quem tem bastante músculo, e a tela avisa.
+- **Sem gordura informada ou para ganhar:** o topo da faixa para quem está acima dela, ou IMC 22.
+- **Prazo:** repete semana a semana a conta da meta com o peso novo, a 7.700 kcal por kg. Supõe a meta seguida todos os dias e não conta treinos. Na vida real o ritmo costuma cair, por isso a tela diz "cerca de".
+- **Quem não vê:** menores de 18, gestantes e lactantes, e quem quer manter.
+- **Chegada:** quando o peso médio alcança o desejado, o app oferece a meta de manutenção. Nada muda sem a pessoa aceitar.
+
+O peso desejado não altera as calorias do dia: elas seguem o peso atual e o objetivo.
+
+## Resumo da semana (`relatorio/ResumoSemana.kt`)
+Médias de segunda a domingo, só com os dias que têm metade da meta ou mais; com menos de três, não há resumo. A água conta só os dias em que foi registrada. O peso compara as médias móveis, não duas pesagens soltas.
+
+## Ideias do dia (`diario/IdeiasDoDia.kt`)
+Pratos favoritos e alimentos registrados duas vezes ou mais em 90 dias, na última porção usada, que cabem nas calorias restantes. A nota soma a parte de cada macro que a comida completa, com a proteína valendo o dobro, e desconta o que passa da meta de carboidrato e gordura. Bebida alcoólica fica fora.
+
 ## Álcool
 7 kcal por grama. Entra nas calorias, mas não em proteína, carboidrato ou gordura.

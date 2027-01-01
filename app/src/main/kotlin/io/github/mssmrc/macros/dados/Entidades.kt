@@ -14,7 +14,8 @@ import io.github.mssmrc.macros.nucleo.diario.ItemComida
 import io.github.mssmrc.macros.nucleo.diario.PratoFavorito
 import io.github.mssmrc.macros.nucleo.diario.Refeicao
 import io.github.mssmrc.macros.nucleo.diario.Registro
-import io.github.mssmrc.macros.nucleo.peso.Cintura
+import io.github.mssmrc.macros.nucleo.peso.MedidaCorpo
+import io.github.mssmrc.macros.nucleo.peso.ParteCorpo
 import io.github.mssmrc.macros.nucleo.peso.Pesagem
 import io.github.mssmrc.macros.nucleo.receita.Receita
 import io.github.mssmrc.macros.nucleo.treino.Treino
@@ -120,9 +121,9 @@ data class CopoEntidade(@PrimaryKey(autoGenerate = true) val id: Long, val data:
     fun paraNucleo() = Copo(id, data, ml)
 }
 
-@Entity(tableName = "cinturas")
-data class CinturaEntidade(@PrimaryKey val data: LocalDate, val cm: Double) {
-    fun paraNucleo() = Cintura(data, cm)
+@Entity(tableName = "medidas", primaryKeys = ["data", "parte"])
+data class MedidaEntidade(val data: LocalDate, val parte: ParteCorpo, val cm: Double) {
+    fun paraNucleo() = MedidaCorpo(data, parte, cm)
 }
 
 @Entity(tableName = "receitas")

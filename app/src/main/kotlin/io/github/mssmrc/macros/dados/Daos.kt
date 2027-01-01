@@ -6,6 +6,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Upsert
+import io.github.mssmrc.macros.nucleo.peso.ParteCorpo
 import kotlinx.coroutines.flow.Flow
 import java.time.LocalDate
 
@@ -26,6 +27,7 @@ interface RefeicaoDao {
 data class KcalDoDia(val data: LocalDate, val kcal: Double)
 /** Totais de um dia, so com o que os graficos mostram. */
 data class MacrosDoDia(val data: LocalDate, val kcal: Double, val proteina: Double, val carbo: Double, val gordura: Double)
+data class AguaDoDiaTotal(val data: LocalDate, val ml: Int)
 data class UsoDoAlimento(val alimentoId: String, val vezes: Int)
 data class RefeicaoFeita(val data: LocalDate, val refeicaoId: Long)
 
@@ -138,6 +140,7 @@ interface TreinoDao {
 @Dao
 interface AguaDao {
     @Query("SELECT * FROM agua WHERE data = :dia ORDER BY id") fun observar(dia: LocalDate): Flow<List<CopoEntidade>>
+    @Query("SELECT data, SUM(ml) AS ml FROM agua WHERE data BETWEEN :de AND :ate GROUP BY data") fun observarPorDia(de: LocalDate, ate: LocalDate): Flow<List<AguaDoDiaTotal>>
     @Query("SELECT * FROM agua ORDER BY id") suspend fun listar(): List<CopoEntidade>
     @Insert suspend fun inserir(copos: List<CopoEntidade>)
     @Query("DELETE FROM agua WHERE id = :id") suspend fun apagar(id: Long)
@@ -145,13 +148,12 @@ interface AguaDao {
 }
 
 @Dao
-interface CinturaDao {
-    @Query("SELECT * FROM cinturas ORDER BY data") fun observar(): Flow<List<CinturaEntidade>>
-    @Query("SELECT * FROM cinturas ORDER BY data") suspend fun listar(): List<CinturaEntidade>
-    @Upsert suspend fun salvar(cintura: CinturaEntidade)
-    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun inserir(cinturas: List<CinturaEntidade>)
-    @Query("DELETE FROM cinturas WHERE data = :dia") suspend fun apagar(dia: LocalDate)
-    @Query("DELETE FROM cinturas") suspend fun limpar()
+interface MedidaDao {
+    @Query("SELECT * FROM medidas ORDER BY data") fun observar(): Flow<List<MedidaEntidade>>
+    @Query("SELECT * FROM medidas ORDER BY data") suspend fun listar(): List<MedidaEntidade>
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun inserir(medidas: List<MedidaEntidade>)
+    @Query("DELETE FROM medidas WHERE data = :dia AND parte = :parte") suspend fun apagar(dia: LocalDate, parte: ParteCorpo)
+    @Query("DELETE FROM medidas") suspend fun limpar()
 }
 
 @Dao

@@ -31,6 +31,8 @@ data class Perfil(
     val atividade: Atividade = Atividade.SEDENTARIO,
     val objetivo: Objetivo = Objetivo.MANTER,
     val gestanteOuLactante: Boolean = false,
+    /** Onde a pessoa quer chegar ao perder ou ganhar peso. Nulo se ela nao escolheu. */
+    val pesoDesejadoKg: Double? = null,
     /** Meta escrita pela pessoa. Nulo usa a calculada. */
     val metaManual: Metas? = null,
     /** Correcao do gasto pelo peso real, em kcal, aceita pela pessoa (CorrecaoMeta). */
@@ -40,11 +42,18 @@ data class Perfil(
 ) {
     fun idade(hoje: LocalDate): Int = ChronoUnit.YEARS.between(nascimento, hoje).toInt()
 
-    /** A correcao foi medida contra a formula antiga: se a formula muda, ela deixa de valer. */
-    fun comNovosDados(novo: Perfil): Perfil {
+    /**
+     * A correcao foi medida contra a formula antiga: se a formula muda, ela deixa de valer.
+     * O peso desejado vale para um objetivo: 70 kg para quem perdia nao serve para quem quer ganhar.
+     */
+    fun comNovosDados(dados: Perfil): Perfil {
+        val novo = if (objetivo == dados.objetivo) dados else dados.copy(pesoDesejadoKg = null)
         val mesmaFormula = sexo == novo.sexo && nascimento == novo.nascimento && alturaCm == novo.alturaCm && gorduraPct == novo.gorduraPct && atividade == novo.atividade
         return if (mesmaFormula) novo else novo.copy(ajusteKcal = 0, correcaoEm = null)
     }
+
+    /** Chegou ao peso: as calorias passam a ser as do gasto, mesmo para quem escreveu a propria meta. */
+    fun paraManter() = copy(objetivo = Objetivo.MANTER, pesoDesejadoKg = null, metaManual = null)
 
     fun imc(pesoKg: Double): Double = pesoKg / ((alturaCm / 100) * (alturaCm / 100))
 }

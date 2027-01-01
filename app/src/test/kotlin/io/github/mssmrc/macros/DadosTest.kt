@@ -24,6 +24,14 @@ import io.github.mssmrc.macros.nucleo.diario.ItemComida
 import io.github.mssmrc.macros.nucleo.diario.Refeicao
 import io.github.mssmrc.macros.nucleo.perfil.Perfil
 import io.github.mssmrc.macros.nucleo.perfil.Sexo
+import io.github.mssmrc.macros.nucleo.perfil.Objetivo
+import io.github.mssmrc.macros.nucleo.peso.Frequencia
+import io.github.mssmrc.macros.nucleo.peso.LembretePeso
+import io.github.mssmrc.macros.nucleo.peso.ParteCorpo
+import io.github.mssmrc.macros.nucleo.relatorio.ResumoSemana
+import io.github.mssmrc.macros.dados.MedidaEntidade
+import io.github.mssmrc.macros.ui.progresso.textoResumo
+import android.database.sqlite.SQLiteDatabase
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
@@ -118,7 +126,8 @@ class DadosTest {
         dep.diario.salvarPrato("Domingo", listOf(fatia))
         dep.agua.beber(hoje, 300)
         dep.agua.ajustar(AjusteAgua(300, 2500))
-        dep.perfil.medirCintura(hoje, 82.5)
+        dep.perfil.medir(hoje, mapOf(ParteCorpo.CINTURA to 82.5, ParteCorpo.BRACO to 31.0))
+        dep.preferencias.salvarLembretePeso(LembretePeso(Frequencia.MENSAL, diaMes = 5))
         dep.alimentos.salvarReceita(Receita(0, "Bolo cortado", listOf(fatia), 2.0))
         dep.preferencias.salvarCor("mirtilo")
         dep.preferencias.salvarModo(ModoTema.ESCURO)
@@ -136,9 +145,38 @@ class DadosTest {
         assertEquals(dep.diario.pratos.first(), outro.diario.pratos.first())
         assertEquals(300, outro.agua.copos(hoje).first().single().ml)
         assertEquals(AjusteAgua(300, 2500), outro.agua.ajuste.first())
-        assertEquals(dep.perfil.cinturas.first(), outro.perfil.cinturas.first())
+        assertEquals(2, outro.perfil.medidas.first().size)
+        assertEquals(dep.perfil.medidas.first(), outro.perfil.medidas.first())
+        assertEquals(5, outro.preferencias.lembretePeso.first()?.diaMes)
         assertEquals(dep.alimentos.receitas.first(), outro.alimentos.receitas.first())
         assertEquals(Aparencia(ModoTema.ESCURO, "mirtilo"), outro.preferencias.aparencia.first())
+    }
+
+    @Test fun `chegar ao peso oferece manter`() = runBlocking {
+        dep.perfil.salvar(Perfil(Sexo.MASCULINO, LocalDate.of(1990, 1, 1), 178.0, objetivo = Objetivo.PERDER, pesoDesejadoKg = 75.0))
+        dep.perfil.pesar(hoje, 80.0)
+        assertNull(dep.perfil.chegada.first())
+        dep.perfil.pesar(hoje, 74.8)
+        val chegada = dep.perfil.chegada.first()!!
+        assertTrue(chegada.kcalManter > dep.perfil.metas.first()!!.metas.kcal)
+        dep.perfil.adiarManter(chegada)
+        assertNull(dep.perfil.chegada.first())
+        dep.perfil.manterPeso()
+        assertEquals(chegada.kcalManter, dep.perfil.metas.first()!!.metas.kcal)
+    }
+
+    @Test fun `resumo da semana aparece ate ser fechado`() = runBlocking {
+        dep.perfil.salvar(Perfil(Sexo.MASCULINO, LocalDate.of(1990, 1, 1), 178.0))
+        dep.perfil.pesar(hoje, 80.0)
+        val inicio = ResumoSemana.inicioDaSemanaPassada(hoje)
+        for (i in 0L..3L) dep.diario.adicionar(inicio.plusDays(i), 1, List(5) { fatia })
+        dep.agua.beber(inicio, 1000); dep.agua.beber(inicio, 800)
+        val r = dep.semana.novo.first()!!
+        assertEquals(1800, r.aguaMl); assertEquals(4, r.diasCompletos)
+        assertEquals("Média por dia: 1.800 kcal, ${r.proteina} g de proteína e 1,8 litro de água.", textoResumo(r))
+        dep.semana.marcarVisto(r)
+        assertNull(dep.semana.novo.first())
+        assertEquals(r, dep.semana.semanaPassada.first())
     }
 
     @Test fun `receita aparece na busca e some quando apagada`() = runBlocking {
@@ -168,9 +206,9 @@ class DadosTest {
         assertTrue("29/12/2026;720;" in planilhas[0]); assertEquals(84, planilhas[1].lines().size)
     }
 
-    /** O banco da 0.4.1 (versao 2) abre na versao nova sem perder nada. */
-    @Test fun `atualizar do banco anterior`() = runBlocking {
-        val esquema = Json.parseToJsonElement(File("schemas/${BancoDados::class.java.name}/2.json").readText()).jsonObject["database"]!!.jsonObject
+    /** Cria um banco como o de uma versao antiga, preenche e abre com a versao de hoje. */
+    private fun atualizarDe(versao: Int, preencher: (SQLiteDatabase) -> Unit): BancoDados {
+        val esquema = Json.parseToJsonElement(File("schemas/${BancoDados::class.java.name}/$versao.json").readText()).jsonObject["database"]!!.jsonObject
         contexto.deleteDatabase("antigo.db")
         contexto.openOrCreateDatabase("antigo.db", 0, null).use { db ->
             esquema["entities"]!!.jsonArray.map { it.jsonObject }.forEach { e ->
@@ -178,11 +216,24 @@ class DadosTest {
                 (listOf(e["createSql"]!!) + e["indices"]?.jsonArray.orEmpty().map { it.jsonObject["createSql"]!! }).forEach { db.execSQL(it.jsonPrimitive.content.replace("\${TABLE_NAME}", nome)) }
             }
             esquema["setupQueries"]!!.jsonArray.forEach { db.execSQL(it.jsonPrimitive.content) }
+            preencher(db)
+            db.version = versao
+        }
+        return BancoDados.configurar(Room.databaseBuilder(contexto, BancoDados::class.java, "antigo.db")).also { bancos += it }
+    }
+
+    /** A 0.5.0 (versao 3) so media a cintura. */
+    @Test fun `cinturas antigas viram medidas`() = runBlocking {
+        val banco = atualizarDe(3) { it.execSQL("INSERT INTO cinturas (data, cm) VALUES ('2026-12-30', 88.5)") }
+        assertEquals(listOf(MedidaEntidade(LocalDate.of(2026, 12, 30), ParteCorpo.CINTURA, 88.5)), banco.medidas().listar())
+    }
+
+    /** O banco da 0.4.1 (versao 2) abre na versao nova sem perder nada. */
+    @Test fun `atualizar do banco anterior`() = runBlocking {
+        val banco = atualizarDe(2) { db ->
             db.execSQL("INSERT INTO refeicoes VALUES (1, 'Almoço', '12:00', 0, 0)")
             db.execSQL("INSERT INTO registros (data, refeicaoId, alimentoId, nome, kcal, proteina, carbo, gordura, fibra, alcool, liquido, quantidade, medida, gramasDaMedida) VALUES ('2026-12-29', 1, 'taco:1', 'Arroz', 124, 2.6, 25.8, 1, 2.7, 0, 0, 100, 'g', 1)")
-            db.version = 2
         }
-        val banco = BancoDados.configurar(Room.databaseBuilder(contexto, BancoDados::class.java, "antigo.db")).also { bancos += it }
         assertEquals(124.0, banco.registros().listar().single().paraItem().nutrientes.kcal, 0.001)
         assertEquals(0.0, banco.registros().listar().single().porCem.sodio, 0.0)
         banco.agua().inserir(listOf(CopoEntidade(0, hoje, 200)))
@@ -205,6 +256,5 @@ class DadosTest {
         fun dia(h: String) = Agendador.proximoHorario(agora, Refeicao(1, "x", h)).toLocalDateTime().toString()
         assertEquals("2026-12-29T19:30", dia("19:30"))
         assertEquals("2026-12-30T12:30", dia("12:30"))
-        assertEquals("2027-01-04T07:00", Agendador.proximaPesagem(agora).toLocalDateTime().toString())
     }
 }

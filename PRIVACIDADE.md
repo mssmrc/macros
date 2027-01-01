@@ -6,7 +6,7 @@ O Macros é um app de código aberto para registrar refeições e acompanhar cal
 
 ## O que fica no celular
 
-Perfil (sexo, nascimento, altura, percentual de gordura, objetivo), refeições, água, treinos, pesos, cintura, receitas, alimentos cadastrados e ajustes ficam guardados no próprio aparelho. O app não tem anúncios, estatísticas de uso nem rastreamento, e funciona sem conta. Se o backup do Android estiver ligado no celular, o próprio sistema pode incluir esses dados no backup da conta Google da pessoa.
+Perfil (sexo, nascimento, altura, percentual de gordura, objetivo, peso desejado), refeições, água, treinos, pesos, medidas do corpo, receitas, alimentos cadastrados e ajustes ficam guardados no próprio aparelho. O app não tem anúncios, estatísticas de uso nem rastreamento, e funciona sem conta. Se o backup do Android estiver ligado no celular, o próprio sistema pode incluir esses dados no backup da conta Google da pessoa.
 
 ## Treinos do relógio (opcional)
 

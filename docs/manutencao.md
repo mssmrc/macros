@@ -29,9 +29,9 @@ Inclua uma linha em `ui/tema/Paleta.kt`. O `PaletaTest` avisa se algum texto fic
 Nunca mude uma tabela sem migração: o app de quem já usa fecharia ao abrir.
 1. Altere a entidade em `dados/Entidades.kt`.
 2. Aumente `version` em `dados/BancoDados.kt`.
-3. Tabela ou coluna nova com valor padrão: inclua `AutoMigration(3, 4)` em `autoMigrations` e o Room faz o resto. Se precisar mexer nos dados, escreva a migração em `MIGRACOES`, por exemplo:
+3. Tabela ou coluna nova com valor padrão: inclua `AutoMigration(4, 5)` em `autoMigrations` e o Room faz o resto. Se precisar mexer nos dados, escreva a migração em `MIGRACOES`, por exemplo:
    ```kotlin
-   object : Migration(3, 4) {
+   object : Migration(4, 5) {
        override fun migrate(db: SupportSQLiteDatabase) = db.execSQL("ALTER TABLE registros ADD COLUMN nota TEXT")
    }
    ```
@@ -61,6 +61,11 @@ Siga o comentário no topo de `widget/Widgets.kt`. Passe por ele no `WidgetTest`
 
 ### Exportar
 O conteúdo sai de `nucleo/.../relatorio/Relatorio.kt`. A planilha também é montada lá; o desenho do PDF fica em `dados/exportar/RelatorioPdf.kt`, e só dá para conferir em um Android de verdade.
+
+### Medidas e lembretes
+- **Parte do corpo nova:** uma linha em `ParteCorpo` (núcleo). A tela, o banco e o backup já a aceitam. Não mude os nomes existentes do enum: eles estão gravados.
+- **Aviso novo:** um `ID_` negativo e um bloco em `Agendador.reagendar`, e o texto em `LembreteReceptor`. Se o toque abrir uma tela, trate o número em `ui/Navegacao.kt`.
+- **Resumo da semana:** a conta está em `nucleo/.../relatorio/ResumoSemana.kt`; cartão, aviso e Progresso usam o mesmo texto (`textoResumo`).
 
 ### Atualizar bibliotecas
 As versões ficam todas em `gradle/libs.versions.toml`. Troque uma por vez e rode os testes.

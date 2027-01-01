@@ -7,11 +7,11 @@ import android.content.Intent
 import io.github.mssmrc.macros.dados.DiarioRepositorio
 import io.github.mssmrc.macros.dados.Preferencias
 import io.github.mssmrc.macros.nucleo.diario.Refeicao
+import io.github.mssmrc.macros.nucleo.peso.Frequencia
+import io.github.mssmrc.macros.nucleo.peso.LembretePeso
 import kotlinx.coroutines.flow.first
-import java.time.DayOfWeek
 import java.time.LocalTime
 import java.time.ZonedDateTime
-import java.time.temporal.TemporalAdjusters
 
 /**
  * Agenda os avisos no proprio celular, sem servidor. Cada alarme toca uma vez e, ao tocar,
@@ -30,7 +30,9 @@ class Agendador(
             if (r.lembrete && !r.arquivada) agendar(proximoHorario(agora, r), aviso) else alarmes.cancel(aviso)
         }
         val peso = intencao(ID_PESO, "")
-        if (preferencias.lembretePeso.first()) agendar(proximaPesagem(agora), peso) else alarmes.cancel(peso)
+        preferencias.lembretePeso.first()?.let { agendar(it.proximo(agora), peso) } ?: alarmes.cancel(peso)
+        val resumo = intencao(ID_RESUMO, "")
+        if (preferencias.avisoResumo.first()) agendar(AVISO_RESUMO.proximo(agora), resumo) else alarmes.cancel(resumo)
     }
 
     /**
@@ -53,18 +55,14 @@ class Agendador(
         const val EXTRA_ID = "refeicaoId"
         const val EXTRA_NOME = "nome"
         const val ID_PESO = -1L
+        const val ID_RESUMO = -3L
+        /** Segunda de manha, com a semana anterior completa. */
+        private val AVISO_RESUMO = LembretePeso(Frequencia.SEMANAL, diaSemana = 1, horario = "09:00")
         private const val JANELA_MS = 10 * 60 * 1000L
-        private val HORA_PESO = LocalTime.of(7, 0)
 
         fun proximoHorario(agora: ZonedDateTime, refeicao: Refeicao): ZonedDateTime {
             val hoje = agora.with(LocalTime.parse(refeicao.horario))
             return if (hoje.isAfter(agora)) hoje else hoje.plusDays(1)
-        }
-
-        /** Segunda de manha, em jejum: o melhor momento para comparar uma semana com a outra. */
-        fun proximaPesagem(agora: ZonedDateTime): ZonedDateTime {
-            val nesta = agora.with(TemporalAdjusters.nextOrSame(DayOfWeek.MONDAY)).with(HORA_PESO)
-            return if (nesta.isAfter(agora)) nesta else nesta.plusWeeks(1)
         }
     }
 }

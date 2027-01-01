@@ -27,6 +27,8 @@ import io.github.mssmrc.macros.nucleo.alimento.Porcao
 import io.github.mssmrc.macros.nucleo.diario.ItemComida
 import io.github.mssmrc.macros.nucleo.perfil.Perfil
 import io.github.mssmrc.macros.nucleo.perfil.Sexo
+import io.github.mssmrc.macros.nucleo.perfil.Objetivo
+import io.github.mssmrc.macros.nucleo.peso.ParteCorpo
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Rule
@@ -85,16 +87,40 @@ open class FluxoTest {
         tocar("Perfil"); esperar("Voltar à meta calculada"); app.onNodeWithText("Voltar à meta calculada").performScrollTo(); foto("25-corrigida")
     }
 
+    /** Quem chegou ao peso em uma segunda-feira cheia de novidades: manter, resumo da semana e ideias. */
+    @Test fun `chegada ao peso e resumo da semana`() {
+        val dep = (app.activity.application as MacrosApp).dependencias
+        val hoje = LocalDate.now()
+        runBlocking {
+            dep.perfil.salvar(Perfil(Sexo.FEMININO, LocalDate.of(1992, 3, 4), 165.0, 28.0, objetivo = Objetivo.PERDER, pesoDesejadoKg = 62.0))
+            for (i in listOf(35L, 20L, 7L, 0L)) dep.perfil.pesar(hoje.minusDays(i), 61.0 + i * 0.05)
+            for ((i, cm) in listOf(60L to 84.0, 30L to 81.5, 0L to 79.0)) dep.perfil.medir(hoje.minusDays(i), mapOf(ParteCorpo.CINTURA to cm, ParteCorpo.QUADRIL to cm + 20))
+            val frango = Alimento("meu:1", "Peito de frango", Alimento.GRUPO_USUARIO, Nutrientes(160.0, 32.0, 0.0, 3.0), medidas = listOf(Medida("filé", 120.0)))
+            val arroz = Alimento("meu:2", "Arroz com feijão", Alimento.GRUPO_USUARIO, Nutrientes(110.0, 4.0, 21.0, 1.0), medidas = listOf(Medida("escumadeira", 100.0)))
+            for (i in 1L..13L) dep.diario.adicionar(hoje.minusDays(i), 1, listOf(ItemComida.de(frango, Porcao(3.0, frango.medidas.first())), ItemComida.de(arroz, Porcao(7.0, arroz.medidas.first()))))
+            dep.diario.adicionar(hoje, 1, listOf(ItemComida.de(frango, Porcao(1.0, frango.medidas.first())), ItemComida.de(arroz, Porcao(2.0, arroz.medidas.first()))))
+            dep.agua.beber(hoje.minusDays(7), 1800)
+        }
+        esperar("Você chegou aos 62 kg"); esperar("Ideias para o que ainda cabe"); foto("26-chegada")
+        app.onNodeWithText("Outra quantidade").performScrollTo(); foto("27-ideias")
+        tocar("Progresso"); esperar("Semana passada"); foto("28a-topo"); app.onNodeWithText("Macros").performScrollTo(); foto("28-semana")
+        app.onNodeWithText("Tirar medidas").performScrollTo(); foto("28b-medidas"); rolarETocar("Cintura"); esperar("a menos desde"); foto("29-cintura")
+        rolarETocar("Fechar"); app.waitUntilDoesNotExist(hasText("Fechar"), 5_000)
+        tocar("Hoje"); rolarETocar("Passar a manter"); app.waitUntilDoesNotExist(hasText("Você chegou aos 62 kg"), 5_000)
+    }
+
     /** As preferencias vivem no processo inteiro; sem limpar, o tema de um teste vaza para o proximo. */
     @After fun limpar() = runBlocking<Unit> { app.activity.armazemPreferencias.edit { it.clear() } }
 
     @Test fun `do cadastro ao primeiro dia registrado`() {
         esperar("Qual é o seu objetivo?"); tocar("Perder"); foto("01-inicio")
         tocar("Continuar"); tocar("Masculino")
-        digitar("Nascimento", "01051990"); digitar("Altura", "178"); digitar("Peso", "80,4"); foto("02-dados")
+        digitar("Nascimento", "01051990"); digitar("Altura", "178"); digitar("Peso atual", "80,4"); foto("02-dados")
         tocar("Continuar"); app.onNodeWithContentDescription("Cerca de 22% de gordura").performClick(); foto("03-gordura")
         tocar("Continuar"); tocar("Caminho um pouco"); foto("04-rotina")
-        tocar("Continuar"); foto("05-meta"); tocar("Começar")
+        tocar("Continuar"); esperar("Seu peso desejado"); foto("04b-peso-desejado")
+        rolarETocar("Usar a sugestão: 75 kg"); esperar("Seguindo a meta à risca"); foto("04c-peso-escolhido")
+        tocar("Continuar"); esperar("Sua meta por dia"); foto("05-meta"); tocar("Começar")
 
         esperar("Refeições"); foto("06-hoje-vazio")
         app.onNodeWithContentDescription("Registrar comida").performClick()
@@ -107,7 +133,7 @@ open class FluxoTest {
 
         // Texto exato: "338 kcal" tambem aparece no prato favorito, antes de o almoco atualizar.
         app.waitUntilAtLeastOneExists(hasText("338 kcal"), 15_000); tocar("Almoço"); foto("11-hoje"); esperar("2 unidades, 100 g")
-        rolarETocar("Pratos favoritos que ainda cabem"); foto("12-hoje-fim")
+        rolarETocar("Ideias para o que ainda cabe"); foto("12-hoje-fim")
 
         rolarETocar("Bebi um copo de 250 ml"); esperar("meta de 2 litros"); esperar("250 ml")
         rolarETocar("Mudar o copo e a meta"); foto("12a-copo"); rolarETocar("Salvar"); app.waitUntilDoesNotExist(hasText("Tamanho do copo"), 5_000)
@@ -117,9 +143,13 @@ open class FluxoTest {
         esperar("= saldo de"); rolarETocar("Corrida"); esperar("Descontar do dia"); foto("12c-treino-aberto")
         rolarETocar("Fechar"); app.waitUntilDoesNotExist(hasText("Descontar do dia"), 5_000)
 
-        tocar("Progresso"); esperar("Meta da semana"); foto("13-progresso")
+        tocar("Progresso"); esperar("Meta da semana"); esperar("para 75 kg. Previsão"); foto("13-progresso")
         tocar("Pesar hoje"); foto("14-pesar"); tocar("Salvar")
-        rolarETocar("Medir hoje"); digitar("Cintura", "88,5"); rolarETocar("Salvar"); esperar("88,5 cm")
+        rolarETocar("Tirar medidas"); digitar("Cintura", "88,5"); digitar("Braço", "33"); foto("14c-medir"); rolarETocar("Salvar"); esperar("88,5 cm")
+        rolarETocar("Cintura"); esperar("aparece a curva"); foto("14d-historico"); rolarETocar("Fechar")
+        app.waitUntilDoesNotExist(hasText("aparece a curva", substring = true), 5_000)
+        rolarETocar("Lembrete de pesagem"); esperar("Próximo aviso"); foto("14e-lembrete"); tocar("Quinzenal"); foto("14f-quinzenal"); rolarETocar("Salvar")
+        esperar("A cada duas semanas"); app.onNodeWithText("Tirar medidas").performScrollTo(); foto("14g-medidas")
         app.onNodeWithText("Macros").performScrollTo(); foto("14b-macros")
         tocar("Alimentos"); esperar("Ovo com arroz"); foto("15-alimentos")
         rolarETocar("Cadastrar alimento"); digitar("Nome", "Granola da feira"); digitar("Calorias", "420"); digitar("Proteína", "10"); foto("16-novo-alimento")
@@ -136,6 +166,7 @@ open class FluxoTest {
         esperar("No prato, 1 item"); app.onNodeWithContentDescription("Voltar").performClick(); tocar("Sair")
 
         tocar("Perfil"); esperar("Sua meta"); foto("17-perfil")
+        app.onNodeWithText("Peso desejado").performScrollTo(); foto("17e-peso")
         rolarETocar("Definida por mim"); esperar("Sua meta do dia")
         app.onNode(hasSetTextAction() and hasText("Calorias", substring = true)).performTextReplacement("1200"); esperar("O mínimo para você")
         app.onNode(hasSetTextAction() and hasText("Calorias", substring = true)).performTextReplacement("2100"); foto("17c-meta"); rolarETocar("Usar esta meta")

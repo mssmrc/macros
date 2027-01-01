@@ -25,11 +25,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import io.github.mssmrc.macros.nucleo.diario.PratoFavorito
+import io.github.mssmrc.macros.nucleo.diario.Ideia
 import io.github.mssmrc.macros.ui.Formato
 import io.github.mssmrc.macros.ui.agua.SecaoAgua
 import io.github.mssmrc.macros.ui.componentes.*
 import io.github.mssmrc.macros.ui.modelo
+import io.github.mssmrc.macros.ui.progresso.textoResumo
 import io.github.mssmrc.macros.ui.tema.Tema
 import io.github.mssmrc.macros.ui.treinos.SecaoTreinos
 import java.time.LocalDate
@@ -42,13 +43,17 @@ fun HojeTela(aoRegistrar: (LocalDate, Long, editar: Boolean) -> Unit, aoEditarRe
     val estado by modelo.estado.collectAsStateWithLifecycle()
     val versaoNova by modelo.versaoNova.collectAsStateWithLifecycle()
     val sugestao by modelo.sugestao.collectAsStateWithLifecycle()
+    val chegada by modelo.chegada.collectAsStateWithLifecycle()
+    val resumo by modelo.resumo.collectAsStateWithLifecycle()
     val agua by modelo.agua.collectAsStateWithLifecycle()
     estado?.let {
         HojeConteudo(
-            it, modelo::irPara, aoRegistrar, modelo::registrarPrato, aoEditarRefeicoes, aoVerProgresso,
+            it, modelo::irPara, aoRegistrar, modelo::registrarIdeia, aoEditarRefeicoes, aoVerProgresso,
             avisos = {
                 val espaco = Modifier.padding(start = MargemTela, end = MargemTela, top = 20.dp)
                 versaoNova?.let { v -> AvisoVersao(v, { modelo.dispensarVersao(v) }, espaco) }
+                chegada?.let { c -> AvisoChegada(c, modelo::manterPeso, { modelo.adiarManter(c) }, espaco) }
+                resumo?.let { r -> CartaoAviso("Resumo da sua semana", textoResumo(r), "Ver no Progresso", { modelo.fecharResumo(r); aoVerProgresso() }, { modelo.fecharResumo(r) }, espaco, "Fechar") }
                 sugestao?.let { s -> AvisoCorrecao(s, { modelo.aceitarMeta(s) }, modelo::adiarMeta, espaco) }
             },
             agua = { agua?.let { a -> SecaoAgua(a, modelo::beber, modelo::apagarCopo, modelo::ajustarAgua) } },
@@ -62,14 +67,14 @@ fun HojeConteudo(
     e: EstadoHoje,
     aoMudarDia: (LocalDate) -> Unit,
     aoRegistrar: (LocalDate, Long, Boolean) -> Unit,
-    aoRegistrarPrato: (PratoFavorito, Long) -> Unit,
+    aoRegistrarIdeia: (Ideia, Long) -> Unit,
     aoEditarRefeicoes: () -> Unit,
     aoVerProgresso: () -> Unit,
     avisos: @Composable () -> Unit,
     agua: @Composable () -> Unit,
     treinos: @Composable () -> Unit,
 ) {
-    var pratoEscolhido by remember { mutableStateOf<PratoFavorito?>(null) }
+    var ideiaEscolhida by remember { mutableStateOf<Ideia?>(null) }
     Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
         Cabecalho {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -102,27 +107,32 @@ fun HojeConteudo(
             }
             BotaoTexto("Incluir ou mudar refeições", aoEditarRefeicoes, Modifier.padding(top = 4.dp), Icones.Mais)
         }
-        agua()
-        treinos()
-        if (e.consumido.kcal > 0) SecaoFibraESodio(e.consumido)
-        if (e.pratosQueCabem.isNotEmpty() && e.dia == e.hoje) Secao("Pratos favoritos que ainda cabem") {
+        if (e.ideias.isNotEmpty()) Secao("Ideias para o que ainda cabe") {
+            TextoSuave((if (e.restante.proteina >= 5) "Ainda faltam ${Formato.inteiro(e.restante.proteina)} g de proteína. " else "") + "São comidas que você já registrou, na porção de costume.", Modifier.padding(bottom = 10.dp))
             Cartao(cor = Tema.cores.suave) {
-                e.pratosQueCabem.forEachIndexed { i, p ->
+                e.ideias.forEachIndexed { i, ideia ->
                     Linha(
-                        p.nome, detalhe = "${Formato.inteiro(p.nutrientes.proteina)} g de proteína, ${Formato.inteiro(p.nutrientes.kcal)} kcal",
-                        aoTocar = { pratoEscolhido = p }, divisor = i < e.pratosQueCabem.lastIndex,
+                        ideia.nome, detalhe = detalheIdeia(ideia), aoTocar = { ideiaEscolhida = ideia }, divisor = i < e.ideias.lastIndex,
                     ) { Icon(Icones.Mais, null) }
                 }
             }
         }
+        agua()
+        treinos()
+        if (e.consumido.kcal > 0) SecaoFibraESodio(e.consumido)
     }
-    pratoEscolhido?.let { prato ->
-        Folha("Em qual refeição?", { pratoEscolhido = null }) {
+    ideiaEscolhida?.let { ideia ->
+        Folha("Em qual refeição?", { ideiaEscolhida = null }) {
             e.refeicoes.forEach { r ->
-                Linha(r.refeicao.nome, aoTocar = { pratoEscolhido = null; aoRegistrarPrato(prato, r.refeicao.id) }) { Icon(Icones.Mais, null) }
+                Linha(r.refeicao.nome, aoTocar = { ideiaEscolhida = null; aoRegistrarIdeia(ideia, r.refeicao.id) }) { Icon(Icones.Mais, null) }
             }
         }
     }
+}
+
+private fun detalheIdeia(i: Ideia): String {
+    val valores = "${Formato.inteiro(i.nutrientes.proteina)} g de proteína, ${Formato.inteiro(i.nutrientes.kcal)} kcal"
+    return i.itens.singleOrNull()?.let { "${Formato.porcao(it.porcao, it.liquido)}: $valores" } ?: valores
 }
 
 /** "Comeu 2.000 − 184 dos treinos = saldo de 1.816 kcal". */

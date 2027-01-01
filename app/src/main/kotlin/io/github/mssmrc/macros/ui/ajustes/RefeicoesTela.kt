@@ -27,6 +27,7 @@ import androidx.lifecycle.viewModelScope
 import io.github.mssmrc.macros.Dependencias
 import io.github.mssmrc.macros.nucleo.diario.Refeicao
 import io.github.mssmrc.macros.nucleo.diario.RegrasRefeicao
+import io.github.mssmrc.macros.nucleo.peso.LembretePeso
 import io.github.mssmrc.macros.ui.comoEstado
 import io.github.mssmrc.macros.ui.componentes.*
 import io.github.mssmrc.macros.ui.modelo
@@ -36,11 +37,14 @@ import kotlinx.coroutines.launch
 
 class RefeicoesModelo(private val dep: Dependencias) : ViewModel() {
     val refeicoes = dep.diario.refeicoes.map { l -> l.filter { !it.arquivada } }.comoEstado(this, emptyList())
-    val lembretePeso = dep.preferencias.lembretePeso.comoEstado(this, false)
+    val avisoResumo = dep.preferencias.avisoResumo.comoEstado(this, false)
+    val lembretePeso = dep.preferencias.lembretePeso.comoEstado(this, null)
 
     fun salvar(r: Refeicao) = mudar { dep.diario.salvarRefeicao(r) }
     fun remover(r: Refeicao) = mudar { if (dep.diario.removerRefeicao(r)) dep.lembretes.cancelar(r.id) }
-    fun lembrarPeso(ligado: Boolean) = mudar { dep.preferencias.salvarLembretePeso(ligado) }
+    fun lembrarPeso(l: LembretePeso?) = mudar { dep.preferencias.salvarLembretePeso(l) }
+
+    fun avisarResumo(ligado: Boolean) = mudar { dep.preferencias.salvarAvisoResumo(ligado) }
 
     private fun mudar(tarefa: suspend () -> Unit) {
         viewModelScope.launch { tarefa(); dep.lembretes.reagendar() }
@@ -52,12 +56,14 @@ fun RefeicoesTela(aoVoltar: () -> Unit) {
     val modelo = modelo { dep, _ -> RefeicoesModelo(dep) }
     val refeicoes by modelo.refeicoes.collectAsStateWithLifecycle()
     val lembretePeso by modelo.lembretePeso.collectAsStateWithLifecycle()
-    RefeicoesConteudo(refeicoes, lembretePeso, modelo::salvar, modelo::remover, modelo::lembrarPeso, aoVoltar)
+    val avisoResumo by modelo.avisoResumo.collectAsStateWithLifecycle()
+    RefeicoesConteudo(refeicoes, lembretePeso, avisoResumo, modelo::salvar, modelo::remover, modelo::lembrarPeso, modelo::avisarResumo, aoVoltar)
 }
 
 @Composable
 fun RefeicoesConteudo(
-    refeicoes: List<Refeicao>, lembretePeso: Boolean, aoSalvar: (Refeicao) -> Unit, aoRemover: (Refeicao) -> Unit, aoLembrarPeso: (Boolean) -> Unit, aoVoltar: () -> Unit,
+    refeicoes: List<Refeicao>, lembretePeso: LembretePeso?, avisoResumo: Boolean, aoSalvar: (Refeicao) -> Unit, aoRemover: (Refeicao) -> Unit,
+    aoLembrarPeso: (LembretePeso?) -> Unit, aoAvisarResumo: (Boolean) -> Unit, aoVoltar: () -> Unit,
 ) {
     var editando by remember { mutableStateOf<Refeicao?>(null) }
     val pedirPermissao = pedidoDeNotificacao()
@@ -74,7 +80,14 @@ fun RefeicoesConteudo(
             BotaoContorno("Incluir refeição", { editando = Refeicao(0, "", "16:00") }, Modifier.fillMaxWidth().padding(top = 14.dp), Icones.Mais)
         }
         Secao("Peso") {
-            Linha("Lembrar de pesar", detalhe = "Toda segunda, às 7 h") { Switch(lembretePeso, { if (it) pedirPermissao(); aoLembrarPeso(it) }, Modifier.semantics { contentDescription = "Lembrar de pesar" }) }
+            LinhaLembretePeso(lembretePeso, aoLembrarPeso)
+        }
+        Secao("Semana") {
+            Cartao {
+                Linha("Resumo da semana", detalhe = "Toda segunda, às 9 h: suas médias e o peso") {
+                    Switch(avisoResumo, { if (it) pedirPermissao(); aoAvisarResumo(it) }, Modifier.semantics { contentDescription = "Aviso do resumo da semana" })
+                }
+            }
         }
     }
     editando?.let { r ->
@@ -98,7 +111,7 @@ private fun FolhaRefeicao(r: Refeicao, podeRemover: Boolean, aoSalvar: (Refeicao
 
 /** No Android 13 ou mais novo, o app precisa pedir para mostrar notificacoes. */
 @Composable
-private fun pedidoDeNotificacao(): () -> Unit {
+internal fun pedidoDeNotificacao(): () -> Unit {
     val pedido = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
     return { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) pedido.launch(Manifest.permission.POST_NOTIFICATIONS) }
 }

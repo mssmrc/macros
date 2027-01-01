@@ -15,6 +15,7 @@ import io.github.mssmrc.macros.dados.versao.EstadoVersao
 import io.github.mssmrc.macros.nucleo.agua.AjusteAgua
 import io.github.mssmrc.macros.nucleo.agua.RegrasAgua
 import io.github.mssmrc.macros.nucleo.perfil.Perfil
+import io.github.mssmrc.macros.nucleo.peso.LembretePeso
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -48,7 +49,21 @@ class Preferencias(private val armazem: DataStore<Preferences>, private val chav
         Aparencia(ModoTema.entries.firstOrNull { it.name == p[MODO] } ?: ModoTema.AUTOMATICO, p[COR] ?: Aparencia().cor)
     }.distinctUntilChanged()
 
-    val lembretePeso: Flow<Boolean> = armazem.data.map { it[LEMBRETE_PESO] ?: false }.distinctUntilChanged()
+    /** Nulo quando desligado. Ate a 0.5.0 era so ligado ou desligado, toda segunda. */
+    val lembretePeso: Flow<LembretePeso?> = armazem.data.map { p ->
+        p[LEMBRETE_PESAGEM]?.let { json.decodeFromString(LembretePeso.serializer(), it) } ?: if (p[LEMBRETE_PESO_ANTIGO] == true) LembretePeso() else null
+    }.distinctUntilChanged()
+
+    /** Aviso de segunda com o resumo da semana. */
+    val avisoResumo: Flow<Boolean> = armazem.data.map { it[RESUMO_AVISO] == LIGADO }.distinctUntilChanged()
+    /** Segunda-feira do ultimo resumo que a pessoa fechou. */
+    val resumoVisto: Flow<String?> = armazem.data.map { it[RESUMO_VISTO] }.distinctUntilChanged()
+    /** Peso desejado em que a pessoa preferiu nao passar a manter. */
+    val chegadaAdiada: Flow<String?> = armazem.data.map { it[CHEGADA_ADIADA] }.distinctUntilChanged()
+
+    suspend fun salvarAvisoResumo(ligado: Boolean) = gravar { it[RESUMO_AVISO] = if (ligado) LIGADO else "nao" }
+    suspend fun salvarResumoVisto(inicio: String) = gravar { it[RESUMO_VISTO] = inicio }
+    suspend fun salvarChegadaAdiada(peso: String) = gravar { it[CHEGADA_ADIADA] = peso }
 
     val ultimoBackup: Flow<String?> = armazem.data.map { it[ULTIMO_BACKUP] }.distinctUntilChanged()
 
@@ -111,7 +126,10 @@ class Preferencias(private val armazem: DataStore<Preferences>, private val chav
     suspend fun salvarPerfil(perfil: Perfil) = gravar { it[PERFIL] = json.encodeToString(Perfil.serializer(), perfil) }
     suspend fun salvarModo(modo: ModoTema) = gravar { it[MODO] = modo.name }
     suspend fun salvarCor(cor: String) = gravar { it[COR] = cor }
-    suspend fun salvarLembretePeso(ligado: Boolean) = gravar { it[LEMBRETE_PESO] = ligado }
+    suspend fun salvarLembretePeso(l: LembretePeso?) = gravar {
+        it.remove(LEMBRETE_PESO_ANTIGO)
+        if (l == null) it.remove(LEMBRETE_PESAGEM) else it[LEMBRETE_PESAGEM] = json.encodeToString(LembretePeso.serializer(), l)
+    }
     suspend fun salvarUltimoBackup(data: String) = gravar { it[ULTIMO_BACKUP] = data }
 
     /** O que vai no backup alem do perfil. */
@@ -137,7 +155,12 @@ class Preferencias(private val armazem: DataStore<Preferences>, private val chav
         val PERFIL = stringPreferencesKey("perfil")
         val MODO = stringPreferencesKey("modo")
         val COR = stringPreferencesKey("cor")
-        val LEMBRETE_PESO = booleanPreferencesKey("lembretePeso")
+        val LEMBRETE_PESO_ANTIGO = booleanPreferencesKey("lembretePeso")
+        val LEMBRETE_PESAGEM = stringPreferencesKey("lembretePesagem")
+        const val LIGADO = "sim"
+        val RESUMO_AVISO = stringPreferencesKey("resumoAviso")
+        val RESUMO_VISTO = stringPreferencesKey("resumoVisto")
+        val CHEGADA_ADIADA = stringPreferencesKey("chegadaAdiada")
         val DRIVE_LIGADO = booleanPreferencesKey("driveLigado")
         val DRIVE_EMAIL = stringPreferencesKey("driveEmail")
         val DRIVE_ULTIMA = longPreferencesKey("driveUltimaCopia")
@@ -152,6 +175,6 @@ class Preferencias(private val armazem: DataStore<Preferences>, private val chav
         val ULTIMO_BACKUP = stringPreferencesKey("ultimoBackup")
 
         /** Ajustes que vao no backup. */
-        val NO_BACKUP = listOf(MODO, COR, TREINO_PARTE, TREINO_ORIGEM, AGUA_COPO, AGUA_META)
+        val NO_BACKUP = listOf(MODO, COR, TREINO_PARTE, TREINO_ORIGEM, AGUA_COPO, AGUA_META, LEMBRETE_PESAGEM, RESUMO_AVISO)
     }
 }

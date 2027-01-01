@@ -7,6 +7,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
+import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import io.github.mssmrc.macros.nucleo.alimento.Catalogo
 import io.github.mssmrc.macros.nucleo.alimento.Medida
@@ -24,9 +25,9 @@ import java.time.LocalDate
     entities = [
         RefeicaoEntidade::class, RegistroEntidade::class, PesagemEntidade::class,
         MeuAlimentoEntidade::class, PratoFavoritoEntidade::class, TreinoEntidade::class,
-        CopoEntidade::class, CinturaEntidade::class, ReceitaEntidade::class,
+        CopoEntidade::class, MedidaEntidade::class, ReceitaEntidade::class,
     ],
-    version = 3,
+    version = 4,
     // Tabela ou coluna nova: o Room escreve a migracao sozinho, comparando os arquivos de app/schemas.
     autoMigrations = [AutoMigration(1, 2), AutoMigration(2, 3)],
 )
@@ -39,11 +40,20 @@ abstract class BancoDados : RoomDatabase() {
     abstract fun pratos(): PratoFavoritoDao
     abstract fun treinos(): TreinoDao
     abstract fun agua(): AguaDao
-    abstract fun cinturas(): CinturaDao
+    abstract fun medidas(): MedidaDao
     abstract fun receitas(): ReceitaDao
 
     companion object {
-        private val MIGRACOES = arrayOf<androidx.room.migration.Migration>()
+        private val MIGRACOES = arrayOf<Migration>(
+            // A 0.5.0 so guardava a cintura; agora ela e uma das medidas.
+            object : Migration(3, 4) {
+                override fun migrate(db: SupportSQLiteDatabase) {
+                    db.execSQL("CREATE TABLE IF NOT EXISTS `medidas` (`data` TEXT NOT NULL, `parte` TEXT NOT NULL, `cm` REAL NOT NULL, PRIMARY KEY(`data`, `parte`))")
+                    db.execSQL("INSERT INTO medidas (data, parte, cm) SELECT data, 'CINTURA', cm FROM cinturas")
+                    db.execSQL("DROP TABLE cinturas")
+                }
+            },
+        )
 
         fun abrir(contexto: Context): BancoDados =
             configurar(Room.databaseBuilder(contexto, BancoDados::class.java, "macros.db"))

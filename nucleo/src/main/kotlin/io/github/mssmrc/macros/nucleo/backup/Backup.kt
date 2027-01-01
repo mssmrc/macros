@@ -6,7 +6,9 @@ import io.github.mssmrc.macros.nucleo.diario.PratoFavorito
 import io.github.mssmrc.macros.nucleo.diario.Refeicao
 import io.github.mssmrc.macros.nucleo.diario.Registro
 import io.github.mssmrc.macros.nucleo.perfil.Perfil
-import io.github.mssmrc.macros.nucleo.peso.Cintura
+import io.github.mssmrc.macros.nucleo.peso.CinturaAntiga
+import io.github.mssmrc.macros.nucleo.peso.MedidaCorpo
+import io.github.mssmrc.macros.nucleo.peso.ParteCorpo
 import io.github.mssmrc.macros.nucleo.peso.Pesagem
 import io.github.mssmrc.macros.nucleo.receita.Receita
 import io.github.mssmrc.macros.nucleo.treino.Treino
@@ -34,9 +36,13 @@ data class Backup(
     val treinos: List<Treino> = emptyList(),
     val agua: List<Copo> = emptyList(),
     val receitas: List<Receita> = emptyList(),
-    val cinturas: List<Cintura> = emptyList(),
+    val medidas: List<MedidaCorpo> = emptyList(),
+    /** So em backups da 0.5.0; use [todasAsMedidas]. */
+    val cinturas: List<CinturaAntiga> = emptyList(),
     val preferencias: Map<String, String> = emptyMap(),
 ) {
+    val todasAsMedidas get() = medidas + cinturas.map { MedidaCorpo(it.data, ParteCorpo.CINTURA, it.cm) }
+
     companion object { const val APP = "macros" }
 }
 

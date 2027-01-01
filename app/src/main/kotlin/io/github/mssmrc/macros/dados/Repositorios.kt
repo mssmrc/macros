@@ -13,8 +13,12 @@ import io.github.mssmrc.macros.nucleo.diario.RegrasRefeicao
 import io.github.mssmrc.macros.nucleo.perfil.CalculadoraMetas
 import io.github.mssmrc.macros.nucleo.perfil.Perfil
 import io.github.mssmrc.macros.nucleo.perfil.ResultadoMetas
-import io.github.mssmrc.macros.nucleo.peso.Cintura
+import io.github.mssmrc.macros.nucleo.peso.MedidaCorpo
+import io.github.mssmrc.macros.nucleo.peso.ParteCorpo
 import io.github.mssmrc.macros.nucleo.peso.Pesagem
+import io.github.mssmrc.macros.nucleo.peso.PesoDesejado
+import io.github.mssmrc.macros.nucleo.peso.Previsao
+import io.github.mssmrc.macros.nucleo.peso.RumoPeso
 import io.github.mssmrc.macros.nucleo.peso.TendenciaPeso
 import io.github.mssmrc.macros.nucleo.receita.Receita
 import kotlinx.coroutines.Dispatchers
@@ -88,6 +92,12 @@ class AlimentoRepositorio(private val banco: BancoDados) {
         return (banco.registros().usosNaRefeicao(desde, refeicaoId) + banco.registros().usos(desde)).map { it.alimentoId }.distinct()
     }
 
+    /** O que a pessoa repete (duas vezes ou mais em 90 dias), na ultima porcao usada. */
+    suspend fun habituais(hoje: LocalDate): List<ItemComida> {
+        val vezes = usos(hoje)
+        return banco.registros().ultimosPorAlimento().map { it.paraItem() }.filter { (vezes[it.alimentoId] ?: 0) >= 2 }
+    }
+
     suspend fun ultimasPorcoes(): Map<String, Porcao> =
         banco.registros().ultimosPorAlimento().associate { it.alimentoId to it.paraItem().porcao }
 
@@ -114,17 +124,21 @@ class AguaRepositorio(private val banco: BancoDados, private val preferencias: P
     val ajuste: Flow<AjusteAgua> = preferencias.agua
 
     fun copos(dia: LocalDate): Flow<List<Copo>> = banco.agua().observar(dia).map { l -> l.map { it.paraNucleo() } }
+    fun mlPorDia(de: LocalDate, ate: LocalDate): Flow<Map<LocalDate, Int>> = banco.agua().observarPorDia(de, ate).map { l -> l.associate { it.data to it.ml } }
     suspend fun beber(dia: LocalDate, ml: Int) = banco.agua().inserir(listOf(CopoEntidade(0, dia, ml)))
     suspend fun apagar(id: Long) = banco.agua().apagar(id)
     suspend fun ajustar(ajuste: AjusteAgua) = preferencias.salvarAgua(ajuste)
 }
+
+/** A pessoa chegou a [pesoKg]; para ficar ali, [kcalManter] por dia. */
+data class Chegada(val pesoKg: Double, val kcalManter: Int)
 
 /** Perfil, medidas e as metas calculadas a partir dos dois. */
 class PerfilRepositorio(private val banco: BancoDados, private val preferencias: Preferencias, private val hoje: Flow<LocalDate>) {
     val perfil: Flow<Perfil?> = preferencias.perfil
     val pesagens: Flow<List<Pesagem>> = banco.pesagens().observar().map { l -> l.map { it.paraNucleo() } }
 
-    val cinturas: Flow<List<Cintura>> = banco.cinturas().observar().map { l -> l.map { it.paraNucleo() } }
+    val medidas: Flow<List<MedidaCorpo>> = banco.medidas().observar().map { l -> l.map { it.paraNucleo() } }
 
     /** Peso medio atual: muda menos que a balanca e deixa a meta estavel. */
     val pesoAtual: Flow<Double?> = pesagens.map { TendenciaPeso.calcular(it).lastOrNull()?.tendenciaKg }
@@ -134,9 +148,24 @@ class PerfilRepositorio(private val banco: BancoDados, private val preferencias:
         if (perfil == null || peso == null) null else CalculadoraMetas.calcular(perfil, peso, dia)
     }
 
+    /** Quanto falta para o peso desejado. Nulo enquanto o usuario nao terminou o cadastro inicial. */
+    val rumo: Flow<RumoPeso?> = combine(perfil, pesoAtual, hoje) { perfil, peso, dia ->
+        if (perfil == null || peso == null) null else PesoDesejado.rumo(perfil, peso, dia)
+    }
+
+    /** Meta para manter, quando a pessoa chega ao peso desejado. Nulo antes disso ou se ela adiou o convite. */
+    val chegada: Flow<Chegada?> = combine(perfil, rumo, hoje, preferencias.chegadaAdiada) { perfil, rumo, dia, adiada ->
+        val desejado = rumo?.desejado
+        if (perfil == null || desejado == null || rumo.previsao != Previsao.Chegou || adiada == desejado.toString()) null
+        else Chegada(desejado, CalculadoraMetas.calcular(perfil.paraManter(), rumo.atual, dia).metas.kcal)
+    }
+
+    suspend fun manterPeso() { preferencias.perfil.first()?.let { salvar(it.paraManter()) } }
+    suspend fun adiarManter(c: Chegada) = preferencias.salvarChegadaAdiada(c.pesoKg.toString())
+
     suspend fun salvar(perfil: Perfil) = preferencias.salvarPerfil(preferencias.perfil.first()?.comNovosDados(perfil) ?: perfil)
     suspend fun pesar(dia: LocalDate, kg: Double) = banco.pesagens().salvar(PesagemEntidade(dia, kg))
     suspend fun apagarPesagem(dia: LocalDate) = banco.pesagens().apagar(dia)
-    suspend fun medirCintura(dia: LocalDate, cm: Double) = banco.cinturas().salvar(CinturaEntidade(dia, cm))
-    suspend fun apagarCintura(dia: LocalDate) = banco.cinturas().apagar(dia)
+    suspend fun medir(dia: LocalDate, medidas: Map<ParteCorpo, Double>) = banco.medidas().inserir(medidas.map { (parte, cm) -> MedidaEntidade(dia, parte, cm) })
+    suspend fun apagarMedida(m: MedidaCorpo) = banco.medidas().apagar(m.data, m.parte)
 }

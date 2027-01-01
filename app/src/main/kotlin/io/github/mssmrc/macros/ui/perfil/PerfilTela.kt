@@ -39,11 +39,11 @@ fun PerfilTela(aoAbrirAjustes: () -> Unit) {
     val modelo = modelo { dep, _ -> PerfilModelo(dep) }
     val estado by modelo.estado.collectAsStateWithLifecycle()
     val correcao by modelo.correcao.collectAsStateWithLifecycle()
-    estado?.let { PerfilConteudo(it, correcao, modelo::salvar, modelo::desfazerCorrecao, aoAbrirAjustes) }
+    estado?.let { PerfilConteudo(it, correcao, modelo::salvar, modelo::pesar, modelo::desfazerCorrecao, aoAbrirAjustes) }
 }
 
 @Composable
-fun PerfilConteudo(e: EstadoPerfil, correcao: SituacaoCorrecao?, aoSalvar: (Perfil) -> Unit, aoDesfazerCorrecao: () -> Unit, aoAbrirAjustes: () -> Unit) {
+fun PerfilConteudo(e: EstadoPerfil, correcao: SituacaoCorrecao?, aoSalvar: (Perfil) -> Unit, aoPesar: (Double) -> Unit, aoDesfazerCorrecao: () -> Unit, aoAbrirAjustes: () -> Unit) {
     val p = e.perfil
     val m = e.resultado.metas
     Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
@@ -67,6 +67,7 @@ fun PerfilConteudo(e: EstadoPerfil, correcao: SituacaoCorrecao?, aoSalvar: (Perf
         }
         SecaoMetaDoDia(e.resultado) { aoSalvar(p.copy(metaManual = it)) }
         Secao("Objetivo") { EscolhaObjetivo(p.objetivo) { aoSalvar(p.copy(objetivo = it)) } }
+        SecaoPeso(p, e.rumo, LocalDate.now(), aoPesar, aoSalvar)
         Secao("Gordura corporal") { EscolhaGordura(p.sexo, p.gorduraPct, p.alturaCm) { aoSalvar(p.copy(gorduraPct = it)) } }
         Secao("Rotina, sem contar treinos") {
             EscolhaRotina(p.atividade) { aoSalvar(p.copy(atividade = it)) }

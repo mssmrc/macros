@@ -38,6 +38,10 @@ object Formato {
 
     fun diaDaSemana(d: LocalDate): String = d.dayOfWeek.getDisplayName(TextStyle.SHORT, brasil).removeSuffix(".")
 
+    fun nomeDoDia(d: java.time.DayOfWeek): String = d.getDisplayName(TextStyle.FULL, brasil).removeSuffix("-feira")
+
+    fun mesEAno(d: LocalDate): String = d.format(DateTimeFormatter.ofPattern("MMMM 'de' yyyy", brasil))
+
     fun relativo(d: LocalDate, hoje: LocalDate): String = when (d) {
         hoje -> "hoje"
         hoje.minusDays(1) -> "ontem"

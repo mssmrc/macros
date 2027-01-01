@@ -10,6 +10,7 @@ import io.github.mssmrc.macros.dados.CorrecaoRepositorio
 import io.github.mssmrc.macros.dados.DiarioRepositorio
 import io.github.mssmrc.macros.dados.PerfilRepositorio
 import io.github.mssmrc.macros.dados.Preferencias
+import io.github.mssmrc.macros.dados.ResumoRepositorio
 import io.github.mssmrc.macros.dados.armazemChaves
 import io.github.mssmrc.macros.dados.resumoDoDia
 import io.github.mssmrc.macros.dados.armazemPreferencias
@@ -66,6 +67,7 @@ class Dependencias(
     val agua = AguaRepositorio(banco, preferencias)
     /** O que os widgets mostram. */
     val resumo = resumoDoDia(hoje, diario, perfil, treinos, agua, preferencias)
+    val semana = ResumoRepositorio(hoje, diario, perfil, treinos, agua, preferencias)
     val assistente = Assistente(preferencias, alimentos, cofre, rede)
     val produtos = OpenFoodFacts(rede)
     val exportador = Exportador(contexto, banco, treinos)
