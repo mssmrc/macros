@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Publica uma versao: envia o APK assinado e as notas no ramo "lancamento" e cria a etiqueta.
+# Publica uma versao: envia o APK assinado e as notas no ramo "lancamento" e registra a versao
+# na main, em .github/lancada.
 # O GitHub faz o resto (.github/workflows/lancar.yml).
 # Uso: ferramentas/lancar.sh 0.6.0 app/build/outputs/apk/release/app-release.apk notas.md
 set -euo pipefail
@@ -13,5 +14,8 @@ git fetch -q origin main
 arquivo_apk=$(git hash-object -w "$apk"); arquivo_notas=$(git hash-object -w "$notas")
 arvore=$(printf '100644 blob %s\tmacros.apk\n100644 blob %s\tnotas.md\n' "$arquivo_apk" "$arquivo_notas" | git mktree)
 git push -q --force origin "$(git commit-tree "$arvore" -m "Pacote da versao $versao"):refs/heads/lancamento"
-git tag "v$versao" && git push -q origin "v$versao"
+echo "$versao $(sha256sum "$apk" | cut -d' ' -f1)" > .github/lancada
+git add .github/lancada
+git commit -q -m "Lanca a versao $versao" -- .github/lancada
+git push -q origin HEAD:main
 echo "Enviado. O lancamento aparece em alguns minutos."

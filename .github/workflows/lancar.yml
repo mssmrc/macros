@@ -1,9 +1,11 @@
-# Cria o lancamento quando uma etiqueta vX.Y.Z chega ao repositorio (ferramentas/lancar.sh).
+# Cria a etiqueta e o lancamento quando .github/lancada muda (ferramentas/lancar.sh).
+# Esse arquivo tem a versao e o SHA-256 do APK aprovado.
 # O APK ja vem assinado, no ramo "lancamento": a chave de assinatura nunca sobe para o GitHub.
 name: Lançar versão
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths: [.github/lancada]
 permissions:
   contents: write
 jobs:
@@ -11,15 +13,19 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
-      ETIQUETA: ${{ github.ref_name }}
       CERTIFICADO: 1eaeb38a7a11025c3d5c34f15c17f8e1cc6f215b629fe048fe63da1d54fb1fdc
     steps:
       - name: Baixar o APK e as notas
         run: git clone --quiet --depth 1 --branch lancamento "https://github.com/$GITHUB_REPOSITORY" pacote
-      - name: Conferir assinatura e versão
+      - name: Conferir arquivo, assinatura e versão
         run: |
+          gh api "repos/$GITHUB_REPOSITORY/contents/.github/lancada?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw" > lancada
+          read -r versao soma < lancada
+          [[ "$versao" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "VERSAO=$versao" >> "$GITHUB_ENV"
+          echo "$soma  pacote/macros.apk" | sha256sum --check
           ferramentas=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$ferramentas/apksigner" verify --print-certs pacote/macros.apk | grep -q "SHA-256 digest: $CERTIFICADO"
-          "$ferramentas/aapt2" dump badging pacote/macros.apk | grep -q "^package: name='io.github.mssmrc.macros' .*versionName='${ETIQUETA#v}'"
+          "$ferramentas/aapt2" dump badging pacote/macros.apk | grep -q "^package: name='io.github.mssmrc.macros' .*versionName='$versao'"
       - name: Publicar
-        run: gh release create "$ETIQUETA" pacote/macros.apk --repo "$GITHUB_REPOSITORY" --verify-tag --latest --title "Macros ${ETIQUETA#v}" --notes-file pacote/notas.md
+        run: gh release create "v$VERSAO" pacote/macros.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "Macros $VERSAO" --notes-file pacote/notas.md
