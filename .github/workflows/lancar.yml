@@ -1,0 +1,25 @@
+# Cria o lancamento quando uma etiqueta vX.Y.Z chega ao repositorio (ferramentas/lancar.sh).
+# O APK ja vem assinado, no ramo "lancamento": a chave de assinatura nunca sobe para o GitHub.
+name: Lançar versão
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  lancar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ETIQUETA: ${{ github.ref_name }}
+      CERTIFICADO: 1eaeb38a7a11025c3d5c34f15c17f8e1cc6f215b629fe048fe63da1d54fb1fdc
+    steps:
+      - name: Baixar o APK e as notas
+        run: git clone --quiet --depth 1 --branch lancamento "https://github.com/$GITHUB_REPOSITORY" pacote
+      - name: Conferir assinatura e versão
+        run: |
+          ferramentas=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$ferramentas/apksigner" verify --print-certs pacote/macros.apk | grep -q "SHA-256 digest: $CERTIFICADO"
+          "$ferramentas/aapt2" dump badging pacote/macros.apk | grep -q "^package: name='io.github.mssmrc.macros' .*versionName='${ETIQUETA#v}'"
+      - name: Publicar
+        run: gh release create "$ETIQUETA" pacote/macros.apk --repo "$GITHUB_REPOSITORY" --verify-tag --latest --title "Macros ${ETIQUETA#v}" --notes-file pacote/notas.md
