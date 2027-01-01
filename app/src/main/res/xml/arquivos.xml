@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pastas temporarias que o app empresta a camera e ao menu Compartilhar. -->
+<paths>
+    <cache-path name="fotos" path="fotos/" />
+    <cache-path name="exportar" path="exportar/" />
+</paths>

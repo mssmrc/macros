@@ -43,7 +43,7 @@ GRUPOS = {
 COM_ALCOOL = {"472", "474"}
 
 COLUNAS = ["id", "nome", "comum", "grupo", "kcal", "proteina", "carbo", "gordura", "fibra",
-           "alcool", "liquido", "medidas", "apelidos", "fonte"]
+           "alcool", "sodio", "liquido", "medidas", "apelidos", "fonte"]
 
 
 def linhas(arquivo):
@@ -92,7 +92,7 @@ def main(taco_json, usda_csv):
         alcool = max(0, (kcal - 4 * p - 4 * cb) / 7) if num_taco in COM_ALCOOL else 0
         vistos.add(num_taco)
         saida.append([f"taco:{num_taco}", nome, comum, GRUPOS[a["grupo"]], num(kcal), num(p), num(cb),
-                      num(c["lipideos_g"]), num(c["fibra_alimentar_g"]), num(alcool), liquido,
+                      num(c["lipideos_g"]), num(c["fibra_alimentar_g"]), num(alcool), num(a["minerais"]["sodio_mg"]), liquido,
                       medidas(med, num_taco), apelidos, f"TACO 4ª ed. {num_taco}"])
     print("fora do app:", [(k, a["descricao"]) for k, a in taco.items() if k not in vistos])
     grava("taco.tsv", saida)
@@ -102,7 +102,7 @@ def main(taco_json, usda_csv):
     for _, (slug, nome, grupo, med, apelidos) in linhas("complementos_usda.txt"):
         r, (nome, comum, liquido) = usda[slug], marcas(nome)
         saida.append([f"usda:{r['fdc_id']}", nome, comum, grupo, num(r["energy_kcal"]), num(r["protein_g"]),
-                      num(r["carbs_g"]), num(r["fat_g"]), num(r["fiber_g"]), num(r["alcohol_g"]), liquido,
+                      num(r["carbs_g"]), num(r["fat_g"]), num(r["fiber_g"]), num(r["alcohol_g"]), num(r["sodium_mg"]), liquido,
                       medidas(med), apelidos, f"USDA {r['fdc_id']}"])
     for _, (id_, nome, grupo, *valores, med, apelidos, fonte) in linhas("outros.txt"):
         nome, comum, liquido = marcas(nome)

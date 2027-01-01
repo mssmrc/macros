@@ -17,33 +17,43 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import io.github.mssmrc.macros.Dependencias
 import io.github.mssmrc.macros.nucleo.alimento.Alimento
+import io.github.mssmrc.macros.nucleo.alimento.Texto
 import io.github.mssmrc.macros.nucleo.diario.PratoFavorito
+import io.github.mssmrc.macros.nucleo.receita.Receita
 import io.github.mssmrc.macros.ui.Formato
 import io.github.mssmrc.macros.ui.comoEstado
 import io.github.mssmrc.macros.ui.componentes.*
+import io.github.mssmrc.macros.ui.leitura.CadastroAlimento
 import io.github.mssmrc.macros.ui.modelo
-import io.github.mssmrc.macros.ui.registrar.FormularioAlimento
 import kotlinx.coroutines.launch
 
 class AlimentosModelo(private val dep: Dependencias) : ViewModel() {
     val meus = dep.alimentos.meus.comoEstado(this, emptyList())
     val pratos = dep.diario.pratos.comoEstado(this, emptyList())
 
+    val receitas = dep.alimentos.receitas.comoEstado(this, emptyList())
+
     fun salvar(a: Alimento) { viewModelScope.launch { dep.alimentos.salvar(if (a.id.isEmpty()) a.copy(id = dep.alimentos.novoId()) else a) } }
     fun apagar(a: Alimento) { viewModelScope.launch { dep.alimentos.apagar(a.id) } }
+    fun apagar(r: Receita) { viewModelScope.launch { dep.alimentos.apagarReceita(r.id) } }
     fun apagar(p: PratoFavorito) { viewModelScope.launch { dep.diario.apagarPrato(p.id) } }
 }
 
 @Composable
-fun AlimentosTela() {
+fun AlimentosTela(aoAbrirReceita: (Long) -> Unit, aoConectarIA: () -> Unit) {
     val modelo = modelo { dep, _ -> AlimentosModelo(dep) }
     val meus by modelo.meus.collectAsStateWithLifecycle()
     val pratos by modelo.pratos.collectAsStateWithLifecycle()
-    AlimentosConteudo(meus, pratos, modelo::salvar, modelo::apagar, modelo::apagar)
+    val receitas by modelo.receitas.collectAsStateWithLifecycle()
+    AlimentosConteudo(meus, pratos, receitas, modelo::salvar, modelo::apagar, modelo::apagar, modelo::apagar, aoAbrirReceita, aoConectarIA)
 }
 
 @Composable
-fun AlimentosConteudo(meus: List<Alimento>, pratos: List<PratoFavorito>, aoSalvar: (Alimento) -> Unit, aoApagarAlimento: (Alimento) -> Unit, aoApagarPrato: (PratoFavorito) -> Unit) {
+fun AlimentosConteudo(
+    meus: List<Alimento>, pratos: List<PratoFavorito>, receitas: List<Receita>, aoSalvar: (Alimento) -> Unit, aoApagarAlimento: (Alimento) -> Unit,
+    aoApagarPrato: (PratoFavorito) -> Unit, aoApagarReceita: (Receita) -> Unit, aoAbrirReceita: (Long) -> Unit, aoConectarIA: () -> Unit,
+) {
+    var apagarReceita by remember { mutableStateOf<Receita?>(null) }
     var editando by remember { mutableStateOf<Alimento?>(null) }
     var criando by remember { mutableStateOf(false) }
     var apagarAlimento by remember { mutableStateOf<Alimento?>(null) }
@@ -61,6 +71,17 @@ fun AlimentosConteudo(meus: List<Alimento>, pratos: List<PratoFavorito>, aoSalva
                 }
             }
         }
+        Secao("Minhas receitas") {
+            if (receitas.isEmpty()) TextoSuave("Junte os ingredientes, diga quantas porções rende e registre por porção.")
+            else Cartao {
+                receitas.forEachIndexed { i, r ->
+                    Linha(r.nome, detalhe = "${Formato.inteiro(r.porPorcao.kcal)} kcal por porção, rende ${Texto.numero(r.porcoes)}", aoTocar = { aoAbrirReceita(r.id) }, divisor = i < receitas.lastIndex) {
+                        BotaoIcone(Icones.Lixeira, "Apagar ${r.nome}", { apagarReceita = r })
+                    }
+                }
+            }
+            BotaoContorno("Criar receita", { aoAbrirReceita(0) }, Modifier.fillMaxWidth().padding(top = 14.dp), Icones.Mais)
+        }
         Secao("Meus alimentos") {
             if (meus.isEmpty()) TextoSuave("Aqui ficam os alimentos que você cadastrar, copiando os números do rótulo.")
             else Cartao {
@@ -73,8 +94,9 @@ fun AlimentosConteudo(meus: List<Alimento>, pratos: List<PratoFavorito>, aoSalva
             BotaoContorno("Cadastrar alimento", { criando = true }, Modifier.fillMaxWidth().padding(top = 14.dp), Icones.Mais)
         }
     }
-    if (criando) FormularioAlimento(null, "", aoSalvar, textoSalvar = "Salvar") { criando = false }
-    editando?.let { a -> FormularioAlimento(a, "", aoSalvar, textoSalvar = "Salvar") { editando = null } }
+    if (criando) CadastroAlimento(null, "", aoSalvar, aoConectarIA, { criando = false }, textoSalvar = "Salvar")
+    editando?.let { a -> CadastroAlimento(a, "", aoSalvar, aoConectarIA, { editando = null }, textoSalvar = "Salvar") }
+    apagarReceita?.let { r -> Confirmacao("Apagar ${r.nome}?", "As refeições já registradas não mudam.", "Apagar", { aoApagarReceita(r) }) { apagarReceita = null } }
     apagarAlimento?.let { a -> Confirmacao("Apagar ${a.nome}?", "O que você já registrou com ele continua no histórico.", "Apagar", { aoApagarAlimento(a) }) { apagarAlimento = null } }
     apagarPrato?.let { p -> Confirmacao("Apagar ${p.nome}?", "As refeições já registradas não mudam.", "Apagar", { aoApagarPrato(p) }) { apagarPrato = null } }
 }

@@ -8,6 +8,7 @@
 | `app/.../dados/` | Banco (Room), preferências (DataStore) e repositórios | `nucleo` |
 | `app/.../ui/` | Telas (Jetpack Compose), uma pasta por tela | `dados`, `nucleo` |
 | `app/.../lembretes/` | Notificações | `dados` |
+| `app/.../widget/` | Widgets da tela inicial (Glance) | `dados`, `ui/tema` |
 | `ferramentas/catalogo/` | Script que gera a lista de alimentos | |
 
 Conta ou regra nova vai no `nucleo`, com teste. A tela só mostra o resultado.
@@ -28,9 +29,9 @@ Inclua uma linha em `ui/tema/Paleta.kt`. O `PaletaTest` avisa se algum texto fic
 Nunca mude uma tabela sem migração: o app de quem já usa fecharia ao abrir.
 1. Altere a entidade em `dados/Entidades.kt`.
 2. Aumente `version` em `dados/BancoDados.kt`.
-3. Tabela ou coluna nova com valor padrão: inclua `AutoMigration(2, 3)` em `autoMigrations` e o Room faz o resto. Se precisar mexer nos dados, escreva a migração em `MIGRACOES`, por exemplo:
+3. Tabela ou coluna nova com valor padrão: inclua `AutoMigration(3, 4)` em `autoMigrations` e o Room faz o resto. Se precisar mexer nos dados, escreva a migração em `MIGRACOES`, por exemplo:
    ```kotlin
-   object : Migration(2, 3) {
+   object : Migration(3, 4) {
        override fun migrate(db: SupportSQLiteDatabase) = db.execSQL("ALTER TABLE registros ADD COLUMN nota TEXT")
    }
    ```
@@ -47,7 +48,19 @@ Crie uma classe com a interface `DestinoBackup` (`gravar` e `ler`), em `dados/Ba
 - **Quando lê:** ao abrir o app (`MainActivity`), de hora em hora se a pessoa permitiu (`LeituraTreinos`) e no botão "Sincronizar agora".
 
 ### IA
-Crie a classe em `dados/` e ligue em `Dependencias` (`MacrosApp.kt`). Chaves de API nunca entram no Git nem no backup.
+- **Como funciona:** a IA recebe a lista numerada de alimentos e devolve números e gramas; o app faz a conta com a tabela. As instruções e a leitura da resposta estão em `nucleo/.../ia/LeituraIA.kt`, com teste.
+- **Modelo novo ou aposentado:** mude a lista `modelos` em `dados/ia/Provedores.kt`. O primeiro é o padrão. A pessoa também pode digitar outro nome na tela, então um modelo desligado não a deixa parada.
+- **Outra IA:** uma linha em `ProvedorIA`, com as conversões de pedido e resposta. Inclua o caso no `IaTest`.
+- Chaves de API ficam criptografadas no celular (`Cofre`) e nunca entram no Git nem no backup.
+
+### Internet
+Todo acesso passa pela interface `Rede` (`dados/rede/`), e os testes usam uma de mentira. A Open Food Facts pede um `User-Agent` próprio e aceita poucas consultas por minuto: consulte só quando a pessoa ler um código.
+
+### Widget novo
+Siga o comentário no topo de `widget/Widgets.kt`. Passe por ele no `WidgetTest`, que desenha em `app/build/telas/widgets`. A imagem da lista de widgets do Android fica em `res/drawable-nodpi/previa_*.png`.
+
+### Exportar
+O conteúdo sai de `nucleo/.../relatorio/Relatorio.kt`. A planilha também é montada lá; o desenho do PDF fica em `dados/exportar/RelatorioPdf.kt`, e só dá para conferir em um Android de verdade.
 
 ### Atualizar bibliotecas
 As versões ficam todas em `gradle/libs.versions.toml`. Troque uma por vez e rode os testes.

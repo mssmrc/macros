@@ -54,12 +54,18 @@ class BackupRepositorio(private val banco: BancoDados, private val preferencias:
             banco.meusAlimentos().limpar()
             banco.pratos().limpar()
             banco.treinos().limpar()
+            banco.agua().limpar()
+            banco.cinturas().limpar()
+            banco.receitas().limpar()
             banco.refeicoes().inserir(backup.refeicoes.map { it.paraEntidade() })
             banco.registros().inserir(backup.registros.map { r -> r.item.paraEntidade(r.data, r.refeicaoId, r.id) })
             banco.pesagens().inserir(backup.pesagens.map { PesagemEntidade(it.data, it.kg) })
             banco.meusAlimentos().inserir(backup.meusAlimentos.map { it.paraEntidade() })
             banco.pratos().inserir(backup.pratosFavoritos.map { PratoFavoritoEntidade(it.id, it.nome, it.itens) })
             banco.treinos().inserir(backup.treinos.map { it.paraEntidade() })
+            banco.agua().inserir(backup.agua.map { CopoEntidade(it.id, it.data, it.ml) })
+            banco.cinturas().inserir(backup.cinturas.map { CinturaEntidade(it.data, it.cm) })
+            banco.receitas().inserir(backup.receitas.map { it.paraEntidade() })
         }
         preferencias.importar(backup.perfil, backup.preferencias)
     }
@@ -80,6 +86,9 @@ class BackupRepositorio(private val banco: BancoDados, private val preferencias:
         meusAlimentos = banco.meusAlimentos().listar().map { it.paraNucleo() },
         pratosFavoritos = banco.pratos().listar().map { it.paraNucleo() },
         treinos = banco.treinos().listar().map { it.paraNucleo() },
+        agua = banco.agua().listar().map { it.paraNucleo() },
+        receitas = banco.receitas().listar().map { it.paraNucleo() },
+        cinturas = banco.cinturas().listar().map { it.paraNucleo() },
         preferencias = preferencias.exportar(),
     )
 }

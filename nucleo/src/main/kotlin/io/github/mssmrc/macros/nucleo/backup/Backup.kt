@@ -1,11 +1,14 @@
 package io.github.mssmrc.macros.nucleo.backup
 
+import io.github.mssmrc.macros.nucleo.agua.Copo
 import io.github.mssmrc.macros.nucleo.alimento.Alimento
 import io.github.mssmrc.macros.nucleo.diario.PratoFavorito
 import io.github.mssmrc.macros.nucleo.diario.Refeicao
 import io.github.mssmrc.macros.nucleo.diario.Registro
 import io.github.mssmrc.macros.nucleo.perfil.Perfil
+import io.github.mssmrc.macros.nucleo.peso.Cintura
 import io.github.mssmrc.macros.nucleo.peso.Pesagem
+import io.github.mssmrc.macros.nucleo.receita.Receita
 import io.github.mssmrc.macros.nucleo.treino.Treino
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
@@ -29,6 +32,9 @@ data class Backup(
     val meusAlimentos: List<Alimento> = emptyList(),
     val pratosFavoritos: List<PratoFavorito> = emptyList(),
     val treinos: List<Treino> = emptyList(),
+    val agua: List<Copo> = emptyList(),
+    val receitas: List<Receita> = emptyList(),
+    val cinturas: List<Cintura> = emptyList(),
     val preferencias: Map<String, String> = emptyMap(),
 ) {
     companion object { const val APP = "macros" }

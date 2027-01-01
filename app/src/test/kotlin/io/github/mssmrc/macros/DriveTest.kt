@@ -17,7 +17,7 @@ import io.github.mssmrc.macros.dados.drive.ErroDrive
 import io.github.mssmrc.macros.dados.drive.Http
 import io.github.mssmrc.macros.dados.drive.MotivoDrive
 import io.github.mssmrc.macros.dados.drive.PrecisaEntrar
-import io.github.mssmrc.macros.dados.drive.RespostaHttp
+import io.github.mssmrc.macros.dados.rede.RespostaHttp
 import io.github.mssmrc.macros.nucleo.perfil.Perfil
 import io.github.mssmrc.macros.nucleo.perfil.Sexo
 import kotlinx.coroutines.flow.first

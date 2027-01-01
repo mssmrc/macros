@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 11 ou mais antigo. O que nao deve sair do celular (chaves de IA, no futuro) entra como <exclude>. -->
+<!-- Android 11 ou mais antigo. As chaves de IA nao saem do celular. -->
 <full-backup-content>
     <include domain="database" path="." />
     <include domain="file" path="datastore" />
+    <exclude domain="file" path="datastore/chaves.preferences_pb" />
 </full-backup-content>

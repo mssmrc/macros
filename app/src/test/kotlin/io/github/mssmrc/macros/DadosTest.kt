@@ -7,10 +7,14 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.mssmrc.macros.dados.Aparencia
 import io.github.mssmrc.macros.dados.BancoDados
+import io.github.mssmrc.macros.dados.CopoEntidade
 import io.github.mssmrc.macros.dados.DestinoBackup
 import io.github.mssmrc.macros.dados.ModoTema
 import io.github.mssmrc.macros.dados.Preferencias
+import io.github.mssmrc.macros.dados.exportar.FormatoExportacao
 import io.github.mssmrc.macros.lembretes.Agendador
+import io.github.mssmrc.macros.nucleo.agua.AjusteAgua
+import io.github.mssmrc.macros.nucleo.receita.Receita
 import io.github.mssmrc.macros.nucleo.alimento.Alimento
 import io.github.mssmrc.macros.nucleo.alimento.Medida
 import io.github.mssmrc.macros.nucleo.alimento.Nutrientes
@@ -23,6 +27,10 @@ import io.github.mssmrc.macros.nucleo.perfil.Sexo
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -33,6 +41,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
+import java.io.File
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
@@ -107,6 +116,10 @@ class DadosTest {
         dep.diario.salvarRefeicao(Refeicao(0, "Ceia", "22:00"))
         dep.diario.adicionar(hoje, 2, listOf(fatia))
         dep.diario.salvarPrato("Domingo", listOf(fatia))
+        dep.agua.beber(hoje, 300)
+        dep.agua.ajustar(AjusteAgua(300, 2500))
+        dep.perfil.medirCintura(hoje, 82.5)
+        dep.alimentos.salvarReceita(Receita(0, "Bolo cortado", listOf(fatia), 2.0))
         dep.preferencias.salvarCor("mirtilo")
         dep.preferencias.salvarModo(ModoTema.ESCURO)
         val arquivo = Memoria()
@@ -121,7 +134,59 @@ class DadosTest {
         assertEquals(dep.diario.refeicoes.first(), outro.diario.refeicoes.first())
         assertEquals(dep.diario.registros(hoje).first(), outro.diario.registros(hoje).first())
         assertEquals(dep.diario.pratos.first(), outro.diario.pratos.first())
+        assertEquals(300, outro.agua.copos(hoje).first().single().ml)
+        assertEquals(AjusteAgua(300, 2500), outro.agua.ajuste.first())
+        assertEquals(dep.perfil.cinturas.first(), outro.perfil.cinturas.first())
+        assertEquals(dep.alimentos.receitas.first(), outro.alimentos.receitas.first())
         assertEquals(Aparencia(ModoTema.ESCURO, "mirtilo"), outro.preferencias.aparencia.first())
+    }
+
+    @Test fun `receita aparece na busca e some quando apagada`() = runBlocking {
+        dep.alimentos.salvarReceita(Receita(0, "Bolo cortado", listOf(fatia), 2.0))
+        val receita = dep.alimentos.receitas.first().single()
+        assertEquals(180.0, dep.alimentos.um("receita:${receita.id}")!!.let { it.porCem.kcal * it.medidas.single().gramas / 100 }, 0.01)
+        dep.alimentos.apagarReceita(receita.id)
+        assertNull(dep.alimentos.um("receita:${receita.id}"))
+    }
+
+    @Test fun `prato antigo ganha o sodio da tabela`() = runBlocking {
+        val pao = dep.alimentos.todos.first().first { it.nome.startsWith("Pão francês") }
+        val antigo = ItemComida.de(pao.copy(porCem = pao.porCem.copy(sodio = 0.0)), Porcao(50.0, Medida.GRAMA))
+        assertEquals(listOf(pao.porCem.sodio, 0.0), dep.alimentos.completarSodio(listOf(antigo, fatia)).map { it.porCem.sodio })
+    }
+
+    // O PDF so da para gerar em um Android de verdade: o PdfDocument nao existe no Robolectric.
+    @Test fun `exporta planilhas`() = runBlocking {
+        dep.perfil.salvar(Perfil(Sexo.MASCULINO, LocalDate.of(1990, 1, 1), 178.0))
+        dep.perfil.pesar(hoje, 80.0)
+        for (i in 0L..40L) dep.diario.adicionar(hoje.minusDays(i), 1, listOf(fatia, fatia))
+        dep.agua.beber(hoje, 750)
+        val tudo = dep.exportador.relatorio(hoje, null)
+        assertEquals(41, tudo.dias.size)
+        assertEquals(7, dep.exportador.relatorio(hoje, 7).dias.size)
+        val planilhas = dep.exportador.gravar(tudo, FormatoExportacao.CSV).map { uri -> contexto.contentResolver.openInputStream(uri)!!.use { it.readBytes().toString(Charsets.UTF_8) } }
+        assertTrue("29/12/2026;720;" in planilhas[0]); assertEquals(84, planilhas[1].lines().size)
+    }
+
+    /** O banco da 0.4.1 (versao 2) abre na versao nova sem perder nada. */
+    @Test fun `atualizar do banco anterior`() = runBlocking {
+        val esquema = Json.parseToJsonElement(File("schemas/${BancoDados::class.java.name}/2.json").readText()).jsonObject["database"]!!.jsonObject
+        contexto.deleteDatabase("antigo.db")
+        contexto.openOrCreateDatabase("antigo.db", 0, null).use { db ->
+            esquema["entities"]!!.jsonArray.map { it.jsonObject }.forEach { e ->
+                val nome = e["tableName"]!!.jsonPrimitive.content
+                (listOf(e["createSql"]!!) + e["indices"]?.jsonArray.orEmpty().map { it.jsonObject["createSql"]!! }).forEach { db.execSQL(it.jsonPrimitive.content.replace("\${TABLE_NAME}", nome)) }
+            }
+            esquema["setupQueries"]!!.jsonArray.forEach { db.execSQL(it.jsonPrimitive.content) }
+            db.execSQL("INSERT INTO refeicoes VALUES (1, 'Almoço', '12:00', 0, 0)")
+            db.execSQL("INSERT INTO registros (data, refeicaoId, alimentoId, nome, kcal, proteina, carbo, gordura, fibra, alcool, liquido, quantidade, medida, gramasDaMedida) VALUES ('2026-12-29', 1, 'taco:1', 'Arroz', 124, 2.6, 25.8, 1, 2.7, 0, 0, 100, 'g', 1)")
+            db.version = 2
+        }
+        val banco = BancoDados.configurar(Room.databaseBuilder(contexto, BancoDados::class.java, "antigo.db")).also { bancos += it }
+        assertEquals(124.0, banco.registros().listar().single().paraItem().nutrientes.kcal, 0.001)
+        assertEquals(0.0, banco.registros().listar().single().porCem.sodio, 0.0)
+        banco.agua().inserir(listOf(CopoEntidade(0, hoje, 200)))
+        assertEquals(1, banco.agua().listar().size)
     }
 
     @Test fun `backup ruim nao apaga nada`() = runBlocking {

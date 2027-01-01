@@ -26,7 +26,7 @@ object Catalogo {
                     grupo = texto("grupo"),
                     porCem = Nutrientes(
                         numero("kcal"), numero("proteina"), numero("carbo"),
-                        numero("gordura"), numero("fibra"), numero("alcool"),
+                        numero("gordura"), numero("fibra"), numero("alcool"), numero("sodio"),
                     ),
                     liquido = texto("liquido") == "1",
                     medidas = lerMedidas(texto("medidas")),

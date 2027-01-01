@@ -24,6 +24,8 @@ interface RefeicaoDao {
 }
 
 data class KcalDoDia(val data: LocalDate, val kcal: Double)
+/** Totais de um dia, so com o que os graficos mostram. */
+data class MacrosDoDia(val data: LocalDate, val kcal: Double, val proteina: Double, val carbo: Double, val gordura: Double)
 data class UsoDoAlimento(val alimentoId: String, val vezes: Int)
 data class RefeicaoFeita(val data: LocalDate, val refeicaoId: Long)
 
@@ -37,6 +39,18 @@ interface RegistroDao {
 
     @Query("SELECT data, SUM(kcal * quantidade * gramasDaMedida / 100) AS kcal FROM registros WHERE data BETWEEN :de AND :ate GROUP BY data")
     fun observarKcalPorDia(de: LocalDate, ate: LocalDate): Flow<List<KcalDoDia>>
+
+    @Query(
+        "SELECT data, SUM(kcal * quantidade * gramasDaMedida / 100) AS kcal, SUM(proteina * quantidade * gramasDaMedida / 100) AS proteina, " +
+            "SUM(carbo * quantidade * gramasDaMedida / 100) AS carbo, SUM(gordura * quantidade * gramasDaMedida / 100) AS gordura " +
+            "FROM registros WHERE data BETWEEN :de AND :ate GROUP BY data ORDER BY data",
+    )
+    fun observarMacrosPorDia(de: LocalDate, ate: LocalDate): Flow<List<MacrosDoDia>>
+
+    @Query("SELECT * FROM registros WHERE data BETWEEN :de AND :ate ORDER BY id")
+    suspend fun doPeriodo(de: LocalDate, ate: LocalDate): List<RegistroEntidade>
+
+    @Query("SELECT MIN(data) FROM registros") suspend fun primeiroDia(): LocalDate?
 
     @Query("SELECT DISTINCT data FROM registros")
     fun observarDias(): Flow<List<LocalDate>>
@@ -119,4 +133,34 @@ interface TreinoDao {
         inserir(lidos.map { it.copy(ignorado = antes[it.id]?.ignorado ?: false) })
         return lidos.count { it.id !in antes }
     }
+}
+
+@Dao
+interface AguaDao {
+    @Query("SELECT * FROM agua WHERE data = :dia ORDER BY id") fun observar(dia: LocalDate): Flow<List<CopoEntidade>>
+    @Query("SELECT * FROM agua ORDER BY id") suspend fun listar(): List<CopoEntidade>
+    @Insert suspend fun inserir(copos: List<CopoEntidade>)
+    @Query("DELETE FROM agua WHERE id = :id") suspend fun apagar(id: Long)
+    @Query("DELETE FROM agua") suspend fun limpar()
+}
+
+@Dao
+interface CinturaDao {
+    @Query("SELECT * FROM cinturas ORDER BY data") fun observar(): Flow<List<CinturaEntidade>>
+    @Query("SELECT * FROM cinturas ORDER BY data") suspend fun listar(): List<CinturaEntidade>
+    @Upsert suspend fun salvar(cintura: CinturaEntidade)
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun inserir(cinturas: List<CinturaEntidade>)
+    @Query("DELETE FROM cinturas WHERE data = :dia") suspend fun apagar(dia: LocalDate)
+    @Query("DELETE FROM cinturas") suspend fun limpar()
+}
+
+@Dao
+interface ReceitaDao {
+    @Query("SELECT * FROM receitas ORDER BY nome COLLATE NOCASE") fun observar(): Flow<List<ReceitaEntidade>>
+    @Query("SELECT * FROM receitas ORDER BY nome COLLATE NOCASE") suspend fun listar(): List<ReceitaEntidade>
+    @Query("SELECT * FROM receitas WHERE id = :id") suspend fun uma(id: Long): ReceitaEntidade?
+    @Upsert suspend fun salvar(receita: ReceitaEntidade)
+    @Insert suspend fun inserir(receitas: List<ReceitaEntidade>)
+    @Query("DELETE FROM receitas WHERE id = :id") suspend fun apagar(id: Long)
+    @Query("DELETE FROM receitas") suspend fun limpar()
 }

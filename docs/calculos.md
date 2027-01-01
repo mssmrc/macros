@@ -20,6 +20,9 @@ Quando há muito excesso de gordura, as contas por kg usam um peso de referênci
 
 Não afrouxe esses limites sem conversar com um profissional de saúde.
 
+### Meta definida pela pessoa (`perfil/MetaManual.kt`)
+Ela escolhe calorias e macros. Mudar as calorias ajusta o carboidrato; mudar um macro recalcula as calorias (4, 4 e 9 kcal por grama). Os mesmos pisos de calorias valem, e a correção pelo peso real não sugere nada. O app mostra o ritmo estimado e avisa quando a meta está baixa.
+
 ## Correção pelo peso real (`perfil/CorrecaoMeta.kt`)
 A fórmula erra para muita gente. Com quatro semanas de dados dá para medir: gasto real = calorias por dia (já sem os treinos) − variação do peso em kg por dia × 7.700.
 
@@ -38,6 +41,14 @@ Por medidas: método da Marinha dos EUA (Hodgdon e Beckett, 1984). As figuras s�
 - **Sem caloria medida:** (MET − 1) × peso × horas. O MET de cada tipo está em `TipoTreino` e é um valor médio, arredondado.
 - **Dois apps, um treino.** Se treinos de apps diferentes se sobrepõem em mais da metade do tempo do mais curto, só o mais completo conta. Treino digitado sempre conta.
 - **Na tela, o treino é um desconto:** comido − treino = saldo, comparado com a meta fixa. Por dentro dá no mesmo que aumentar o que cabe no dia, e é assim que o código faz (`Metas.comExtra`), com as calorias a mais virando carboidrato. Na semana vale a mesma conta para cada dia.
+
+## Fibras, sódio e água
+- **Fibras:** 25 g por dia ou mais. **Sódio:** até 2.000 mg por dia. São as referências da OMS para adultos.
+- O sódio dos alimentos vem da TACO e do USDA. O sal do preparo só conta se for registrado. Registros anteriores à versão 0.5.0 ficam sem sódio; ao repetir uma refeição ou um prato daquela época, o app completa pela tabela.
+- **Água:** 2 litros são só um ponto de partida que a pessoa muda. O app não calcula necessidade de água.
+
+## Receitas (`receita/Receita.kt`)
+Soma dos ingredientes dividida pelas porções. Com o peso final informado, os valores por 100 g consideram a água que evaporou.
 
 ## Semana (`diario/MetaSemanal.kt`)
 De segunda a domingo. O que sobrou ou passou é dividido pelos dias que faltam, com ajuste de até 15% da meta por dia. Dia com menos da metade da meta conta como registro incompleto e fica fora.

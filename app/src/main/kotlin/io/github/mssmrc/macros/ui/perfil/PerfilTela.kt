@@ -32,7 +32,7 @@ import java.time.LocalDate
 
 /** Telas abertas a partir de Dados e ajustes. @Keep porque a navegacao procura este enum pelo nome no APK final. */
 @Keep
-enum class Ajuste { REFEICOES, TREINOS, APARENCIA, BACKUP, SOBRE }
+enum class Ajuste { REFEICOES, TREINOS, IA, APARENCIA, BACKUP, SOBRE }
 
 @Composable
 fun PerfilTela(aoAbrirAjustes: () -> Unit) {
@@ -65,6 +65,7 @@ fun PerfilConteudo(e: EstadoPerfil, correcao: SituacaoCorrecao?, aoSalvar: (Perf
         if (e.resultado.avisos.isNotEmpty()) Cartao(Modifier.padding(start = MargemTela, end = MargemTela, top = 20.dp), cor = Tema.cores.suave, margem = androidx.compose.foundation.layout.PaddingValues(16.dp)) {
             e.resultado.avisos.forEach { Text(texto(it), Modifier.padding(vertical = 2.dp)) }
         }
+        SecaoMetaDoDia(e.resultado) { aoSalvar(p.copy(metaManual = it)) }
         Secao("Objetivo") { EscolhaObjetivo(p.objetivo) { aoSalvar(p.copy(objetivo = it)) } }
         Secao("Gordura corporal") { EscolhaGordura(p.sexo, p.gorduraPct, p.alturaCm) { aoSalvar(p.copy(gorduraPct = it)) } }
         Secao("Rotina, sem contar treinos") {
@@ -72,8 +73,8 @@ fun PerfilConteudo(e: EstadoPerfil, correcao: SituacaoCorrecao?, aoSalvar: (Perf
             TextoSuave("Taxa basal de ${Formato.inteiro(e.resultado.taxaBasal)} kcal. Gasto diário de ${Formato.inteiro(e.resultado.gasto)} kcal.", Modifier.padding(top = 8.dp))
         }
         Secao("Meta conferida pelo seu peso") {
-            Text(textoCorrecao(p.ajusteKcal, correcao))
-            if (p.ajusteKcal != 0) BotaoTexto("Voltar à meta calculada", aoDesfazerCorrecao)
+            Text(if (e.resultado.manual) "Com a meta definida por você, o app não sugere acertos." else textoCorrecao(p.ajusteKcal, correcao))
+            if (p.ajusteKcal != 0 && !e.resultado.manual) BotaoTexto("Voltar à meta calculada", aoDesfazerCorrecao)
         }
     }
 }

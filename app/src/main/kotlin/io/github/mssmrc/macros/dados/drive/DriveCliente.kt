@@ -1,7 +1,7 @@
 package io.github.mssmrc.macros.dados.drive
 
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import io.github.mssmrc.macros.dados.rede.RedeAndroid
+import io.github.mssmrc.macros.dados.rede.RespostaHttp
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.buildJsonObject
@@ -10,15 +10,11 @@ import kotlinx.serialization.json.putJsonArray
 import kotlinx.serialization.json.putJsonObject
 import kotlinx.serialization.json.add
 import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
 import java.net.URLEncoder
 import java.time.Instant
 
 /** Uma copia guardada no Drive. [instalacao] separa as copias de cada celular. */
 data class CopiaDrive(val id: String, val criadaEm: Instant, val aparelho: String, val instalacao: String)
-
-class RespostaHttp(val codigo: Int, val corpo: String)
 
 /** Uma chamada HTTP. Separada do cliente para os testes usarem um Drive de mentira. */
 fun interface Http {
@@ -26,25 +22,8 @@ fun interface Http {
 }
 
 object HttpAndroid : Http {
-    override suspend fun pedir(metodo: String, url: String, token: String, tipo: String?, corpo: String?) = withContext(Dispatchers.IO) {
-        val c = URL(url).openConnection() as HttpURLConnection
-        try {
-            c.requestMethod = metodo
-            c.connectTimeout = 20_000
-            c.readTimeout = 60_000
-            c.setRequestProperty("Authorization", "Bearer $token")
-            if (corpo != null) {
-                c.doOutput = true
-                c.setRequestProperty("Content-Type", tipo)
-                c.outputStream.use { it.write(corpo.toByteArray()) }
-            }
-            val codigo = c.responseCode
-            val fluxo = if (codigo < 400) c.inputStream else c.errorStream
-            RespostaHttp(codigo, fluxo?.use { it.readBytes().toString(Charsets.UTF_8) }.orEmpty())
-        } finally {
-            c.disconnect()
-        }
-    }
+    override suspend fun pedir(metodo: String, url: String, token: String, tipo: String?, corpo: String?) =
+        RedeAndroid.pedir(metodo, url, buildMap { put("Authorization", "Bearer $token"); if (tipo != null) put("Content-Type", tipo) }, corpo)
 }
 
 /** O passe do Google venceu ou foi cancelado. */

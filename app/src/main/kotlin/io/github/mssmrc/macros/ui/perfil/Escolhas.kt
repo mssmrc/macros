@@ -56,6 +56,7 @@ fun texto(a: Aviso) = when (a) {
     Aviso.ABAIXO_DO_PESO -> "Seu peso está abaixo do recomendado para a altura, então a meta não reduz calorias."
     Aviso.PISO_DE_CALORIAS -> "A meta parou no mínimo seguro de calorias. Para ir mais rápido, só com acompanhamento profissional."
     Aviso.RITMO_LIMITADO -> "A meta foi limitada para você não perder mais de 1% do peso por semana."
+    Aviso.META_MANUAL_BAIXA -> "A meta que você definiu ficou abaixo do mínimo seguro para os seus dados atuais. Por isso, o app voltou a usar a meta calculada."
 }
 
 @Composable

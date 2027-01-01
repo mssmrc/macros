@@ -1,4 +1,4 @@
-# id | nome | grupo | kcal | proteina | carbo | gordura | fibra | alcool | medidas | apelidos | fonte    (por 100 g ou 100 ml)
-usda:173180|*Whey protein, pó|Suplementos|352|78.13|6.25|1.56|3.1|0|sc=30 cs=10|proteina soro do leite|USDA SR Legacy 173180
-app:agua|*~Água|Bebidas|0|0|0|0|0|0|co=200 ga=500|mineral|sem calorias por definição
-app:cafe-acucar|*~Café com açúcar|Bebidas|28|0.7|6.4|0.1|0|0|xi=50 co=200|cafezinho adocado|TACO 471 com 5 g de açúcar (TACO 494) por 100 ml
+# id | nome | grupo | kcal | proteina | carbo | gordura | fibra | alcool | sodio | medidas | apelidos | fonte    (por 100 g ou 100 ml)
+usda:173180|*Whey protein, pó|Suplementos|352|78.13|6.25|1.56|3.1|0|156|sc=30 cs=10|proteina soro do leite|USDA SR Legacy 173180
+app:agua|*~Água|Bebidas|0|0|0|0|0|0|0|co=200 ga=500|mineral|sem calorias por definição
+app:cafe-acucar|*~Café com açúcar|Bebidas|28|0.7|6.4|0.1|0|0|1|xi=50 co=200|cafezinho adocado|TACO 471 com 5 g de açúcar (TACO 494) por 100 ml

@@ -33,6 +33,7 @@ fun SobreTela(aoVoltar: () -> Unit) = TelaInterna("Sobre o app", aoVoltar) {
                 "O peso das medidas caseiras é aproximado.",
         )
     }
+    Secao("Códigos de barras") { Text("Dados da Open Food Facts (openfoodfacts.org), uma base feita por voluntários, sob a licença Open Database License.") }
     Secao("Código aberto") { Text("Licença GPL-3.0. A fonte Gabarito usa a licença SIL Open Font.") }
 }
 
@@ -71,5 +72,6 @@ private fun SecaoVersao() {
 @Composable
 fun SecaoPrivacidade() {
     Secao("Privacidade") { Text("Seus dados ficam neste celular. O app não tem anúncios nem rastreamento e funciona sem internet. Uma vez por dia ele pergunta ao GitHub se há versão nova, sem enviar nada seu. Se você entrar com o Google, uma cópia vai para uma pasta do seu próprio Drive, que só este app usa. Ninguém do projeto tem acesso a ela.") }
+    Secao("IA e código de barras") { Text("São opcionais. Se você conectar uma IA, a foto ou o texto que você mandar vai direto do celular para ela, com a sua chave. Ao ler um código de barras, só o número vai para a Open Food Facts. O microfone usa o reconhecimento de voz do próprio celular.") }
     Secao("Treinos do relógio") { Text("Se você conectar o Health Connect, o app lê só os treinos e as calorias deles, para descontar do que você comeu. Ele não grava nada lá e não envia esses dados a ninguém. Eles entram no seu backup, se você fizer um.") }
 }

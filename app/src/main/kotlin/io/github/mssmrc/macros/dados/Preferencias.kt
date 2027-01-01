@@ -9,9 +9,14 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import io.github.mssmrc.macros.dados.drive.EstadoDrive
+import io.github.mssmrc.macros.dados.ia.AjusteIA
+import io.github.mssmrc.macros.dados.ia.ProvedorIA
 import io.github.mssmrc.macros.dados.versao.EstadoVersao
+import io.github.mssmrc.macros.nucleo.agua.AjusteAgua
+import io.github.mssmrc.macros.nucleo.agua.RegrasAgua
 import io.github.mssmrc.macros.nucleo.perfil.Perfil
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -20,6 +25,9 @@ import java.time.Instant
 import java.util.UUID
 
 val Context.armazemPreferencias by preferencesDataStore("preferencias")
+
+/** Chaves de IA. Arquivo separado porque fica fora ate do backup automatico do Android (res/xml/regras_*.xml). */
+val Context.armazemChaves by preferencesDataStore("chaves")
 
 enum class ModoTema(val nome: String) { AUTOMATICO("Automático"), CLARO("Claro"), ESCURO("Escuro") }
 
@@ -30,7 +38,7 @@ data class Aparencia(val modo: ModoTema = ModoTema.AUTOMATICO, val cor: String =
 data class AjusteTreinos(val parte: Int = 50, val origem: String? = null, val ultimaLeitura: Instant? = null)
 
 /** Perfil e ajustes simples, em DataStore. */
-class Preferencias(private val armazem: DataStore<Preferences>) {
+class Preferencias(private val armazem: DataStore<Preferences>, private val chaves: DataStore<Preferences> = armazem) {
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
     val perfil: Flow<Perfil?> = armazem.data.map { p -> p[PERFIL]?.let { json.decodeFromString(Perfil.serializer(), it) } }
@@ -55,6 +63,28 @@ class Preferencias(private val armazem: DataStore<Preferences>) {
     suspend fun salvarParteTreino(parte: Int) = gravar { it[TREINO_PARTE] = parte.toString() }
     suspend fun salvarOrigemTreino(origem: String?) = gravar { if (origem == null) it.remove(TREINO_ORIGEM) else it[TREINO_ORIGEM] = origem }
     suspend fun salvarLeituraTreinos(quando: Instant) = gravar { it[TREINO_LEITURA] = quando.toEpochMilli() }
+
+    val agua: Flow<AjusteAgua> = armazem.data.map { p ->
+        AjusteAgua(
+            p[AGUA_COPO]?.toIntOrNull()?.coerceIn(RegrasAgua.COPO) ?: AjusteAgua().copoMl,
+            p[AGUA_META]?.toIntOrNull()?.coerceIn(RegrasAgua.META) ?: AjusteAgua().metaMl,
+        )
+    }.distinctUntilChanged()
+
+    suspend fun salvarAgua(a: AjusteAgua) = gravar { it[AGUA_COPO] = a.copoMl.toString(); it[AGUA_META] = a.metaMl.toString() }
+
+    /** A chave fica criptografada por um segredo que so existe neste celular, e nunca entra no backup. */
+    val ia: Flow<AjusteIA> = combine(armazem.data, chaves.data) { p, c ->
+        val provedor = ProvedorIA.porId(p[IA_PROVEDOR])
+        AjusteIA(provedor, c[chaveIA(provedor)], p[modeloIA(provedor)])
+    }.distinctUntilChanged()
+
+    suspend fun salvarProvedorIA(provedor: ProvedorIA) = gravar { it[IA_PROVEDOR] = provedor.id }
+    suspend fun salvarChaveIA(provedor: ProvedorIA, cifrada: String?) {
+        chaves.edit { if (cifrada == null) it.remove(chaveIA(provedor)) else it[chaveIA(provedor)] = cifrada }
+    }
+
+    suspend fun salvarModeloIA(provedor: ProvedorIA, modelo: String?) = gravar { if (modelo == null) it.remove(modeloIA(provedor)) else it[modeloIA(provedor)] = modelo }
 
     val versao: Flow<EstadoVersao> = armazem.data.map { p ->
         EstadoVersao(p[VERSAO_ULTIMA], p[VERSAO_CONFERIDA]?.let(Instant::ofEpochMilli), p[VERSAO_DISPENSADA])
@@ -99,6 +129,11 @@ class Preferencias(private val armazem: DataStore<Preferences>) {
     }
 
     private companion object {
+        fun chaveIA(p: ProvedorIA) = stringPreferencesKey("iaChave-${p.id}")
+        fun modeloIA(p: ProvedorIA) = stringPreferencesKey("iaModelo-${p.id}")
+        val IA_PROVEDOR = stringPreferencesKey("iaProvedor")
+        val AGUA_COPO = stringPreferencesKey("aguaCopo")
+        val AGUA_META = stringPreferencesKey("aguaMeta")
         val PERFIL = stringPreferencesKey("perfil")
         val MODO = stringPreferencesKey("modo")
         val COR = stringPreferencesKey("cor")
@@ -117,6 +152,6 @@ class Preferencias(private val armazem: DataStore<Preferences>) {
         val ULTIMO_BACKUP = stringPreferencesKey("ultimoBackup")
 
         /** Ajustes que vao no backup. */
-        val NO_BACKUP = listOf(MODO, COR, TREINO_PARTE, TREINO_ORIGEM)
+        val NO_BACKUP = listOf(MODO, COR, TREINO_PARTE, TREINO_ORIGEM, AGUA_COPO, AGUA_META)
     }
 }

@@ -26,6 +26,11 @@ object Icones {
     val Estrela = icone("M12 4l2.4 5 5.6.7-4.100 3.800 1.100 5.500L12 16.300 7 19l1.100-5.500L4 9.700 9.600 9z")
     val Treino = icone("M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10")
     val Engrenagem = icone("M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M10.1 5.3L10.4 2.5L13.6 2.5L13.9 5.3L15.5 5.9L17.5 4.2L19.8 6.5L18.1 8.5L18.7 10.1L21.5 10.4L21.5 13.6L18.7 13.9L18.1 15.5L19.8 17.5L17.5 19.8L15.5 18.1L13.9 18.7L13.6 21.5L10.4 21.5L10.1 18.7L8.5 18.1L6.5 19.8L4.2 17.5L5.9 15.5L5.3 13.9L2.5 13.6L2.5 10.4L5.3 10.1L5.9 8.5L4.2 6.5L6.5 4.2L8.5 5.9z")
+    val Camera = icone("M4 8h3l2-3h6l2 3h3v11H4zM8.500 13a3.500 3.500 0 1 0 7 0a3.500 3.500 0 1 0 -7 0")
+    val Microfone = icone("M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3")
+    val Codigo = icone("M4 6v12M7.500 6v12M11 6v12M13.500 6v12M17 6v12M20 6v12")
+    val Lapis = icone("M4 20l1-4L16 5l3 3L8 19zM14 7l3 3")
+    val Copo = icone("M6 4h12l-1.500 16h-9zM7 10h10")
     val Lixeira = icone("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5")
 
     private fun icone(caminho: String) = ImageVector.Builder(

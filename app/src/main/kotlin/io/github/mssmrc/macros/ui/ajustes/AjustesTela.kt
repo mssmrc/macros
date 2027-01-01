@@ -34,16 +34,20 @@ fun AjustesTela(aoAbrir: (Ajuste) -> Unit, aoVoltar: () -> Unit) {
 @Composable
 private fun ListaAjustes(e: EstadoPerfil, aoSalvar: (Perfil) -> Unit, aoAbrir: (Ajuste) -> Unit) {
     var editandoDados by rememberSaveable { mutableStateOf(false) }
+    var exportando by rememberSaveable { mutableStateOf(false) }
     var contandoProblema by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.padding(start = MargemTela, end = MargemTela, top = 12.dp)) {
         LinhaAjuste("Seus dados", "${e.perfil.idade(LocalDate.now())} anos, ${Texto.numero(e.perfil.alturaCm)} cm") { editandoDados = true }
         LinhaAjuste("Refeições e lembretes", "Nomes, horários e avisos") { aoAbrir(Ajuste.REFEICOES) }
         LinhaAjuste("Treinos e relógio", "Sincronizar e escolher quanto conta") { aoAbrir(Ajuste.TREINOS) }
+        LinhaAjuste("Inteligência artificial", "Foto, texto, voz e rótulo") { aoAbrir(Ajuste.IA) }
         LinhaAjuste("Aparência", "${e.aparencia.modo.nome}, ${Paleta.porId(e.aparencia.cor).nome}") { aoAbrir(Ajuste.APARENCIA) }
         LinhaAjuste("Backup e conta Google", textoBackup(e)) { aoAbrir(Ajuste.BACKUP) }
+        LinhaAjuste("Exportar registros", "PDF ou planilha") { exportando = true }
         LinhaAjuste("Contar um problema", "Mande por WhatsApp ou e-mail") { contandoProblema = true }
         LinhaAjuste("Sobre o app", "Fontes, licença e privacidade", divisor = false) { aoAbrir(Ajuste.SOBRE) }
     }
+    if (exportando) FolhaExportar { exportando = false }
     if (contandoProblema) FolhaProblema { contandoProblema = false }
     if (editandoDados) FolhaDados(e.perfil, { aoSalvar(it); editandoDados = false }) { editandoDados = false }
 }

@@ -5,6 +5,7 @@ import androidx.room.Embedded
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import io.github.mssmrc.macros.nucleo.agua.Copo
 import io.github.mssmrc.macros.nucleo.alimento.Alimento
 import io.github.mssmrc.macros.nucleo.alimento.Medida
 import io.github.mssmrc.macros.nucleo.alimento.Nutrientes
@@ -13,7 +14,9 @@ import io.github.mssmrc.macros.nucleo.diario.ItemComida
 import io.github.mssmrc.macros.nucleo.diario.PratoFavorito
 import io.github.mssmrc.macros.nucleo.diario.Refeicao
 import io.github.mssmrc.macros.nucleo.diario.Registro
+import io.github.mssmrc.macros.nucleo.peso.Cintura
 import io.github.mssmrc.macros.nucleo.peso.Pesagem
+import io.github.mssmrc.macros.nucleo.receita.Receita
 import io.github.mssmrc.macros.nucleo.treino.Treino
 import java.time.LocalDate
 
@@ -27,11 +30,12 @@ data class NutrientesColunas(
     val gordura: Double,
     val fibra: Double,
     val alcool: Double,
+    @ColumnInfo(defaultValue = "0") val sodio: Double,
 ) {
-    fun paraNucleo() = Nutrientes(kcal, proteina, carbo, gordura, fibra, alcool)
+    fun paraNucleo() = Nutrientes(kcal, proteina, carbo, gordura, fibra, alcool, sodio)
 }
 
-fun Nutrientes.paraColunas() = NutrientesColunas(kcal, proteina, carbo, gordura, fibra, alcool)
+fun Nutrientes.paraColunas() = NutrientesColunas(kcal, proteina, carbo, gordura, fibra, alcool, sodio)
 
 @Entity(tableName = "refeicoes")
 data class RefeicaoEntidade(
@@ -110,3 +114,26 @@ data class TreinoEntidade(
 }
 
 fun Treino.paraEntidade() = TreinoEntidade(id, data, inicio, tipo, minutos, kcal, origem, ignorado)
+
+@Entity(tableName = "agua", indices = [Index("data")])
+data class CopoEntidade(@PrimaryKey(autoGenerate = true) val id: Long, val data: LocalDate, val ml: Int) {
+    fun paraNucleo() = Copo(id, data, ml)
+}
+
+@Entity(tableName = "cinturas")
+data class CinturaEntidade(@PrimaryKey val data: LocalDate, val cm: Double) {
+    fun paraNucleo() = Cintura(data, cm)
+}
+
+@Entity(tableName = "receitas")
+data class ReceitaEntidade(
+    @PrimaryKey(autoGenerate = true) val id: Long,
+    val nome: String,
+    val itens: List<ItemComida>,
+    val porcoes: Double,
+    val pesoPronto: Double?,
+) {
+    fun paraNucleo() = Receita(id, nome, itens, porcoes, pesoPronto)
+}
+
+fun Receita.paraEntidade() = ReceitaEntidade(id, nome, itens, porcoes, pesoPronto)

@@ -5,13 +5,19 @@ App Android, grátis e de código aberto, para registrar o que você come e acom
 ## O que já faz
 
 - Calcula a meta do dia para perder, manter ou ganhar peso, com limites de segurança.
+- Ou usa a meta de calorias e macros que você definir.
 - Registro digitando: "2 ovos" ou "150 g de arroz" já traz o alimento com a quantidade.
-- 733 alimentos em medidas brasileiras (colher de sopa, concha, copo), mais os que você cadastrar.
+- 733 alimentos em medidas brasileiras (colher de sopa, concha, copo), mais os que você cadastrar e as suas receitas.
+- Foto do prato com observações, texto ou voz: uma IA lista os alimentos e o app calcula pela tabela. Precisa de uma chave sua; a do Gemini é gratuita.
+- Código de barras, pela Open Food Facts, e leitura do rótulo por foto.
+- Contador de água, fibras e sódio.
+- Widgets: resumo do dia e botão de copo, com o tamanho que você escolher.
 - Mostra quanto ainda cabe hoje e o saldo da semana.
 - Lê os treinos do relógio pelo Health Connect (Zepp, Samsung Health, Mi Fitness e outros) ou deixa registrar à mão, e desconta parte das calorias do que foi comido no dia.
 - Depois de algumas semanas, compara a meta com o que a balança mostra e sugere um acerto.
 - Avisa quando há versão nova.
-- Pratos favoritos, repetir refeição, lembretes, curva de peso e dias seguidos de registro.
+- Pratos favoritos, repetir refeição, lembretes, curvas de peso e de cintura, gráfico dos macros e dias seguidos de registro.
+- Exporta os registros em planilha ou PDF.
 - Modo claro e escuro e seis cores.
 - Backup em arquivo ou, com login opcional do Google, uma cópia por dia no Drive da pessoa.
 
@@ -46,4 +52,6 @@ Código sob [GPL-3.0](LICENSE). Quem distribuir uma versão modificada precisa p
 
 - Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição, NEPA/UNICAMP, 2011.
 - USDA FoodData Central, domínio público.
+- [Open Food Facts](https://world.openfoodfacts.org), sob a [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), consultada na hora.
+- Leitor de código: [ZXing Android Embedded](https://github.com/journeyapps/zxing-android-embedded), Apache 2.0.
 - Fonte Gabarito, [SIL Open Font License](licencas/Gabarito-OFL.txt).

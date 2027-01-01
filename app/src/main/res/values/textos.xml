@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nome_do_app">Macros</string>
+    <string name="widget_resumo">Resumo do dia</string>
+    <string name="widget_resumo_descricao">Calorias e macros que ainda cabem, com o botão de copo de água.</string>
+    <string name="widget_agua">Copo de água</string>
+    <string name="widget_agua_descricao">Um toque soma um copo. Você escolhe quantos ml ele tem.</string>
 </resources>

@@ -16,6 +16,7 @@ import io.github.mssmrc.macros.nucleo.alimento.somar
 import io.github.mssmrc.macros.nucleo.diario.ItemComida
 import io.github.mssmrc.macros.nucleo.diario.PratoFavorito
 import io.github.mssmrc.macros.nucleo.diario.Refeicao
+import io.github.mssmrc.macros.nucleo.receita.Receita
 import io.github.mssmrc.macros.ui.comoEstado
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -41,6 +42,8 @@ data class EstadoRegistrar(
     val prato: List<ItemDoPrato> = emptyList(),
     /** Posicao do item com o ajuste de porcao aberto, ou -1. */
     val aberto: Int = -1,
+    /** Receita aberta para mudar. Nulo em receita nova e no registro de refeicao. */
+    val receita: Receita? = null,
 ) {
     val total = prato.map { it.item.nutrientes }.somar()
     val refeicao = refeicoes.firstOrNull { it.id == refeicaoId }
@@ -56,11 +59,14 @@ class RegistrarModelo(
     val dia: LocalDate,
     refeicaoInicial: Long,
     editar: Boolean,
+    /** Nulo registra uma refeicao. Zero monta uma receita nova; outro numero muda a que existe. */
+    private val receitaId: Long? = null,
 ) : ViewModel() {
     // O prato em montagem sobrevive se o Android fechar o app em segundo plano.
     private val refeicaoId = MutableStateFlow(memoria[REFEICAO] ?: refeicaoInicial)
     private val prato = MutableStateFlow(memoria.get<String>(PRATO)?.let { Json.decodeFromString(ITENS, it) } ?: emptyList())
     private val aberto = MutableStateFlow(-1)
+    private val receita = MutableStateFlow<Receita?>(null)
     private val historico = MutableStateFlow(Historico(emptyMap(), emptyMap()))
     val consulta = MutableStateFlow("")
     val frequentes = MutableStateFlow<List<Alimento>>(emptyList())
@@ -72,8 +78,8 @@ class RegistrarModelo(
     private val porId = dep.alimentos.todos.map { l -> l.associateBy { it.id } }.flowOn(Dispatchers.Default)
     private val busca = dep.alimentos.todos.map { BuscaAlimentos(it) }.flowOn(Dispatchers.Default)
 
-    val estado = combine(dep.diario.refeicoes, refeicaoId, prato, aberto, porId) { refeicoes, id, itens, pos, alimentos ->
-        EstadoRegistrar(refeicoes.filter { !it.arquivada || it.id == id }, id, editando, itens.map { ItemDoPrato(it, medidas(it, alimentos[it.alimentoId])) }, pos)
+    val estado = combine(combine(dep.diario.refeicoes, receita, ::Pair), refeicaoId, prato, aberto, porId) { (refeicoes, receita), id, itens, pos, alimentos ->
+        EstadoRegistrar(refeicoes.filter { !it.arquivada || it.id == id }, id, editando, itens.map { ItemDoPrato(it, medidas(it, alimentos[it.alimentoId])) }, pos, receita)
     }.comoEstado(this, EstadoRegistrar())
 
     val resultado = combine(consulta, busca, historico, dep.diario.pratos) { texto, busca, historico, pratos ->
@@ -92,6 +98,10 @@ class RegistrarModelo(
     init {
         viewModelScope.launch {
             if (editar && memoria.get<String>(PRATO) == null) mudarPrato { dep.diario.itensDaRefeicao(dia, refeicaoInicial) }
+        }
+        if (receitaId != null && receitaId != 0L) viewModelScope.launch {
+            receita.value = dep.alimentos.receita(receitaId)
+            if (memoria.get<String>(PRATO) == null) mudarPrato { receita.value?.itens.orEmpty() }
         }
         viewModelScope.launch {
             val hoje = dep.hoje.first()
@@ -117,9 +127,12 @@ class RegistrarModelo(
     fun adicionarAlimento(a: Alimento) = adicionar(ItemComida.de(a, SugestaoPorcao.sugerir(a, null, historico.value.porcoes[a.id])))
 
     fun adicionarVarios(itens: List<ItemComida>) {
-        mudarPrato { it + itens }
-        aberto.value = -1
-        consulta.value = ""
+        viewModelScope.launch {
+            val completos = dep.alimentos.completarSodio(itens)
+            mudarPrato { it + completos }
+            aberto.value = -1
+            consulta.value = ""
+        }
     }
 
     fun abrir(posicao: Int) = aberto.update { if (it == posicao) -1 else posicao }
@@ -139,7 +152,7 @@ class RegistrarModelo(
     }
 
     fun criarAlimento(rascunho: Alimento) {
-        val novo = rascunho.copy(id = dep.alimentos.novoId())
+        val novo = rascunho.copy(id = rascunho.id.ifEmpty { dep.alimentos.novoId() })
         viewModelScope.launch {
             dep.alimentos.salvar(novo)
             adicionar(ItemComida.de(novo, SugestaoPorcao.sugerir(novo, LeitorQuantidade.ler(consulta.value))))
@@ -147,6 +160,12 @@ class RegistrarModelo(
     }
 
     fun salvarComoFavorito(nome: String) { viewModelScope.launch { dep.diario.salvarPrato(nome, prato.value) } }
+
+    fun salvarReceita(nova: Receita, aoTerminar: () -> Unit) {
+        if (salvando) return
+        salvando = true
+        viewModelScope.launch { dep.alimentos.salvarReceita(nova); aoTerminar() }
+    }
 
     fun salvar(aoTerminar: () -> Unit) {
         if (salvando) return

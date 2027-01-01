@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.mssmrc.macros.nucleo.diario.PratoFavorito
 import io.github.mssmrc.macros.ui.Formato
+import io.github.mssmrc.macros.ui.agua.SecaoAgua
 import io.github.mssmrc.macros.ui.componentes.*
 import io.github.mssmrc.macros.ui.modelo
 import io.github.mssmrc.macros.ui.tema.Tema
@@ -41,6 +42,7 @@ fun HojeTela(aoRegistrar: (LocalDate, Long, editar: Boolean) -> Unit, aoEditarRe
     val estado by modelo.estado.collectAsStateWithLifecycle()
     val versaoNova by modelo.versaoNova.collectAsStateWithLifecycle()
     val sugestao by modelo.sugestao.collectAsStateWithLifecycle()
+    val agua by modelo.agua.collectAsStateWithLifecycle()
     estado?.let {
         HojeConteudo(
             it, modelo::irPara, aoRegistrar, modelo::registrarPrato, aoEditarRefeicoes, aoVerProgresso,
@@ -49,6 +51,7 @@ fun HojeTela(aoRegistrar: (LocalDate, Long, editar: Boolean) -> Unit, aoEditarRe
                 versaoNova?.let { v -> AvisoVersao(v, { modelo.dispensarVersao(v) }, espaco) }
                 sugestao?.let { s -> AvisoCorrecao(s, { modelo.aceitarMeta(s) }, modelo::adiarMeta, espaco) }
             },
+            agua = { agua?.let { a -> SecaoAgua(a, modelo::beber, modelo::apagarCopo, modelo::ajustarAgua) } },
             treinos = { SecaoTreinos(it.treinos, it.relogioConectado, modelo::registrarTreino, modelo::contarTreino, modelo::apagarTreino, aoConectarRelogio) },
         )
     }
@@ -63,6 +66,7 @@ fun HojeConteudo(
     aoEditarRefeicoes: () -> Unit,
     aoVerProgresso: () -> Unit,
     avisos: @Composable () -> Unit,
+    agua: @Composable () -> Unit,
     treinos: @Composable () -> Unit,
 ) {
     var pratoEscolhido by remember { mutableStateOf<PratoFavorito?>(null) }
@@ -98,7 +102,9 @@ fun HojeConteudo(
             }
             BotaoTexto("Incluir ou mudar refeições", aoEditarRefeicoes, Modifier.padding(top = 4.dp), Icones.Mais)
         }
+        agua()
         treinos()
+        if (e.consumido.kcal > 0) SecaoFibraESodio(e.consumido)
         if (e.pratosQueCabem.isNotEmpty() && e.dia == e.hoje) Secao("Pratos favoritos que ainda cabem") {
             Cartao(cor = Tema.cores.suave) {
                 e.pratosQueCabem.forEachIndexed { i, p ->

@@ -3,6 +3,7 @@ package io.github.mssmrc.macros.ui.hoje
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.mssmrc.macros.Dependencias
+import io.github.mssmrc.macros.nucleo.agua.AjusteAgua
 import io.github.mssmrc.macros.nucleo.alimento.Nutrientes
 import io.github.mssmrc.macros.nucleo.alimento.somar
 import io.github.mssmrc.macros.nucleo.diario.ItemComida
@@ -14,6 +15,7 @@ import io.github.mssmrc.macros.nucleo.perfil.Metas
 import io.github.mssmrc.macros.nucleo.perfil.SugestaoMeta
 import io.github.mssmrc.macros.nucleo.treino.TipoTreino
 import io.github.mssmrc.macros.nucleo.treino.TreinoContado
+import io.github.mssmrc.macros.ui.agua.AguaDoDia
 import io.github.mssmrc.macros.ui.comoEstado
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -74,6 +76,12 @@ class HojeModelo(private val dep: Dependencias) : ViewModel() {
         }
     }.comoEstado(this, null)
 
+    val agua = dias.flatMapLatest { (dia, _) -> combine(dep.agua.copos(dia), dep.agua.ajuste, ::AguaDoDia) }.comoEstado(this, null)
+
+    fun beber(ml: Int) { estado.value?.dia?.let { dia -> viewModelScope.launch { dep.agua.beber(dia, ml) } } }
+    fun apagarCopo(id: Long) { viewModelScope.launch { dep.agua.apagar(id) } }
+    fun ajustarAgua(ajuste: AjusteAgua) { viewModelScope.launch { dep.agua.ajustar(ajuste) } }
+
     val versaoNova = dep.versoes.nova.comoEstado(this, null)
     val sugestao = dep.correcao.situacao.map { it?.sugestao }.comoEstado(this, null)
 
@@ -88,7 +96,7 @@ class HojeModelo(private val dep: Dependencias) : ViewModel() {
 
     fun registrarPrato(prato: PratoFavorito, refeicaoId: Long) {
         val dia = estado.value?.dia ?: return
-        viewModelScope.launch { dep.diario.adicionar(dia, refeicaoId, prato.itens) }
+        viewModelScope.launch { dep.diario.adicionar(dia, refeicaoId, dep.alimentos.completarSodio(prato.itens)) }
     }
 
     fun registrarTreino(tipo: TipoTreino, minutos: Int, kcal: Double?) {

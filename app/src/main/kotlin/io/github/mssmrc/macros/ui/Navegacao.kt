@@ -39,6 +39,7 @@ import androidx.navigation.toRoute
 import io.github.mssmrc.macros.ui.ajustes.AjustesTela
 import io.github.mssmrc.macros.ui.ajustes.AparenciaTela
 import io.github.mssmrc.macros.ui.ajustes.BackupTela
+import io.github.mssmrc.macros.ui.ajustes.IaTela
 import io.github.mssmrc.macros.ui.ajustes.RefeicoesTela
 import io.github.mssmrc.macros.ui.ajustes.SobreTela
 import io.github.mssmrc.macros.ui.alimentos.AlimentosTela
@@ -62,6 +63,8 @@ import kotlinx.serialization.Serializable
 @Serializable object RotaAlimentos
 @Serializable object RotaPerfil
 @Serializable data class RotaRegistrar(val dia: String, val refeicaoId: Long, val editar: Boolean = false)
+/** [id] zero cria uma receita. */
+@Serializable data class RotaReceita(val id: Long)
 @Serializable object RotaAjustes
 @Serializable data class RotaAjuste(val ajuste: Ajuste)
 @Serializable object RotaInicio
@@ -96,6 +99,8 @@ fun Navegacao(refeicaoDaHora: () -> Long, registrarRefeicao: Long?, aoAtenderLem
     fun registrar(dia: LocalDate, refeicaoId: Long, editar: Boolean = false) =
         nav.navigate(RotaRegistrar(dia.toString(), refeicaoId, editar)) { launchSingleTop = true }
 
+    val abrirIA: () -> Unit = { nav.navigate(RotaAjuste(Ajuste.IA)) { launchSingleTop = true } }
+
     LaunchedEffect(registrarRefeicao) {
         if (registrarRefeicao != null) { registrar(LocalDate.now(), registrarRefeicao); aoAtenderLembrete() }
     }
@@ -104,15 +109,17 @@ fun Navegacao(refeicaoDaHora: () -> Long, registrarRefeicao: Long?, aoAtenderLem
         NavHost(nav, RotaHoje, Modifier.weight(1f)) {
             composable<RotaHoje> { HojeTela({ dia, id, editar -> registrar(dia, id, editar) }, { nav.navigate(RotaAjuste(Ajuste.REFEICOES)) }, { nav.irParaAba(RotaProgresso) }, { nav.navigate(RotaAjuste(Ajuste.TREINOS)) }) }
             composable<RotaProgresso> { ProgressoTela() }
-            composable<RotaAlimentos> { AlimentosTela() }
+            composable<RotaAlimentos> { AlimentosTela({ nav.navigate(RotaReceita(it)) { launchSingleTop = true } }) { abrirIA() } }
             composable<RotaPerfil> { PerfilTela { nav.navigate(RotaAjustes) } }
             composable<RotaAjustes> { AjustesTela({ nav.navigate(RotaAjuste(it)) }) { nav.popBackStack() } }
-            composable<RotaRegistrar> { e -> e.toRoute<RotaRegistrar>().let { r -> RegistrarTela(LocalDate.parse(r.dia), r.refeicaoId, r.editar) { nav.popBackStack() } } }
+            composable<RotaRegistrar> { e -> e.toRoute<RotaRegistrar>().let { r -> RegistrarTela(LocalDate.parse(r.dia), r.refeicaoId, r.editar, abrirIA) { nav.popBackStack() } } }
+            composable<RotaReceita> { e -> RegistrarTela(LocalDate.now(), 0, editar = false, abrirIA, receitaId = e.toRoute<RotaReceita>().id) { nav.popBackStack() } }
             composable<RotaAjuste> { e ->
                 val voltar: () -> Unit = { nav.popBackStack() }
                 when (e.toRoute<RotaAjuste>().ajuste) {
                     Ajuste.REFEICOES -> RefeicoesTela(voltar)
                     Ajuste.TREINOS -> TreinosTela(voltar)
+                    Ajuste.IA -> IaTela(voltar)
                     Ajuste.APARENCIA -> AparenciaTela(voltar)
                     Ajuste.BACKUP -> BackupTela(aoVoltar = voltar)
                     Ajuste.SOBRE -> SobreTela(voltar)

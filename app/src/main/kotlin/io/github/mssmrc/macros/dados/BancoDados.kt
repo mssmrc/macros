@@ -24,10 +24,11 @@ import java.time.LocalDate
     entities = [
         RefeicaoEntidade::class, RegistroEntidade::class, PesagemEntidade::class,
         MeuAlimentoEntidade::class, PratoFavoritoEntidade::class, TreinoEntidade::class,
+        CopoEntidade::class, CinturaEntidade::class, ReceitaEntidade::class,
     ],
-    version = 2,
+    version = 3,
     // Tabela ou coluna nova: o Room escreve a migracao sozinho, comparando os arquivos de app/schemas.
-    autoMigrations = [AutoMigration(1, 2)],
+    autoMigrations = [AutoMigration(1, 2), AutoMigration(2, 3)],
 )
 @TypeConverters(Conversores::class)
 abstract class BancoDados : RoomDatabase() {
@@ -37,6 +38,9 @@ abstract class BancoDados : RoomDatabase() {
     abstract fun meusAlimentos(): MeuAlimentoDao
     abstract fun pratos(): PratoFavoritoDao
     abstract fun treinos(): TreinoDao
+    abstract fun agua(): AguaDao
+    abstract fun cinturas(): CinturaDao
+    abstract fun receitas(): ReceitaDao
 
     companion object {
         private val MIGRACOES = arrayOf<androidx.room.migration.Migration>()

@@ -8,7 +8,7 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
-/** Meta nova proposta. So vale se a pessoa aceitar. */
+/** Meta nova proposta. So vale se a pessoa aceitar. Nunca aparece com meta manual. */
 data class SugestaoMeta(val metaAtual: Int, val metaNova: Int, val ajusteNovo: Int)
 
 /** [pesagens] e [diasCompletos] contam o que ja existe nas ultimas quatro semanas. */
@@ -46,7 +46,7 @@ object CorrecaoMeta {
         val completos = saldoPorDia.filter { (dia, kcal) -> dia >= desde && dia < hoje && kcal >= atual.metas.kcal * FRACAO_DIA_COMPLETO }.values
         val temDados = pesos.size >= PESAGENS_MINIMAS && intervalo >= INTERVALO_MINIMO_PESAGENS && completos.size >= DIAS_MINIMOS
         val espera = perfil.correcaoEm?.let { ChronoUnit.DAYS.between(it, hoje) < ESPERA_DIAS } ?: false
-        val sugestao = if (temDados && !espera) sugerir(perfil, pesoKg, atual, pesos, completos.average(), hoje) else null
+        val sugestao = if (temDados && !espera && perfil.metaManual == null) sugerir(perfil, pesoKg, atual, pesos, completos.average(), hoje) else null
         return SituacaoCorrecao(pesos.size, completos.size, temDados, sugestao)
     }
 

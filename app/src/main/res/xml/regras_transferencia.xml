@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 12 ou mais novo: backup automatico do Google e troca de celular. -->
+<!-- Android 12 ou mais novo: backup automatico do Google e troca de celular. As chaves de IA nao saem do celular. -->
 <data-extraction-rules>
     <cloud-backup>
         <include domain="database" path="." />
         <include domain="file" path="datastore" />
+        <exclude domain="file" path="datastore/chaves.preferences_pb" />
     </cloud-backup>
     <device-transfer>
         <include domain="database" path="." />
         <include domain="file" path="datastore" />
+        <exclude domain="file" path="datastore/chaves.preferences_pb" />
     </device-transfer>
 </data-extraction-rules>

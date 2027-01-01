@@ -1,6 +1,7 @@
 package io.github.mssmrc.macros.nucleo.perfil
 
 import io.github.mssmrc.macros.nucleo.alimento.Nutrientes
+import kotlinx.serialization.Serializable
 import java.time.LocalDate
 import kotlin.math.max
 import kotlin.math.min
@@ -13,9 +14,12 @@ enum class Aviso {
     ABAIXO_DO_PESO,
     PISO_DE_CALORIAS,
     RITMO_LIMITADO,
+    /** A meta escrita pela pessoa ficou abaixo do minimo dela, e a calculada voltou a valer. */
+    META_MANUAL_BAIXA,
 }
 
 /** Meta de um dia, em numeros inteiros. */
+@Serializable
 data class Metas(val kcal: Int, val proteina: Int, val carbo: Int, val gordura: Int) {
     /** Calorias extras (treino do relogio) entram na energia e viram carboidrato. */
     fun comExtra(kcalExtra: Int) =
@@ -29,6 +33,11 @@ data class ResultadoMetas(
     /** Objetivo realmente usado: as protecoes podem trocar PERDER por MANTER. */
     val objetivo: Objetivo,
     val metas: Metas,
+    /** O que o app calcula, mesmo quando [metas] foi escrita pela pessoa. */
+    val calculadas: Metas,
+    val manual: Boolean,
+    /** Menos calorias que isso nao pode na meta manual. */
+    val minimoManual: Int,
     /** Menor valor de calorias que o app sugere para esta pessoa. */
     val piso: Int,
     val avisos: Set<Aviso>,
@@ -58,16 +67,28 @@ object CalculadoraMetas {
         val piso = min(if (perfil.sexo == Sexo.FEMININO) PISO_FEMININO else PISO_MASCULINO, gastoDaFormula.roundToInt())
 
         var kcal = gasto * objetivo.fatorCalorias
-        if (avisos.isNotEmpty()) kcal = max(kcal, gasto)
+        val semDeficit = avisos.isNotEmpty()
+        if (semDeficit) kcal = max(kcal, gasto)
         val menorPeloRitmo = gasto - pesoKg * PERDA_MAXIMA_SEMANAL * KCAL_POR_KG / 7
         if (kcal < menorPeloRitmo) { kcal = menorPeloRitmo; avisos += Aviso.RITMO_LIMITADO }
         if (kcal < piso) { kcal = piso.toDouble(); avisos += Aviso.PISO_DE_CALORIAS }
+
+        val calculadas = dividirMacros(arredondar(kcal), objetivo, pesoReferencia(perfil, pesoKg))
+        // Menor de idade, gestante e quem esta abaixo do peso nao podem comer menos do que gastam.
+        val minimoManual = if (semDeficit) arredondar(gasto) else piso
+        val manual = perfil.metaManual?.takeIf { it.kcal >= minimoManual }
+        // As outras protecoes falam da meta calculada, que nao esta em uso.
+        if (manual != null) avisos.clear()
+        if (perfil.metaManual != null && manual == null) avisos += Aviso.META_MANUAL_BAIXA
 
         return ResultadoMetas(
             taxaBasal = basal.roundToInt(),
             gasto = gasto.roundToInt(),
             objetivo = objetivo,
-            metas = dividirMacros(arredondar(kcal), objetivo, pesoReferencia(perfil, pesoKg)),
+            metas = manual ?: calculadas,
+            calculadas = calculadas,
+            manual = manual != null,
+            minimoManual = minimoManual,
             piso = piso,
             avisos = avisos,
         )

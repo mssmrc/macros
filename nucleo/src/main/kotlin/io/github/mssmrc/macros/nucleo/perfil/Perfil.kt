@@ -31,6 +31,8 @@ data class Perfil(
     val atividade: Atividade = Atividade.SEDENTARIO,
     val objetivo: Objetivo = Objetivo.MANTER,
     val gestanteOuLactante: Boolean = false,
+    /** Meta escrita pela pessoa. Nulo usa a calculada. */
+    val metaManual: Metas? = null,
     /** Correcao do gasto pelo peso real, em kcal, aceita pela pessoa (CorrecaoMeta). */
     val ajusteKcal: Int = 0,
     /** Dia em que a pessoa aceitou ou adiou a ultima correcao. */

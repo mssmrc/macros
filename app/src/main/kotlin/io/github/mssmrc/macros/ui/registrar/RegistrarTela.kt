@@ -56,15 +56,23 @@ import io.github.mssmrc.macros.nucleo.alimento.Porcao
 import io.github.mssmrc.macros.nucleo.alimento.somar
 import io.github.mssmrc.macros.nucleo.diario.ItemComida
 import io.github.mssmrc.macros.nucleo.diario.Refeicao
+import io.github.mssmrc.macros.nucleo.ia.ComidaPorIA
 import io.github.mssmrc.macros.ui.Formato
 import io.github.mssmrc.macros.ui.componentes.*
+import io.github.mssmrc.macros.ui.leitura.CadastroAlimento
+import io.github.mssmrc.macros.ui.leitura.FolhaCodigo
+import io.github.mssmrc.macros.ui.leitura.FolhaComida
+import io.github.mssmrc.macros.ui.leitura.Leitura
+import io.github.mssmrc.macros.ui.leitura.lembrarLeitorDeCodigo
+import io.github.mssmrc.macros.ui.leitura.lembrarVoz
 import io.github.mssmrc.macros.ui.modelo
 import io.github.mssmrc.macros.ui.tema.Tema
 import java.time.LocalDate
 
 @Composable
-fun RegistrarTela(dia: LocalDate, refeicaoId: Long, editar: Boolean, aoSair: () -> Unit) {
-    val modelo = modelo { dep, memoria -> RegistrarModelo(dep, memoria, dia, refeicaoId, editar) }
+fun RegistrarTela(dia: LocalDate, refeicaoId: Long, editar: Boolean, aoConectarIA: () -> Unit, receitaId: Long? = null, aoSair: () -> Unit) {
+    val modelo = modelo { dep, memoria -> RegistrarModelo(dep, memoria, dia, refeicaoId, editar, receitaId) }
+    val ehReceita = receitaId != null
     val estado by modelo.estado.collectAsStateWithLifecycle()
     val consulta by modelo.consulta.collectAsStateWithLifecycle()
     val resultado by modelo.resultado.collectAsStateWithLifecycle()
@@ -72,15 +80,21 @@ fun RegistrarTela(dia: LocalDate, refeicaoId: Long, editar: Boolean, aoSair: () 
     val recentes by modelo.recentes.collectAsStateWithLifecycle()
     var folha by rememberSaveable { mutableStateOf<String?>(null) }
 
+    // Produto lido pelo codigo de barras ou pelo rotulo, esperando a pessoa conferir.
+    var produto by remember { mutableStateOf<Leitura.Produto?>(null) }
+    var codigo by rememberSaveable { mutableStateOf<String?>(null) }
+    val lerCodigo = lembrarLeitorDeCodigo { codigo = it; folha = "codigo" }
+    val falar = lembrarVoz(modelo::digitar)
+
     BackHandler(estado.prato.isNotEmpty() && !editar) { folha = "sair" }
 
     Column(Modifier.fillMaxSize().navigationBarsPadding().imePadding()) {
         Cabecalho {
             BarraTitulo(
-                if (editar) "Editar ${estado.refeicao?.nome?.lowercase().orEmpty()}" else "Registrar comida",
+                if (ehReceita) (if (receitaId == 0L) "Nova receita" else "Editar receita") else if (editar) "Editar ${estado.refeicao?.nome?.lowercase().orEmpty()}" else "Registrar comida",
                 aoVoltar = { if (estado.prato.isNotEmpty() && !editar) folha = "sair" else aoSair() },
             )
-            if (!editar) Row(Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (!editar && !ehReceita) Row(Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 estado.refeicoes.forEach { r ->
                     val marcada = r.id == estado.refeicaoId
                     val aparecer = remember { BringIntoViewRequester() }
@@ -88,29 +102,38 @@ fun RegistrarTela(dia: LocalDate, refeicaoId: Long, editar: Boolean, aoSair: () 
                     Etiqueta(r.nome, { modelo.escolherRefeicao(r.id) }, Modifier.bringIntoViewRequester(aparecer), marcada = marcada, sobreCabecalho = true)
                 }
             }
-            CampoBusca(consulta, modelo::digitar, abrirTeclado = !editar)
+            CampoBusca(consulta, modelo::digitar, falar, abrirTeclado = !editar && (receitaId ?: 0L) == 0L)
+            if (consulta.isBlank()) Row(Modifier.horizontalScroll(rememberScrollState()).padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (!ehReceita) BotaoCabecalho("Foto", { folha = "foto" }, icone = Icones.Camera, leitura = "Registrar por foto")
+                BotaoCabecalho("Contar", { folha = "texto" }, icone = Icones.Lapis, leitura = "Contar o que comeu, por texto ou voz")
+                BotaoCabecalho("Código", lerCodigo, icone = Icones.Codigo, leitura = "Ler código de barras")
+            }
         }
         if (consulta.isNotBlank()) {
             ListaResultados(resultado, Modifier.weight(1f), modelo::adicionar, modelo::adicionarVarios) { folha = "novo" }
         } else {
             LazyColumn(Modifier.weight(1f)) {
                 item { PratoEmMontagem(estado, modelo::abrir, modelo::tirar, modelo::mudarPorcao) { folha = "favorito" } }
-                item { Atalhos(frequentes.filter { f -> estado.prato.none { it.item.alimentoId == f.id } }, recentes.isNotEmpty(), modelo::adicionarAlimento) { folha = "repetir" } }
+                item { Atalhos(frequentes.filter { f -> estado.prato.none { it.item.alimentoId == f.id } }, recentes.isNotEmpty() && !ehReceita, modelo::adicionarAlimento) { folha = "repetir" } }
             }
-            if (estado.prato.isNotEmpty() || editar) Rodape(estado) { modelo.salvar(aoSair) }
+            if (estado.prato.isNotEmpty() || editar) Rodape(estado, if (ehReceita) "Continuar" else "Salvar") { if (ehReceita) folha = "receita" else modelo.salvar(aoSair) }
         }
     }
 
     when (folha) {
-        "novo" -> FormularioAlimento(null, resultado.nomeDigitado, modelo::criarAlimento) { folha = null }
+        "novo" -> CadastroAlimento(null, resultado.nomeDigitado, modelo::criarAlimento, aoConectarIA, { folha = null })
+        "foto", "texto" -> FolhaComida(folha == "foto", { folha = null; modelo.adicionarVarios(it) }, aoConectarIA) { folha = null }
+        "codigo" -> FolhaCodigo(codigo, { lido -> folha = null; codigo = null; if (lido.salvo) modelo.adicionarAlimento(lido.alimento) else produto = lido }, lerCodigo) { folha = null; codigo = null }
+        "receita" -> FolhaReceita(estado.receita, estado.prato.map { it.item }.filter { it.porcao.gramas > 0 }, { modelo.salvarReceita(it, aoSair) }) { folha = null }
         "repetir" -> FolhaRepetir(recentes, estado.refeicoes, dia, { folha = null; modelo.adicionarVarios(it) }) { folha = null }
         "favorito" -> FolhaFavorito({ modelo.salvarComoFavorito(it); folha = null }) { folha = null }
         "sair" -> Confirmacao("Sair sem salvar?", "Os alimentos deste prato ainda não foram salvos.", "Sair", aoSair) { folha = null }
     }
+    produto?.let { p -> CadastroAlimento(p.alimento, "", modelo::criarAlimento, aoConectarIA, { produto = null }, aviso = p.aviso, novo = true) }
 }
 
 @Composable
-private fun CampoBusca(texto: String, aoDigitar: (String) -> Unit, abrirTeclado: Boolean) {
+private fun CampoBusca(texto: String, aoDigitar: (String) -> Unit, aoFalar: () -> Unit, abrirTeclado: Boolean) {
     val foco = remember { FocusRequester() }
     val gerente = LocalFocusManager.current
     var jaAbriu by rememberSaveable { mutableStateOf(false) }
@@ -134,6 +157,7 @@ private fun CampoBusca(texto: String, aoDigitar: (String) -> Unit, abrirTeclado:
             )
         }
         if (texto.isNotEmpty()) androidx.compose.material3.IconButton({ aoDigitar("") }) { Icon(Icones.Fechar, "Limpar", tint = tinta) }
+        else androidx.compose.material3.IconButton(aoFalar) { Icon(Icones.Microfone, "Falar o alimento", tint = tinta) }
     }
 }
 
@@ -169,6 +193,7 @@ private fun PratoEmMontagem(
 ) {
     val quantos = e.prato.size
     Secao(if (quantos == 0) "Prato vazio" else if (quantos == 1) "No prato, 1 item" else "No prato, $quantos itens") {
+        if (e.prato.any { ComidaPorIA.estimado(it.item) }) TextoSuave("Itens com a marca IA não estão na tabela do app: os valores são uma estimativa da IA.", Modifier.padding(bottom = 10.dp))
         if (quantos == 0) TextoSuave("Digite o primeiro alimento ou toque em um dos frequentes.")
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             e.prato.forEachIndexed { i, (item, medidas) ->
@@ -176,7 +201,7 @@ private fun PratoEmMontagem(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f).clickable(role = Role.Button, onClickLabel = "Ajustar porção") { aoAbrir(i) }.heightIn(min = 56.dp).padding(vertical = 8.dp)) {
                             Text(item.nome, style = MaterialTheme.typography.titleSmall)
-                            TextoSuave(Formato.porcao(item.porcao, item.liquido))
+                            TextoSuave(Formato.porcao(item.porcao, item.liquido) + if (ComidaPorIA.estimado(item)) ", IA" else "")
                         }
                         Text("${Formato.inteiro(item.nutrientes.kcal)} kcal", style = MaterialTheme.typography.labelLarge)
                         BotaoIcone(Icones.Fechar, "Tirar ${item.nome}", { aoTirar(i) })
@@ -203,14 +228,14 @@ private fun Atalhos(frequentes: List<Alimento>, temRecentes: Boolean, aoEscolher
 }
 
 @Composable
-private fun Rodape(e: EstadoRegistrar, aoSalvar: () -> Unit) {
+private fun Rodape(e: EstadoRegistrar, texto: String, aoSalvar: () -> Unit) {
     HorizontalDivider(color = Tema.cores.linha)
     Row(Modifier.fillMaxWidth().padding(horizontal = MargemTela, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(Modifier.weight(1f)) {
             Text("${Formato.inteiro(e.total.kcal)} kcal", style = MaterialTheme.typography.headlineSmall)
             TextoSuave("${Formato.inteiro(e.total.proteina)} g proteína, ${Formato.inteiro(e.total.carbo)} g carbo, ${Formato.inteiro(e.total.gordura)} g gordura")
         }
-        BotaoPrincipal("Salvar", aoSalvar)
+        BotaoPrincipal(texto, aoSalvar)
     }
 }
 

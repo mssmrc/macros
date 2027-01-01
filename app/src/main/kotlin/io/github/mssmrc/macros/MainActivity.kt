@@ -32,6 +32,7 @@ import io.github.mssmrc.macros.ui.refeicaoMaisProxima
 import io.github.mssmrc.macros.ui.tema.Tema
 import io.github.mssmrc.macros.ui.tema.TemaMacros
 import io.github.mssmrc.macros.ui.tema.modoEscuro
+import io.github.mssmrc.macros.widget.atualizarWidgets
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import java.time.LocalTime
@@ -47,6 +48,8 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch { dep.lembretes.reagendar() }
 
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { dep.treinos.sincronizarSePassouTempo() } }
+
+        lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { dep.resumo.collect { atualizarWidgets(this@MainActivity) } } }
 
         // O app de desenvolvimento tem outro nome de pacote e nao se atualiza por esse caminho.
         if (!BuildConfig.DEBUG) lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { dep.versoes.conferirSePassouTempo() } }

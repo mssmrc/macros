@@ -23,8 +23,8 @@ android {
         applicationId = "io.github.mssmrc.macros"
         minSdk = 26
         targetSdk = 36
-        versionCode = 6
-        versionName = "0.4.1"
+        versionCode = 7
+        versionName = "0.5.0"
     }
 
     signingConfigs {
@@ -75,6 +75,8 @@ dependencies {
     implementation(libs.androidx.work)
     implementation(libs.androidx.health.connect)
     implementation(libs.play.services.auth)
+    implementation(libs.zxing)
+    implementation(libs.androidx.glance)
     implementation(libs.coroutines.play.services)
     implementation(libs.serialization.json)
     implementation(libs.room.runtime)

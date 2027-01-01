@@ -1,6 +1,6 @@
 # Lista de alimentos
 
-A lista está em `nucleo/src/main/resources/catalogo/`: `taco.tsv` e `complementos.tsv`. Os valores são por 100 g, ou por 100 ml quando a coluna `liquido` é 1.
+A lista está em `nucleo/src/main/resources/catalogo/`: `taco.tsv` e `complementos.tsv`. Os valores são por 100 g, ou por 100 ml quando a coluna `liquido` é 1. O sódio está em miligramas, e o resto em gramas.
 
 ## Corrigir ou incluir
 

@@ -1,12 +1,12 @@
 # Política de privacidade do Macros
 
-Atualizada em 29 de dezembro de 2026.
+Atualizada em 1º de janeiro de 2027.
 
 O Macros é um app de código aberto para registrar refeições e acompanhar calorias, macronutrientes e peso.
 
 ## O que fica no celular
 
-Perfil (sexo, nascimento, altura, percentual de gordura, objetivo), refeições, treinos, pesos, alimentos cadastrados e ajustes ficam guardados no próprio aparelho. O app não tem anúncios, estatísticas de uso nem rastreamento, e funciona sem conta. Se o backup do Android estiver ligado no celular, o próprio sistema pode incluir esses dados no backup da conta Google da pessoa.
+Perfil (sexo, nascimento, altura, percentual de gordura, objetivo), refeições, água, treinos, pesos, cintura, receitas, alimentos cadastrados e ajustes ficam guardados no próprio aparelho. O app não tem anúncios, estatísticas de uso nem rastreamento, e funciona sem conta. Se o backup do Android estiver ligado no celular, o próprio sistema pode incluir esses dados no backup da conta Google da pessoa.
 
 ## Treinos do relógio (opcional)
 
@@ -17,6 +17,29 @@ Se a pessoa conectar o Health Connect, a central de saúde do Android, o app ped
 - **O que o app não faz:** não grava nada no Health Connect, não lê outros dados de saúde e não vende, compartilha nem usa esses dados em anúncios.
 
 Para tirar o acesso, abra o Health Connect, toque em permissões de apps e escolha o Macros.
+
+## Inteligência artificial (opcional)
+
+O app só usa IA se a pessoa cadastrar a própria chave do Gemini (Google), da DeepSeek, do Claude (Anthropic) ou do GPT (OpenAI).
+
+- **O que é enviado:** a foto que ela tirar ou escolher, o texto que escrever ou ditar e a lista de nomes de alimentos do app. Perfil, peso e registros não são enviados.
+- **Quando:** só quando ela pede para ler uma foto, um texto ou um rótulo.
+- **Para onde:** direto do celular para a IA escolhida, que trata os dados conforme a política dela. No plano gratuito do Gemini, o Google pode usar o conteúdo para melhorar os produtos dele ([termos](https://ai.google.dev/gemini-api/terms)).
+- **A chave:** fica criptografada no celular e fora de todos os backups.
+
+O app não guarda as fotos depois da leitura.
+
+## Câmera e voz
+
+A câmera serve para fotografar a comida ou o rótulo e para ler o código de barras, sempre a pedido da pessoa. Para ditar, o app abre o reconhecimento de voz instalado no celular, que segue a política de quem o fornece.
+
+## Código de barras
+
+O app envia só o número do código à [Open Food Facts](https://world.openfoodfacts.org/privacy), uma base aberta de produtos. O produto encontrado fica salvo no celular.
+
+## Exportar registros
+
+A planilha e o PDF são criados no celular. Só saem dele se a pessoa escolher para onde enviar.
 
 ## Relato de problema
 

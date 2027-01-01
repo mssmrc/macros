@@ -1,5 +1,7 @@
 package io.github.mssmrc.macros.dados
 
+import io.github.mssmrc.macros.nucleo.agua.AjusteAgua
+import io.github.mssmrc.macros.nucleo.agua.Copo
 import io.github.mssmrc.macros.nucleo.alimento.Alimento
 import io.github.mssmrc.macros.nucleo.alimento.Catalogo
 import io.github.mssmrc.macros.nucleo.alimento.Porcao
@@ -11,8 +13,10 @@ import io.github.mssmrc.macros.nucleo.diario.RegrasRefeicao
 import io.github.mssmrc.macros.nucleo.perfil.CalculadoraMetas
 import io.github.mssmrc.macros.nucleo.perfil.Perfil
 import io.github.mssmrc.macros.nucleo.perfil.ResultadoMetas
+import io.github.mssmrc.macros.nucleo.peso.Cintura
 import io.github.mssmrc.macros.nucleo.peso.Pesagem
 import io.github.mssmrc.macros.nucleo.peso.TendenciaPeso
+import io.github.mssmrc.macros.nucleo.receita.Receita
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -33,6 +37,8 @@ class DiarioRepositorio(private val banco: BancoDados) {
 
     fun kcalPorDia(de: LocalDate, ate: LocalDate): Flow<Map<LocalDate, Double>> =
         banco.registros().observarKcalPorDia(de, ate).map { l -> l.associate { it.data to it.kcal } }
+
+    fun macrosPorDia(de: LocalDate, ate: LocalDate): Flow<List<MacrosDoDia>> = banco.registros().observarMacrosPorDia(de, ate)
 
     suspend fun itensDaRefeicao(dia: LocalDate, refeicaoId: Long): List<ItemComida> =
         banco.registros().daRefeicao(dia, refeicaoId).map { it.paraItem() }
@@ -61,13 +67,17 @@ class DiarioRepositorio(private val banco: BancoDados) {
     suspend fun apagarPrato(id: Long) = banco.pratos().apagar(id)
 }
 
-/** Catalogo que vem no app mais os alimentos criados pelo usuario. */
+/** Catalogo que vem no app, os alimentos criados pelo usuario e as receitas dele. */
 class AlimentoRepositorio(private val banco: BancoDados) {
     private val catalogo by lazy { Catalogo.carregar() }
 
     val meus: Flow<List<Alimento>> = banco.meusAlimentos().observar().map { l -> l.map { it.paraNucleo() } }
 
-    val todos: Flow<List<Alimento>> = meus.map { withContext(Dispatchers.Default) { it + catalogo } }
+    val receitas: Flow<List<Receita>> = banco.receitas().observar().map { l -> l.map { it.paraNucleo() } }
+
+    val todos: Flow<List<Alimento>> = combine(meus, receitas) { meus, receitas ->
+        withContext(Dispatchers.Default) { meus + receitas.map { it.paraAlimento() } + catalogo }
+    }
 
     suspend fun usos(hoje: LocalDate): Map<String, Int> =
         banco.registros().usos(hoje.minusDays(90)).associate { it.alimentoId to it.vezes }
@@ -84,13 +94,37 @@ class AlimentoRepositorio(private val banco: BancoDados) {
     suspend fun salvar(alimento: Alimento) = banco.meusAlimentos().salvar(alimento.paraEntidade())
     suspend fun apagar(id: String) = banco.meusAlimentos().apagar(id)
 
+    suspend fun receita(id: Long): Receita? = banco.receitas().uma(id)?.paraNucleo()
+    suspend fun salvarReceita(r: Receita) = banco.receitas().salvar(r.paraEntidade())
+    suspend fun apagarReceita(id: Long) = banco.receitas().apagar(id)
+
+    suspend fun um(id: String): Alimento? = todos.first().firstOrNull { it.id == id }
+
+    /** Pratos e refeicoes salvos antes da versao 0.5.0 nao tinham sodio: completa com a tabela do app. */
+    suspend fun completarSodio(itens: List<ItemComida>): List<ItemComida> = withContext(Dispatchers.Default) {
+        val sodio = catalogo.associate { it.id to it.porCem.sodio }
+        itens.map { i -> if (i.porCem.sodio > 0) i else i.copy(porCem = i.porCem.copy(sodio = sodio[i.alimentoId] ?: 0.0)) }
+    }
+
     fun novoId() = Alimento.PREFIXO_USUARIO + UUID.randomUUID()
 }
 
-/** Perfil, peso e as metas calculadas a partir dos dois. */
+/** Agua do dia, copo por copo. */
+class AguaRepositorio(private val banco: BancoDados, private val preferencias: Preferencias) {
+    val ajuste: Flow<AjusteAgua> = preferencias.agua
+
+    fun copos(dia: LocalDate): Flow<List<Copo>> = banco.agua().observar(dia).map { l -> l.map { it.paraNucleo() } }
+    suspend fun beber(dia: LocalDate, ml: Int) = banco.agua().inserir(listOf(CopoEntidade(0, dia, ml)))
+    suspend fun apagar(id: Long) = banco.agua().apagar(id)
+    suspend fun ajustar(ajuste: AjusteAgua) = preferencias.salvarAgua(ajuste)
+}
+
+/** Perfil, medidas e as metas calculadas a partir dos dois. */
 class PerfilRepositorio(private val banco: BancoDados, private val preferencias: Preferencias, private val hoje: Flow<LocalDate>) {
     val perfil: Flow<Perfil?> = preferencias.perfil
     val pesagens: Flow<List<Pesagem>> = banco.pesagens().observar().map { l -> l.map { it.paraNucleo() } }
+
+    val cinturas: Flow<List<Cintura>> = banco.cinturas().observar().map { l -> l.map { it.paraNucleo() } }
 
     /** Peso medio atual: muda menos que a balanca e deixa a meta estavel. */
     val pesoAtual: Flow<Double?> = pesagens.map { TendenciaPeso.calcular(it).lastOrNull()?.tendenciaKg }
@@ -103,4 +137,6 @@ class PerfilRepositorio(private val banco: BancoDados, private val preferencias:
     suspend fun salvar(perfil: Perfil) = preferencias.salvarPerfil(preferencias.perfil.first()?.comNovosDados(perfil) ?: perfil)
     suspend fun pesar(dia: LocalDate, kg: Double) = banco.pesagens().salvar(PesagemEntidade(dia, kg))
     suspend fun apagarPesagem(dia: LocalDate) = banco.pesagens().apagar(dia)
+    suspend fun medirCintura(dia: LocalDate, cm: Double) = banco.cinturas().salvar(CinturaEntidade(dia, cm))
+    suspend fun apagarCintura(dia: LocalDate) = banco.cinturas().apagar(dia)
 }
